@@ -247,7 +247,7 @@ export default function LocationsPage() {
       {/* Why Global Remote Works Section */}
       <section className="section sectionSoft">
         <div className="container">
-          <div className="whyLayout">
+          <div className="whyLayout" style={{ alignItems: 'start' }}>
             <div>
               <span className="eyebrow">Seamless Remote Partnership</span>
               <h2>Why Global Brands Work With Me Remotely</h2>
@@ -267,7 +267,7 @@ export default function LocationsPage() {
               </div>
             </div>
 
-            <div className="card locationHighlightsCard" style={{ alignSelf: 'start' }}>
+            <div className="card locationHighlightsCard" style={{ alignSelf: 'start', height: 'fit-content' }}>
               <span className="eyebrow">International Standards</span>
               <h3>Core Capabilities for Global Brands</h3>
               <ul className="locationChecklist">

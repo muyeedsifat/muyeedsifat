@@ -18,7 +18,7 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         {items.map((item, index) => (
           <span key={`${item.label}-${index}`}>
-            {index > 0 && <span aria-hidden="true">/</span>}
+            {index > 0 && <span aria-hidden="true">&gt;</span>}
             {item.href ? <Link href={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}
           </span>
         ))}

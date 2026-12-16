@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CTA } from '@/components/CTA';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -18,11 +18,11 @@ const industries = [
     summary:
       'Scaling online stores with technical faceted-navigation SEO, product schema, AEO buying guides, and high-ROAS Meta Ads creative testing.',
     projects: [
-      { title: 'Tennis Equipment Dominance – E-Commerce Scaling', slug: 'tennis-equipment-ecommerce-seo' },
-      { title: 'Black Magic Tan Australia – AEO & AI Overviews', slug: 'black-magic-tan-australia-aeo' },
-      { title: 'Shopify Sleep Brand – Bilingual E-Commerce SEO', slug: 'shopify-sleep-brand-seo' },
-      { title: 'Ubiz Floral & Decor – Wedding Decor E-Commerce', slug: 'ubizfloral-wedding-candelabras-aeo-seo' },
-      { title: 'Jersey Pickle LLC – Local Search & Retail', slug: 'jersey-pickle-local-seo' },
+      { title: 'Tennis Equipment Dominance - E-Commerce Scaling', slug: 'tennis-equipment-ecommerce-seo' },
+      { title: 'Black Magic Tan Australia - AEO & AI Overviews', slug: 'black-magic-tan-australia-aeo' },
+      { title: 'Shopify Sleep Brand - Bilingual E-Commerce SEO', slug: 'shopify-sleep-brand-seo' },
+      { title: 'Ubiz Floral & Decor - Wedding Decor E-Commerce', slug: 'ubizfloral-wedding-candelabras-aeo-seo' },
+      { title: 'Jersey Pickle LLC - Local Search & Retail', slug: 'jersey-pickle-local-seo' },
       { title: 'Meta Ads Creative Testing & Retargeting Funnel', slug: 'meta-ads-creative-testing-funnel' }
     ]
   },
@@ -32,9 +32,9 @@ const industries = [
     summary:
       'Helping clinics, mobile labs, and wholesale medical suppliers capture high-intent local patient searches and trusted AI Overview citations.',
     projects: [
-      { title: 'US Mobile Lab – In-Home Healthcare SEO', slug: 'us-mobile-lab-local-seo' },
-      { title: 'Mental Health Counseling Practice – Healthcare AEO & GEO', slug: 'mental-health-counseling-aeo-geo' },
-      { title: 'Alcare Supplies – Wholesale Medical & First Aid SEO', slug: 'alcare-singapore-wholesale-first-aid-seo' }
+      { title: 'US Mobile Lab - In-Home Healthcare SEO', slug: 'us-mobile-lab-local-seo' },
+      { title: 'Mental Health Counseling Practice - Healthcare AEO & GEO', slug: 'mental-health-counseling-aeo-geo' },
+      { title: 'Alcare Supplies - Wholesale Medical & First Aid SEO', slug: 'alcare-singapore-wholesale-first-aid-seo' }
     ]
   },
   {
@@ -43,9 +43,9 @@ const industries = [
     summary:
       'Driving emergency service calls, contractor inquiries, and local map-pack dominance for remodeling, paving, and repair businesses.',
     projects: [
-      { title: 'CA Garage Doors – Emergency Service Lead Acceleration', slug: 'ca-garage-doors-local-seo' },
-      { title: 'County Asphalt – Construction & Paving Inquiries', slug: 'county-asphalt-construction-seo' },
-      { title: 'Elite Bath Solutions – Bathroom Remodeling Dominance', slug: 'elite-bath-solutions-bathroom-remodeling-seo' }
+      { title: 'CA Garage Doors - Emergency Service Lead Acceleration', slug: 'ca-garage-doors-local-seo' },
+      { title: 'County Asphalt - Construction & Paving Inquiries', slug: 'county-asphalt-construction-seo' },
+      { title: 'Elite Bath Solutions - Bathroom Remodeling Dominance', slug: 'elite-bath-solutions-bathroom-remodeling-seo' }
     ]
   },
   {
@@ -54,8 +54,8 @@ const industries = [
     summary:
       'Bypassing aggregators and directories so direct manufacturers and B2B industrial suppliers win high-ticket procurement inquiries.',
     projects: [
-      { title: "Hunt's Custom Cargo – AI SEO, AEO & GEO Growth", slug: 'hunt-custom-cargo-seo-aeo-geo' },
-      { title: 'Admeth Industrial – B2B Heat Exchanger Search Dominance', slug: 'admeth-singapore-industrial-heat-exchangers-seo' }
+      { title: "Hunt's Custom Cargo - AI SEO, AEO & GEO Growth", slug: 'hunt-custom-cargo-seo-aeo-geo' },
+      { title: 'Admeth Industrial - B2B Heat Exchanger Search Dominance', slug: 'admeth-singapore-industrial-heat-exchangers-seo' }
     ]
   },
   {
@@ -64,7 +64,7 @@ const industries = [
     summary:
       'Building search authority, Core Web Vitals speed, and high-converting landing pages for law firms and professional service providers.',
     projects: [
-      { title: 'Sony Law Solicitors – UK Immigration & Asylum Authority', slug: 'sony-law-solicitors-uk-immigration-seo' },
+      { title: 'Sony Law Solicitors - UK Immigration & Asylum Authority', slug: 'sony-law-solicitors-uk-immigration-seo' },
       { title: 'WordPress High-Conversion Landing Page & Speed', slug: 'wordpress-speed-conversion-rebuild' }
     ]
   },
@@ -74,8 +74,8 @@ const industries = [
     summary:
       'Capturing seasonal tourist bookings and high-intent local repair customers through Google Maps and localized search strategies.',
     projects: [
-      { title: 'Vision Rent a Car Mykonos – Tourist Vehicle Bookings', slug: 'vision-rent-a-car-mykonos' },
-      { title: 'Tech Force PR – High-Intent Repair Lead Generation', slug: 'tech-force-pr-local-seo' }
+      { title: 'Vision Rent a Car Mykonos - Tourist Vehicle Bookings', slug: 'vision-rent-a-car-mykonos' },
+      { title: 'Tech Force PR - High-Intent Repair Lead Generation', slug: 'tech-force-pr-local-seo' }
     ]
   },
   {
@@ -85,8 +85,8 @@ const industries = [
       'Restructuring search campaigns for qualified pipeline and scaling niche content ecosystems with long-term topical authority.',
     projects: [
       { title: 'Search Campaign Restructure & Intent Alignment', slug: 'google-ads-search-campaign-restructure' },
-      { title: 'Cichlidon.co.il – 18-Month Topical Authority Scaling', slug: 'cichlidon-aquarium-seo' },
-      { title: 'Lunarnco.com – Turnaround Organic Search Optimization', slug: 'lunarnco-organic-growth-seo' }
+      { title: 'Cichlidon.co.il - 18-Month Topical Authority Scaling', slug: 'cichlidon-aquarium-seo' },
+      { title: 'Lunarnco.com - Turnaround Organic Search Optimization', slug: 'lunarnco-organic-growth-seo' }
     ]
   }
 ];

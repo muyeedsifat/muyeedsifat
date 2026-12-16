@@ -277,7 +277,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
           <div className="center" style={{ marginTop: 36 }}>
             <Link className="btn btnSecondary" href="/projects">
-              View All 21 Client Case Studies →
+              View All 21 Client Case Studies
             </Link>
           </div>
         </div>
@@ -367,7 +367,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
           <div className="center" style={{ marginTop: 36 }}>
             <Link className="btn btnSecondary" href="/blog">
-              Browse All Marketing Insights →
+              Browse All Marketing Insights
             </Link>
           </div>
         </div>

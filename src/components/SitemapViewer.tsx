@@ -165,7 +165,7 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
                           {item.title}
                         </Link>
                       </td>
-                      <td style={{ padding: '11px 18px', opacity: 0.75, fontFamily: 'monospace', fontSize: '0.84rem' }}>
+                      <td style={{ padding: '11px 18px', opacity: 0.75, fontSize: '0.88rem' }}>
                         <Link href={item.path} style={{ textDecoration: 'none', color: 'inherit' }}>
                           {item.path}
                         </Link>

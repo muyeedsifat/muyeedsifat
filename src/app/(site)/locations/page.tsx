@@ -174,51 +174,67 @@ export default function LocationsPage() {
             </p>
           </div>
 
-          <div className="locationsGrid" style={{ marginTop: 42 }}>
+          <div className="grid3" style={{ marginTop: 42, alignItems: 'stretch' }}>
             {regions.map((region) => (
-              <article key={region.code} className="card locationCard">
-                <div className="locationCardHeader">
-                  <span
-                    className="locationFlagBadge"
+              <article
+                key={region.code}
+                className="card"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: 18,
+                  overflow: 'hidden',
+                  wordBreak: 'break-word',
+                  minWidth: 0
+                }}
+              >
+                <div style={{ minWidth: 0 }}>
+                  <span className="tag">{region.code}</span>
+                  <h3 style={{ marginTop: 14, marginBottom: 6, fontSize: '1.3rem', lineHeight: 1.3 }}>
+                    {region.name}
+                  </h3>
+                  <p style={{ margin: '0 0 12px', fontSize: '0.95rem', fontWeight: 600, color: '#ff6b00' }}>
+                    {region.headline}
+                  </p>
+                  <p style={{ margin: '0 0 16px', fontSize: '0.93rem', lineHeight: 1.55, opacity: 0.85 }}>
+                    {region.summary}
+                  </p>
+
+                  <div
                     style={{
-                      width: '44px',
-                      height: '44px',
-                      borderRadius: '12px',
-                      background: 'var(--orange-soft)',
-                      color: 'var(--orange-dark)',
-                      display: 'grid',
-                      placeItems: 'center',
-                      fontWeight: 800,
-                      fontSize: '0.85rem'
+                      border: '1px solid rgba(0, 0, 0, 0.08)',
+                      borderRadius: 10,
+                      overflow: 'hidden',
+                      marginBottom: 14
                     }}
-                    aria-hidden="true"
                   >
-                    {region.code}
-                  </span>
-                  <div>
-                    <span className="tag">{region.code}</span>
-                    <h3 className="locationName">{region.name}</h3>
-                  </div>
-                </div>
-
-                <h4 className="locationHeadline">{region.headline}</h4>
-                <p className="locationSummary">{region.summary}</p>
-
-                <div className="locationDetailBox">
-                  <strong>Key Focus Areas:</strong>
-                  <ul className="locationList">
                     {region.services.map((srv, idx) => (
-                      <li key={idx}>{srv}</li>
+                      <div
+                        key={idx}
+                        style={{
+                          padding: '10px 12px',
+                          backgroundColor: idx % 2 === 0 ? '#f8fafc' : '#ffffff',
+                          fontSize: '0.88rem',
+                          lineHeight: 1.4,
+                          borderTop: idx === 0 ? 'none' : '1px solid rgba(0, 0, 0, 0.06)'
+                        }}
+                      >
+                        {srv}
+                      </div>
                     ))}
-                  </ul>
+                  </div>
+
+                  <p style={{ margin: 0, fontSize: '0.85rem', opacity: 0.75 }}>
+                    <strong>Key Markets:</strong> {region.markets}
+                  </p>
                 </div>
 
-                <div className="locationFooter">
-                  <div className="locationMarkets">
-                    <span className="locationMarketsLabel">Key Metro Markets:</span>
-                    <p>{region.markets}</p>
-                  </div>
-                  <Link href={`/contact?region=${encodeURIComponent(region.name)}`} className="textLink">
+                <div>
+                  <Link
+                    href={`/contact?region=${encodeURIComponent(region.name)}`}
+                    className="btn btnSecondary"
+                  >
                     Inquire for {region.name} →
                   </Link>
                 </div>

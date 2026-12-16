@@ -40,7 +40,7 @@ export async function GET(request: Request) {
         (item, idx) => `
         <tr style="background:${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};border-bottom:1px solid #e2e8f0;">
           <td style="padding:11px 18px;font-weight:500;"><a href="${escapeHtml(item.path)}" style="color:#0f172a;text-decoration:none;">${escapeHtml(item.title)}</a></td>
-          <td style="padding:11px 18px;font-family:monospace;font-size:0.84rem;color:#475569;"><a href="${escapeHtml(item.path)}" style="color:inherit;text-decoration:none;">${escapeHtml(item.path)}</a></td>
+          <td style="padding:11px 18px;font-size:0.88rem;color:#475569;"><a href="${escapeHtml(item.path)}" style="color:inherit;text-decoration:none;">${escapeHtml(item.path)}</a></td>
           <td style="padding:11px 18px;"><span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;padding:2px 8px;border-radius:6px;font-size:0.8rem;font-weight:600;">${escapeHtml(String(item.priority || '0.8'))}</span></td>
           <td style="padding:11px 18px;color:#475569;text-transform:capitalize;">${escapeHtml(item.changefreq || 'monthly')}</td>
           <td style="padding:11px 18px;color:#64748b;">${escapeHtml(item.formattedDate || '')}</td>
@@ -56,7 +56,7 @@ export async function GET(request: Request) {
   <title>XML Sitemap | Muyeed Sifat</title>
   <meta name="robots" content="noindex, follow" />
 </head>
-<body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:32px 16px;">
+<body style="font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:32px 16px;">
   <div style="max-width:1120px;margin:0 auto;display:grid;gap:20px;">
     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
       <div>

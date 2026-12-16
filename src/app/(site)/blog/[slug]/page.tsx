@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     </Link>
                   ))}
                 <Link href="/contact" className="btn btnPrimary" style={{ textAlign: 'center' }}>
-                  Book Free Audit →
+                  Book Free Audit
                 </Link>
               </div>
             </aside>
@@ -258,7 +258,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             </div>
             <div className="center" style={{ marginTop: 36 }}>
               <Link className="btn btnSecondary" href="/blog">
-                Explore All Strategy Articles →
+                Explore All Strategy Articles
               </Link>
             </div>
           </div>

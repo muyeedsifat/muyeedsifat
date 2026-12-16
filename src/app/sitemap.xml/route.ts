@@ -72,14 +72,14 @@ export async function GET(request: Request) {
             <span style="background:rgba(255,255,255,0.15);padding:3px 10px;border-radius:999px;font-size:0.8rem;font-weight:600;">${list.length} URLs</span>
           </div>
           <div style="overflow-x:auto;">
-            <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.9rem;">
+            <table style="width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;font-size:0.9rem;">
               <thead>
                 <tr style="background:#f1f5f9;border-bottom:1px solid #e2e8f0;">
-                  <th style="padding:10px 18px;font-weight:600;">Page Title</th>
-                  <th style="padding:10px 18px;font-weight:600;">URL Path</th>
-                  <th style="padding:10px 18px;font-weight:600;">Priority</th>
-                  <th style="padding:10px 18px;font-weight:600;">Change Freq</th>
-                  <th style="padding:10px 18px;font-weight:600;">Last Modified</th>
+                  <th style="width:42%;padding:10px 18px;font-weight:600;">Page Title</th>
+                  <th style="width:26%;padding:10px 18px;font-weight:600;">URL Path</th>
+                  <th style="width:10%;padding:10px 18px;font-weight:600;">Priority</th>
+                  <th style="width:11%;padding:10px 18px;font-weight:600;">Change Freq</th>
+                  <th style="width:11%;padding:10px 18px;font-weight:600;">Last Modified</th>
                 </tr>
               </thead>
               <tbody>${rows}</tbody>
@@ -96,6 +96,9 @@ export async function GET(request: Request) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>XML Sitemap | Muyeed Sifat</title>
   <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body style="font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif;background:#f8fafc;color:#0f172a;margin:0;padding:32px 16px;">
   <div style="max-width:1120px;margin:0 auto;display:grid;gap:20px;">

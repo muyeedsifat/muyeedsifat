@@ -3094,19 +3094,22 @@ body {
   }
 }
 
-/* Full container width for blog post hero title, lead, and featured image */
-.articleHero .container {
+/* Full container width & balanced H1 for blog and page heroes */
+.articleHero .container,
+.pageHero .container {
   max-width: var(--max) !important;
   width: min(calc(100% - 32px), var(--max)) !important;
 }
 
-.articleHero h1 {
+.articleHero h1,
+.pageHero h1 {
   max-width: 100% !important;
   font-size: clamp(1.85rem, 3vw, 2.45rem) !important;
   line-height: 1.2 !important;
 }
 
-.articleHero .lead {
+.articleHero .lead,
+.pageHero .lead {
   max-width: 100% !important;
 }
 

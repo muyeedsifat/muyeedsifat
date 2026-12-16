@@ -10,8 +10,8 @@ import { getPublishedPosts } from '@/lib/store';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Digital Marketing Blog & AI Search Guides | Muyeed',
-  description: 'Practical digital marketing articles covering AI SEO, AEO, GEO, Google Ads, Meta Ads, WordPress and conversion-focused website strategy.',
+  title: 'Digital Marketing & AI SEO Blog (2026) | Muyeed Sifat',
+  description: 'Read actionable 2026 guides on AI SEO, GEO, AEO, Google Ads, Meta Ads, and WordPress conversion optimization. Explore our latest playbooks and audits!',
   path: '/blog'
 });
 

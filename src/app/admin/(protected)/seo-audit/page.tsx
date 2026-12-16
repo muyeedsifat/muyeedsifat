@@ -471,7 +471,7 @@ export default function SeoAuditDashboardPage() {
               <option value="all">All URLs ({data?.items.length || 0})</option>
               {data?.items.map((i) => (
                 <option key={i.id} value={i.path}>
-                  {i.path} — {i.title.slice(0, 32)}
+                  {i.path} - {i.title.slice(0, 32)}
                 </option>
               ))}
             </select>

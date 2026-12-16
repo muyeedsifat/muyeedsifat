@@ -93,7 +93,7 @@ export default async function ProjectDetailPage({
     },
     {
       question: `Can this ${project.category} playbook work for my business or industry?`,
-      answer: `Yes. While every market has unique competition, the underlying framework—diagnosing bottlenecks, aligning high-intent demand, and tracking real conversions—scales across industries.`
+      answer: `Yes. While every market has unique competition, the underlying framework - diagnosing bottlenecks, aligning high-intent demand, and tracking real conversions - scales across industries.`
     },
     {
       question: `How do you measure and report progress during a ${project.category} campaign?`,

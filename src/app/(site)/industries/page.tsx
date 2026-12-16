@@ -5,9 +5,9 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Industries We Serve | Muyeed Sifat — AI SEO, Google Ads & Meta Ads',
+  title: 'Industries We Serve | AI SEO, Google Ads & Meta Ads | Muyeed',
   description:
-    'Explore the industries Muyeed Sifat has helped grow with AI SEO, Local SEO, Google Ads, Meta Ads, and WordPress development, with direct links to verified portfolio case studies.',
+    'Explore the industries Muyeed Sifat serves across AI SEO, Local SEO, Google Ads, Meta Ads & WordPress with verified case studies. Book a free audit today!',
   path: '/industries'
 });
 

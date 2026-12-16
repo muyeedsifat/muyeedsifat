@@ -112,10 +112,10 @@ export default async function AdminProjectsPage() {
                     </span>
                   </td>
                   <td style={{ padding: '16px 14px', verticalAlign: 'top', color: '#334155', fontWeight: 600, lineHeight: 1.45 }}>
-                    {p.client || '—'}
+                    {p.client || ' - '}
                   </td>
                   <td style={{ padding: '16px 14px', verticalAlign: 'top', color: '#15803d', fontWeight: 650, lineHeight: 1.45 }}>
-                    {p.result || '—'}
+                    {p.result || ' - '}
                   </td>
                   <td style={{ padding: '16px 14px', verticalAlign: 'top', color: '#64748b', fontSize: '0.82rem', whiteSpace: 'nowrap', lineHeight: 1.45 }}>
                     {new Date(p.updatedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}

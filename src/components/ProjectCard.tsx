@@ -524,9 +524,6 @@ export function ProjectCard({
                   ? 'Comprehensive Case Study & Technical Methodology'
                   : 'Project Overview & Strategy'}
               </h4>
-              <p className="modalStrategyText">
-                {result || description.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) + '...'}
-              </p>
               {slug && (
                 <div style={{ marginTop: 16 }}>
                   <Link href={`/projects/${slug}`} className="btn btnPrimary" onClick={() => setIsOpen(false)}>

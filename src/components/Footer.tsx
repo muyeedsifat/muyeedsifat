@@ -154,12 +154,18 @@ export function Footer() {
             <Link href="/services/ai-seo">AI SEO</Link>
             <Link href="/services/google-ads">Google Ads</Link>
             <Link href="/services/meta-ads">Meta Ads</Link>
+            <h3 style={{ marginTop: 22 }}>Web Development</h3>
+            <Link href="/services/wordpress-development">WordPress</Link>
+            <Link href="/contact?service=Shopify">Shopify</Link>
+            <Link href="/contact?service=Wix">Wix</Link>
+            <Link href="/contact?service=Webflow">Webflow</Link>
           </div>
 
           <div>
             <h3>Explore</h3>
             <Link href="/services">Services</Link>
             <Link href="/projects">Projects</Link>
+            <Link href="/industries">Industries</Link>
             <Link href="/locations">Locations</Link>
             <Link href="/about">About</Link>
             <Link href="/blog">Blog</Link>

@@ -63,7 +63,7 @@ export default async function ProjectDetailPage({
       </section>
 
       <section className="section">
-        <div className="container" style={{ display: 'grid', gap: 36 }}>
+        <div className="container" style={{ maxWidth: 860, margin: '0 auto', display: 'grid', gap: 36 }}>
           {project.metrics && project.metrics.length > 0 && (
             <div className="grid4">
               {project.metrics.map((m) => (

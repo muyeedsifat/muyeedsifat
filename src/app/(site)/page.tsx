@@ -9,7 +9,7 @@ import { projects } from '@/data/projects';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Muyeed | Digital Marketer for AI SEO, Google Ads & Meta Ads',
+  title: 'Muyeed Sifat | Digital Marketer & Web Developer — AI SEO, Google Ads & Meta Ads',
   description: 'Digital marketer helping businesses grow with AI SEO, Google Ads and Meta Ads, with WordPress development available as a supporting skill.',
   path: '/'
 });
@@ -20,7 +20,7 @@ export default function HomePage() {
       <section className="hero">
         <div className="container heroGrid">
           <div className="heroCopy">
-            <span className="eyebrow">Digital Marketing • AI SEO • PPC</span>
+            <span className="eyebrow">Muyeed Sifat • Digital Marketer &amp; Web Developer</span>
             <h1 className="heroTitle">
               <span className="heroLine1">Digital Marketing That</span>
               <span className="heroLine2">Drives Growth</span>

@@ -134,7 +134,7 @@ export default function AnalyticsDashboardPage() {
   const avgCtr = totalImpressions > 0 ? ((totalClicks / totalImpressions) * 100).toFixed(1) + '%' : '0.0%';
   const avgPosition = gscRows.length > 0
     ? (gscRows.reduce((acc, r) => acc + (r.position || 0), 0) / gscRows.length).toFixed(1)
-    : '—';
+    : ' - ';
 
   const trafficRows = data?.ga4?.traffic?.rows || [];
   const realtimeRows = data?.ga4?.realtime?.rows || [];
@@ -474,7 +474,7 @@ export default function AnalyticsDashboardPage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {filteredTraffic.map((tr, idx) => {
                   const channel = tr.dimensionValues?.[0]?.value || 'Direct';
-                  const sourceMedium = tr.dimensionValues?.[1]?.value || '—';
+                  const sourceMedium = tr.dimensionValues?.[1]?.value || ' - ';
                   const sCount = Number(tr.metricValues?.[0]?.value || 0);
                   const uCount = Number(tr.metricValues?.[1]?.value || 0);
                   const lCount = Number(tr.metricValues?.[2]?.value || 0);
@@ -705,11 +705,11 @@ export default function AnalyticsDashboardPage() {
                 <tbody>
                   {filteredQueries.map((q, i) => (
                     <tr key={i} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                      <td style={{ padding: '10px 8px', fontWeight: 650, color: '#0f172a' }}>{q.keys?.[0] || '—'}</td>
+                      <td style={{ padding: '10px 8px', fontWeight: 650, color: '#0f172a' }}>{q.keys?.[0] || ' - '}</td>
                       <td style={{ padding: '10px 8px', fontWeight: 700, color: '#2563eb' }}>{q.clicks || 0}</td>
                       <td style={{ padding: '10px 8px', color: '#475569' }}>{q.impressions || 0}</td>
                       <td style={{ padding: '10px 8px', color: '#475569' }}>{((q.ctr || 0) * 100).toFixed(1)}%</td>
-                      <td style={{ padding: '10px 8px', fontWeight: 600, color: '#0f172a' }}>{q.position?.toFixed(1) || '—'}</td>
+                      <td style={{ padding: '10px 8px', fontWeight: 600, color: '#0f172a' }}>{q.position?.toFixed(1) || ' - '}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -777,7 +777,7 @@ export default function AnalyticsDashboardPage() {
                       <div style={{ display: 'flex', gap: '16px', color: '#64748b' }}>
                         <span><strong>{pr.clicks || 0}</strong> clicks</span>
                         <span><strong>{pr.impressions || 0}</strong> impressions</span>
-                        <span>Pos: <strong>{pr.position?.toFixed(1) || '—'}</strong></span>
+                        <span>Pos: <strong>{pr.position?.toFixed(1) || ' - '}</strong></span>
                       </div>
                     </div>
                   );

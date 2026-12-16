@@ -35,17 +35,58 @@ export async function GET(request: Request) {
   ].some((k) => userAgent.includes(k));
 
   if (!forceXml && !isBot && accept.includes('text/html')) {
-    const rows = items
-      .map(
-        (item, idx) => `
-        <tr style="background:${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};border-bottom:1px solid #e2e8f0;">
-          <td style="padding:11px 18px;font-weight:500;"><a href="${escapeHtml(item.path)}" style="color:#0f172a;text-decoration:none;">${escapeHtml(item.title)}</a></td>
-          <td style="padding:11px 18px;font-size:0.88rem;color:#475569;"><a href="${escapeHtml(item.path)}" style="color:inherit;text-decoration:none;">${escapeHtml(item.path)}</a></td>
-          <td style="padding:11px 18px;"><span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;padding:2px 8px;border-radius:6px;font-size:0.8rem;font-weight:600;">${escapeHtml(String(item.priority || '0.8'))}</span></td>
-          <td style="padding:11px 18px;color:#475569;text-transform:capitalize;">${escapeHtml(item.changefreq || 'monthly')}</td>
-          <td style="padding:11px 18px;color:#64748b;">${escapeHtml(item.formattedDate || '')}</td>
-        </tr>`
-      )
+    const categoryLabels: Record<string, string> = {
+      primary: 'Core Pages',
+      pillar: 'Service Pillars',
+      project: 'Portfolio Case Studies',
+      location: 'Service Locations',
+      post: 'Blog Publications'
+    };
+
+    const grouped = new Map<string, typeof items>();
+    for (const item of items) {
+      const list = grouped.get(item.category) || [];
+      list.push(item);
+      grouped.set(item.category, list);
+    }
+
+    const sectionsHtml = Array.from(grouped.entries())
+      .map(([cat, list]) => {
+        const rows = list
+          .map(
+            (item, idx) => `
+            <tr style="background:${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};border-bottom:1px solid #e2e8f0;">
+              <td style="padding:11px 18px;font-weight:500;"><a href="${escapeHtml(item.path)}" style="color:#0f172a;text-decoration:none;">${escapeHtml(item.title)}</a></td>
+              <td style="padding:11px 18px;font-size:0.88rem;color:#475569;"><a href="${escapeHtml(item.path)}" style="color:inherit;text-decoration:none;">${escapeHtml(item.path)}</a></td>
+              <td style="padding:11px 18px;"><span style="background:#fff7ed;color:#c2410c;border:1px solid #fed7aa;padding:2px 8px;border-radius:6px;font-size:0.8rem;font-weight:600;">${escapeHtml(String(item.priority || '0.8'))}</span></td>
+              <td style="padding:11px 18px;color:#475569;text-transform:capitalize;">${escapeHtml(item.changefreq || 'monthly')}</td>
+              <td style="padding:11px 18px;color:#64748b;">${escapeHtml(item.formattedDate || '')}</td>
+            </tr>`
+          )
+          .join('');
+
+        return `
+        <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
+          <div style="background:#0f172a;color:#ffffff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;">
+            <strong style="font-size:1.05rem;">${escapeHtml(categoryLabels[cat] || cat)}</strong>
+            <span style="background:rgba(255,255,255,0.15);padding:3px 10px;border-radius:999px;font-size:0.8rem;font-weight:600;">${list.length} URLs</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.9rem;">
+              <thead>
+                <tr style="background:#f1f5f9;border-bottom:1px solid #e2e8f0;">
+                  <th style="padding:10px 18px;font-weight:600;">Page Title</th>
+                  <th style="padding:10px 18px;font-weight:600;">URL Path</th>
+                  <th style="padding:10px 18px;font-weight:600;">Priority</th>
+                  <th style="padding:10px 18px;font-weight:600;">Change Freq</th>
+                  <th style="padding:10px 18px;font-weight:600;">Last Modified</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </div>`;
+      })
       .join('');
 
     const html = `<!DOCTYPE html>
@@ -68,26 +109,7 @@ export async function GET(request: Request) {
         <a href="/sitemap.xml?format=xml" download="sitemap.xml" style="padding:9px 16px;border-radius:10px;background:#ff6b00;color:#ffffff;text-decoration:none;font-weight:600;">&#8595; Download XML</a>
       </div>
     </div>
-    <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;">
-      <div style="background:#0f172a;color:#ffffff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;">
-        <strong style="font-size:1.05rem;">All Indexed URLs</strong>
-        <span style="background:rgba(255,255,255,0.15);padding:3px 10px;border-radius:999px;font-size:0.8rem;font-weight:600;">${items.length} URLs</span>
-      </div>
-      <div style="overflow-x:auto;">
-        <table style="width:100%;border-collapse:collapse;text-align:left;font-size:0.9rem;">
-          <thead>
-            <tr style="background:#f1f5f9;border-bottom:1px solid #e2e8f0;">
-              <th style="padding:10px 18px;font-weight:600;">Page Title</th>
-              <th style="padding:10px 18px;font-weight:600;">URL Path</th>
-              <th style="padding:10px 18px;font-weight:600;">Priority</th>
-              <th style="padding:10px 18px;font-weight:600;">Change Freq</th>
-              <th style="padding:10px 18px;font-weight:600;">Last Modified</th>
-            </tr>
-          </thead>
-          <tbody>${rows}</tbody>
-        </table>
-      </div>
-    </div>
+    ${sectionsHtml}
   </div>
 </body>
 </html>`;

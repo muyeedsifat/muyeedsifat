@@ -3010,3 +3010,21 @@
   padding: 1px 5px;
   border-radius: 4px;
 }
+
+/* Distinct styling & hover effect for blog/case-study anchor links */
+.articleBody a:not(.btn) {
+  color: #ea580c;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(234, 88, 12, 0.45);
+  text-underline-offset: 3px;
+  transition: color 0.18s ease, background-color 0.18s ease, text-decoration-color 0.18s ease;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.articleBody a:not(.btn):hover {
+  color: #9a3412;
+  background-color: rgba(255, 107, 0, 0.1);
+  text-decoration-color: #9a3412;
+}

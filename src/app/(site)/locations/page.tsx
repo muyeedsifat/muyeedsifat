@@ -267,7 +267,7 @@ export default function LocationsPage() {
               </div>
             </div>
 
-            <div className="card locationHighlightsCard">
+            <div className="card locationHighlightsCard" style={{ alignSelf: 'start' }}>
               <span className="eyebrow">International Standards</span>
               <h3>Core Capabilities for Global Brands</h3>
               <ul className="locationChecklist">

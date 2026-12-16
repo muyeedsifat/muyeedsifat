@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
@@ -235,7 +235,7 @@ export default function LocationsPage() {
                     href={`/contact?region=${encodeURIComponent(region.name)}`}
                     className="btn btnSecondary"
                   >
-                    Inquire for {region.name} →
+                    Inquire for {region.name}
                   </Link>
                 </div>
               </article>

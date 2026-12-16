@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState, useEffect, useRef, FormEvent } from 'react';
 import Link from 'next/link';
@@ -124,12 +124,12 @@ export function BlogSearch({ posts, initialQuery = '' }: { posts: SearchablePost
                     <strong className="searchDropdownTitle">{post.title}</strong>
                     <p className="searchDropdownSnippet">{post.excerpt}</p>
                   </div>
-                  <span className="searchDropdownArrow" aria-hidden="true">→</span>
+                  <span className="searchDropdownArrow" aria-hidden="true"></span>
                 </Link>
               ))}
               <div className="searchDropdownFooter">
                 <button type="button" className="searchDropdownViewAll" onClick={handleSubmit}>
-                  View full results for &ldquo;{query}&rdquo; →
+                  View full results for &ldquo;{query}&rdquo;
                 </button>
               </div>
             </div>

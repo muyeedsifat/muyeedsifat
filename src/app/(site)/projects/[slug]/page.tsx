@@ -4,10 +4,11 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
+import { FAQ } from '@/components/FAQ';
 import { JsonLd } from '@/components/JsonLd';
 import { ProjectProofShowcase } from '@/components/ProjectProofShowcase';
 import { projects } from '@/data/projects';
-import { pageMetadata } from '@/lib/seo';
+import { faqSchema, pageMetadata } from '@/lib/seo';
 
 const categoryServiceMap: Record<string, { label: string; href: string }> = {
   'AI SEO': { label: 'AI SEO, AEO & GEO Services', href: '/services/ai-seo' },
@@ -81,9 +82,33 @@ export default async function ProjectDetailPage({
     author: { '@type': 'Person', name: 'Muyeed Sifat' }
   };
 
+  const projectFaqs = [
+    {
+      question: `How long did it take to achieve these ${project.category} results for ${project.client}?`,
+      answer: `This engagement ran over ${project.timeline}, delivering ${project.result}`
+    },
+    {
+      question: `What was the primary strategy behind this ${project.category} growth?`,
+      answer: `We focused on ${project.focusKeyword || project.category}, combining technical foundations, structured entity/schema signals, and conversion-focused execution.`
+    },
+    {
+      question: `Can this ${project.category} playbook work for my business or industry?`,
+      answer: `Yes. While every market has unique competition, the underlying framework—diagnosing bottlenecks, aligning high-intent demand, and tracking real conversions—scales across industries.`
+    },
+    {
+      question: `How do you measure and report progress during a ${project.category} campaign?`,
+      answer: `All results are tracked transparently using Google Search Console, GA4, and platform analytics, with regular milestone reviews tied to leads, bookings, or revenue.`
+    },
+    {
+      question: `What is the first step to get similar results?`,
+      answer: `Book a free consultation via our contact page so we can audit your current setup and map out a tailored 90-day growth plan.`
+    }
+  ];
+
   return (
     <>
       <JsonLd data={caseStudySchema} />
+      <JsonLd data={faqSchema(projectFaqs)} />
 
       <section className="pageHero">
         <div className="container" style={{ maxWidth: 920, margin: '0 auto' }}>
@@ -208,6 +233,25 @@ export default async function ProjectDetailPage({
             />
           )}
 
+          {/* Key Takeaways & CTA */}
+          <div className="card" style={{ background: '#f8fafc', padding: '26px 28px', borderLeft: '4px solid #ff6b00' }}>
+            <span className="eyebrow">Key Takeaways</span>
+            <h2 style={{ marginTop: 6, marginBottom: 10, fontSize: '1.3rem' }}>
+              Turning {project.category} Strategy Into Measurable Growth
+            </h2>
+            <p style={{ margin: '0 0 18px', fontSize: '0.98rem', lineHeight: 1.65 }}>
+              {project.result} By pairing clean technical execution with high-intent {project.category} positioning, {project.client} built a repeatable acquisition channel over {project.timeline}.
+            </p>
+            <div className="btnRow">
+              <Link href="/contact" className="btn btnPrimary">
+                Start Your Growth Plan →
+              </Link>
+              <Link href={serviceLink.href} className="btn btnSecondary">
+                Explore {serviceLink.label}
+              </Link>
+            </div>
+          </div>
+
           {/* Related Case Studies for Internal Linking */}
           <div style={{ borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: 32 }}>
             <h2 style={{ marginBottom: 18, fontSize: '1.35rem' }}>Related Case Studies</h2>
@@ -243,6 +287,7 @@ export default async function ProjectDetailPage({
         </div>
       </section>
 
+      <FAQ title="Frequently Asked Questions" faqs={projectFaqs} />
       <CTA />
     </>
   );

@@ -180,6 +180,9 @@ export function Footer() {
             <a href={siteConfig.upwork} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <UpworkIcon size={16} /> Upwork
             </a>
+            <a href={siteConfig.fiverr} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 16, fontWeight: 800, fontSize: '0.75rem' }}>fi</span> Fiverr
+            </a>
             <a href="https://wa.me/8801576624428" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <WhatsAppIcon size={16} /> WhatsApp
             </a>

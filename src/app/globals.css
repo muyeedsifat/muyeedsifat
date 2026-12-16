@@ -3093,3 +3093,24 @@ body {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Full container width for blog post hero title, lead, and featured image */
+.articleHero .container {
+  max-width: var(--max) !important;
+  width: min(calc(100% - 32px), var(--max)) !important;
+}
+
+.articleHero h1 {
+  max-width: 100% !important;
+  font-size: clamp(1.85rem, 3vw, 2.45rem) !important;
+  line-height: 1.2 !important;
+}
+
+.articleHero .lead {
+  max-width: 100% !important;
+}
+
+.articleHero .articleFeatured {
+  max-width: 100% !important;
+  width: 100% !important;
+}

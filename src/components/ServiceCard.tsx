@@ -1,4 +1,4 @@
-import Link from 'next/link';
+﻿import Link from 'next/link';
 
 export function ServiceCard({ icon, title, description, href, supporting = false }: { icon: string; title: string; description: string; href: string; supporting?: boolean }) {
   return (
@@ -7,7 +7,7 @@ export function ServiceCard({ icon, title, description, href, supporting = false
       {supporting && <span className="tag">Supporting skill</span>}
       <h3>{title}</h3>
       <p>{description}</p>
-      <span className="textLink">Explore {title} <span aria-hidden="true">→</span></span>
+      <span className="textLink">Explore {title} <span aria-hidden="true"></span></span>
     </Link>
   );
 }

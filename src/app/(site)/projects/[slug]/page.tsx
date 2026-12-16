@@ -215,7 +215,7 @@ export default async function ProjectDetailPage({
           <div className="card" style={{ background: '#f8fafc', padding: '22px 26px', borderLeft: '4px solid #ff6b00' }}>
             <span className="eyebrow">Executive Summary</span>
             <p style={{ marginTop: 8, marginBottom: 0, fontSize: '1.02rem', lineHeight: 1.65 }}>
-              {project.result} {project.metaDescription && project.metaDescription !== project.result ? project.metaDescription : ''}
+              In this <strong>{project.focusKeyword || project.category}</strong> engagement for <strong>{project.client}</strong>, {project.result} {project.metaDescription && project.metaDescription !== project.result ? project.metaDescription : ''}
             </p>
           </div>
 
@@ -278,7 +278,7 @@ export default async function ProjectDetailPage({
                     <p style={{ fontSize: '0.88rem', opacity: 0.8, margin: 0 }}>{rel.result}</p>
                   </div>
                   <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#ff6b00' }}>
-                    Read Case Study
+                    {rel.focusKeyword || rel.title}
                   </span>
                 </Link>
               ))}

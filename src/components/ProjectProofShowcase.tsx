@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 
 interface Screenshot {
@@ -16,15 +16,6 @@ export function ProjectProofShowcase({
   screenshots: readonly Screenshot[] | Screenshot[];
 }) {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused || screenshots.length <= 1) return;
-    const timer = setInterval(() => {
-      setActive((prev) => (prev + 1) % screenshots.length);
-    }, 4000);
-    return () => clearInterval(timer);
-  }, [paused, screenshots.length]);
 
   if (!screenshots || screenshots.length === 0) return null;
 
@@ -33,13 +24,8 @@ export function ProjectProofShowcase({
 
   return (
     <div style={{ display: 'grid', gap: 36 }}>
-      {/* Auto-Sliding Proof Carousel */}
-      <div
-        className="card"
-        style={{ padding: 0, overflow: 'hidden' }}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
+      {/* Manual Clickable Proof Slider */}
+      <div className="card" style={{ padding: 0, overflow: 'hidden' }}>
         <div
           style={{
             padding: '14px 20px',
@@ -53,7 +39,7 @@ export function ProjectProofShowcase({
           }}
         >
           <strong style={{ fontSize: '1rem' }}>
-            Live Performance &amp; Proof Slider ({active + 1} / {screenshots.length})
+            Performance &amp; Proof Gallery ({active + 1} / {screenshots.length})
           </strong>
           <div style={{ display: 'flex', gap: 8 }}>
             <button
@@ -88,18 +74,29 @@ export function ProjectProofShowcase({
           </div>
         </div>
 
-        <div style={{ background: '#f8fafc', padding: 16, textAlign: 'center' }}>
+        <div
+          style={{
+            background: '#f8fafc',
+            padding: 16,
+            height: 460,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+        >
           <Image
             src={current.url}
             alt={current.caption || `${title} proof ${active + 1}`}
             width={1200}
             height={700}
+            priority
             style={{
-              width: '100%',
-              maxHeight: 520,
+              maxWidth: '100%',
+              maxHeight: '100%',
+              width: 'auto',
+              height: 'auto',
               objectFit: 'contain',
               borderRadius: 10,
-              margin: '0 auto',
               display: 'block'
             }}
           />
@@ -139,8 +136,8 @@ export function ProjectProofShowcase({
         </div>
       </div>
 
-      {/* Core Proof Highlights with Contextual Analysis */}
-      <div style={{ display: 'grid', gap: 20 }}>
+      {/* Core Proof Highlights: Image followed by contextual text */}
+      <div style={{ display: 'grid', gap: 24 }}>
         <div>
           <span className="eyebrow">Core Performance Evidence</span>
           <h2 style={{ marginTop: 6, marginBottom: 4, fontSize: '1.35rem' }}>
@@ -148,36 +145,34 @@ export function ProjectProofShowcase({
           </h2>
         </div>
         {coreProofs.map((shot, idx) => (
-          <div
+          <article
             key={shot.url}
             className="card"
             style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-              gap: 24,
-              alignItems: 'center',
+              padding: 0,
+              overflow: 'hidden',
               background: idx % 2 === 0 ? '#ffffff' : '#f8fafc'
             }}
           >
-            <div style={{ borderRadius: 10, overflow: 'hidden', border: '1px solid #e2e8f0', background: '#ffffff' }}>
+            <div style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', padding: 16 }}>
               <Image
                 src={shot.url}
                 alt={shot.caption || `${title} highlight ${idx + 1}`}
-                width={800}
-                height={480}
-                style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block' }}
+                width={1000}
+                height={560}
+                style={{ width: '100%', maxHeight: 440, objectFit: 'contain', display: 'block', margin: '0 auto' }}
               />
             </div>
-            <div>
-              <span className="tag" style={{ marginBottom: 10 }}>Milestone 0{idx + 1}</span>
-              <h3 style={{ marginTop: 8, marginBottom: 8, fontSize: '1.1rem' }}>
+            <div style={{ padding: '18px 22px' }}>
+              <span className="tag" style={{ marginBottom: 8 }}>Milestone 0{idx + 1}</span>
+              <h3 style={{ marginTop: 8, marginBottom: 6, fontSize: '1.1rem' }}>
                 {shot.caption.split(':')[0] || `Verified Result #${idx + 1}`}
               </h3>
               <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.6, opacity: 0.85 }}>
                 {shot.caption}
               </p>
             </div>
-          </div>
+          </article>
         ))}
       </div>
     </div>

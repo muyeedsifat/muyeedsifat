@@ -29,7 +29,7 @@ export async function GET() {
     console.error('Error fetching projects for llms-full.txt:', err);
   }
 
-  const markdown = `# ${siteConfig.fullName} – Complete Technical & Strategic Knowledge Base
+  const markdown = `# ${siteConfig.fullName} - Complete Technical & Strategic Knowledge Base
 
 > Extended LLM Knowledge Base for ${siteConfig.fullName} (Full-Stack Growth Marketer & Technical AI SEO Architect).
 > Canonical URL: ${baseUrl}

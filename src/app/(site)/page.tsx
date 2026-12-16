@@ -9,8 +9,8 @@ import { projects } from '@/data/projects';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Muyeed Sifat | Digital Marketer & Web Developer — AI SEO, Google Ads & Meta Ads',
-  description: 'Digital marketer helping businesses grow with AI SEO, Google Ads and Meta Ads, with WordPress development available as a supporting skill.',
+  title: 'Muyeed Sifat | Digital Marketer & Web Developer',
+  description: 'Muyeed Sifat | Digital Marketer & Web Developer helping businesses grow with AI SEO, Google Ads, Meta Ads, and WordPress development.',
   path: '/'
 });
 
@@ -20,10 +20,10 @@ export default function HomePage() {
       <section className="hero">
         <div className="container heroGrid">
           <div className="heroCopy">
-            <span className="eyebrow">Muyeed Sifat • Digital Marketer &amp; Web Developer</span>
+            <span className="eyebrow">AI SEO • Google Ads • Meta Ads • WordPress</span>
             <h1 className="heroTitle">
-              <span className="heroLine1">Digital Marketing That</span>
-              <span className="heroLine2">Drives Growth</span>
+              <span className="heroLine1">Muyeed Sifat</span>
+              <span className="heroLine2">Digital Marketer &amp; Web Developer</span>
             </h1>
             <p className="lead">I help businesses grow through AI SEO, Google Ads and Meta Ads. When the website or landing page needs improvement too, I can handle the WordPress side as well.</p>
             <div className="btnRow"><Link className="btn btnPrimary" href="/contact">Let&apos;s Talk</Link><Link className="btn btnSecondary" href="/projects">View Projects</Link></div>

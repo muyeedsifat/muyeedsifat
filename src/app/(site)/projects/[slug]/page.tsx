@@ -192,6 +192,51 @@ export default async function ProjectDetailPage({
             dangerouslySetInnerHTML={{ __html: project.description }}
           />
 
+          {project.screenshots && project.screenshots.length > 0 && (
+            <div style={{ display: 'grid', gap: 20 }}>
+              <div>
+                <span className="eyebrow">Verified Performance &amp; Proof Gallery</span>
+                <h2 style={{ marginTop: 6, marginBottom: 6, fontSize: '1.4rem' }}>
+                  Campaign Analytics &amp; Live SERP Evidence ({project.screenshots.length} Proofs)
+                </h2>
+                <p style={{ margin: 0, opacity: 0.8, fontSize: '0.95rem' }}>
+                  Each screenshot below documents verified search console, analytics, or ranking milestones achieved during this engagement.
+                </p>
+              </div>
+              <div className="grid2" style={{ gap: 20 }}>
+                {project.screenshots.map((shot, idx) => (
+                  <figure
+                    key={shot.url}
+                    className="card"
+                    style={{
+                      margin: 0,
+                      padding: 0,
+                      overflow: 'hidden',
+                      display: 'flex',
+                      flexDirection: 'column'
+                    }}
+                  >
+                    <div style={{ position: 'relative', background: '#f8fafc' }}>
+                      <Image
+                        src={shot.url}
+                        alt={shot.caption || `${project.title} proof ${idx + 1}`}
+                        width={900}
+                        height={540}
+                        style={{ width: '100%', height: 'auto', display: 'block' }}
+                      />
+                    </div>
+                    <figcaption style={{ padding: '14px 18px', fontSize: '0.9rem', lineHeight: 1.5 }}>
+                      <span className="tag" style={{ marginRight: 8 }}>
+                        Proof {idx + 1} of {project.screenshots!.length}
+                      </span>
+                      {shot.caption}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Related Case Studies for Internal Linking */}
           <div style={{ borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: 32 }}>
             <h2 style={{ marginBottom: 18, fontSize: '1.35rem' }}>Related Case Studies</h2>

@@ -235,13 +235,13 @@ export async function getProjects(): Promise<Project[]> {
       if (!error && Array.isArray(data)) {
         return data.map((row) => ({
           id: row.id,
-          title: row.title,
+          title: String(row.title || '').replace(/\s*[–—]\s*/g, ' | '),
           slug: row.slug,
           category: row.category,
           client: row.client || '',
           timeline: row.timeline || '',
-          description: row.description || '',
-          result: row.result || '',
+          description: String(row.description || '').replace(/[–—]/g, '-'),
+          result: String(row.result || '').replace(/[–—]/g, '-'),
           metrics: Array.isArray(row.metrics) ? row.metrics : [],
           featuredImage: row.featured_image || '',
           featuredAlt: row.featured_alt || '',

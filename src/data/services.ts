@@ -75,9 +75,9 @@ export const services: ServiceData[] = [
       { title: 'Measurable execution', description: 'Actions are tied to visibility, rankings, organic traffic and business-relevant outcomes.' }
     ],
     projects: [
-      { title: "Hunt's Custom Cargo – AI SEO, AEO & GEO Growth", description: 'Scaled commercial trailer manufacturer from regional obscurity to 12.6K organic clicks, 400K impressions, and #1 AI Overview citations.' },
-      { title: 'Black Magic Tan Australia – AEO & AI Overviews Placement', description: 'Earned featured product citation inside Google AI Overviews and secured #1 Local Pack positioning across Australian metro areas.' },
-      { title: 'Ubiz Floral & Decor – Wedding Decor E-Commerce & AEO', description: 'Captured top transactional rankings for wedding candelabras and high-volume conversational AEO sizing queries.' }
+      { title: "Hunt's Custom Cargo - AI SEO, AEO & GEO Growth", description: 'Scaled commercial trailer manufacturer from regional obscurity to 12.6K organic clicks, 400K impressions, and #1 AI Overview citations.' },
+      { title: 'Black Magic Tan Australia - AEO & AI Overviews Placement', description: 'Earned featured product citation inside Google AI Overviews and secured #1 Local Pack positioning across Australian metro areas.' },
+      { title: 'Ubiz Floral & Decor - Wedding Decor E-Commerce & AEO', description: 'Captured top transactional rankings for wedding candelabras and high-volume conversational AEO sizing queries.' }
     ],
     articles: ['Generative AI Search: How AI Changes Search Results', 'AEO vs GEO vs SEO: Complete Optimization Framework', 'High Intent PPC Keywords: Commercial Search Research'],
     faqs: [
@@ -147,8 +147,8 @@ export const services: ServiceData[] = [
     ],
     projects: [
       { title: 'Search Campaign Restructure & Intent Alignment', description: 'Rebuilt account structure around commercial intent themes, reducing cost-per-acquisition by 34% while lifting qualified leads by 62%.' },
-      { title: 'Elite Bath Solutions – Local Intent Conversion Strategy', description: 'Captured high-ticket local bathroom remodeling search volume with tightly aligned ad assets and landing-page message matching.' },
-      { title: 'Admeth Industrial – Singapore B2B Search Dominance', description: 'Engineered high-intent B2B search campaigns connecting enterprise engineering buyers with precision industrial heat exchanger units.' }
+      { title: 'Elite Bath Solutions - Local Intent Conversion Strategy', description: 'Captured high-ticket local bathroom remodeling search volume with tightly aligned ad assets and landing-page message matching.' },
+      { title: 'Admeth Industrial - Singapore B2B Search Dominance', description: 'Engineered high-intent B2B search campaigns connecting enterprise engineering buyers with precision industrial heat exchanger units.' }
     ],
     articles: ['Google Ads Campaign Structure for Maximum Conversions', 'High Intent PPC Keywords: Commercial Search Research', 'AEO vs GEO vs SEO: Complete Optimization Framework'],
     faqs: [
@@ -218,8 +218,8 @@ export const services: ServiceData[] = [
     ],
     projects: [
       { title: 'Meta Ads Creative Testing & Retargeting Funnel', description: 'Engineered modular hook and format testing across Facebook & Instagram, generating 3.8x blended ROAS and reducing customer acquisition cost by 45%.' },
-      { title: 'Tennis Equipment Dominance – E-Commerce Scaling', description: 'Scaled direct-to-consumer sports gear revenue through multi-stage retargeting, dynamic catalog ads, and top-of-funnel video creative sprints.' },
-      { title: 'Black Magic Tan Australia – DTC Social Acquisition', description: 'Integrated Meta video hooks with search retargeting to maximize branded sales volume across competitive Australian beauty markets.' }
+      { title: 'Tennis Equipment Dominance - E-Commerce Scaling', description: 'Scaled direct-to-consumer sports gear revenue through multi-stage retargeting, dynamic catalog ads, and top-of-funnel video creative sprints.' },
+      { title: 'Black Magic Tan Australia - DTC Social Acquisition', description: 'Integrated Meta video hooks with search retargeting to maximize branded sales volume across competitive Australian beauty markets.' }
     ],
     articles: ['Meta Ads Audience Testing Framework for Predictable Scale', 'Google Ads Campaign Structure for Maximum Conversions', 'Generative AI Search: How AI Changes Search Results'],
     faqs: [
@@ -289,8 +289,8 @@ export const services: ServiceData[] = [
     ],
     projects: [
       { title: 'WordPress High-Conversion Landing Page & Speed Optimization', description: 'Engineered sub-800ms load times, 99 mobile Core Web Vitals score, and lifted direct conversion rates by 42% on marketing pages.' },
-      { title: "Hunt's Custom Cargo – Custom Web Architecture", description: 'Architected Elementor-backed catalog and product spec layouts with structured schema to support rapid direct quote submissions.' },
-      { title: 'Ubiz Floral & Decor – Fast-Loading E-Commerce Architecture', description: 'Rebuilt heavy product gallery templates, eliminating Cumulative Layout Shift and boosting organic search interaction rates.' }
+      { title: "Hunt's Custom Cargo - Custom Web Architecture", description: 'Architected Elementor-backed catalog and product spec layouts with structured schema to support rapid direct quote submissions.' },
+      { title: 'Ubiz Floral & Decor - Fast-Loading E-Commerce Architecture', description: 'Rebuilt heavy product gallery templates, eliminating Cumulative Layout Shift and boosting organic search interaction rates.' }
     ],
     articles: ['WordPress Speed Optimization Checklist for Peak Performance', 'Generative AI Search: How AI Changes Search Results', 'AEO vs GEO vs SEO: Complete Optimization Framework'],
     faqs: [

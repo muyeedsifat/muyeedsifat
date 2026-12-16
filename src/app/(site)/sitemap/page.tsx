@@ -34,7 +34,7 @@ const faqs = [
   {
     question: 'How are priority and change frequencies determined?',
     answer:
-      'Core conversion corridors (Home, Services, Case Studies) carry 0.9–1.0 priorities with weekly check intervals, while individual published articles and informational pages carry 0.7–0.8 priorities with monthly review cycles.',
+      'Core conversion corridors (Home, Services, Case Studies) carry 0.9-1.0 priorities with weekly check intervals, while individual published articles and informational pages carry 0.7-0.8 priorities with monthly review cycles.',
   },
 ];
 

@@ -10,7 +10,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const personSchema = {
     '@context': 'https://schema.org', '@type': 'Person', name: siteConfig.fullName, jobTitle: siteConfig.role,
     url: getSiteUrl(), image: `${getSiteUrl()}/images/hero-muyeed.webp`, email: `mailto:${siteConfig.email}`,
-    sameAs: [siteConfig.linkedIn, siteConfig.upwork, siteConfig.gbpUrl, siteConfig.gbpKgUrl, siteConfig.twitter, siteConfig.discord],
+    sameAs: [siteConfig.linkedIn, siteConfig.upwork, siteConfig.fiverr, siteConfig.gbpUrl, siteConfig.gbpKgUrl, siteConfig.twitter, siteConfig.discord],
     hasMap: siteConfig.gbpUrl,
     knowsAbout: ['Digital Marketing','AI SEO','Search Engine Optimization','Answer Engine Optimization','Generative Engine Optimization','Google Ads','Meta Ads','WordPress Development']
   };
@@ -35,7 +35,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       longitude: 90.4012362
     },
     hasMap: siteConfig.gbpUrl,
-    sameAs: [siteConfig.gbpUrl, siteConfig.gbpKgUrl, siteConfig.linkedIn, siteConfig.upwork, siteConfig.twitter],
+    sameAs: [siteConfig.gbpUrl, siteConfig.gbpKgUrl, siteConfig.linkedIn, siteConfig.upwork, siteConfig.fiverr, siteConfig.twitter],
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],

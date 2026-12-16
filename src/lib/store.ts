@@ -235,7 +235,7 @@ export async function getProjects(): Promise<Project[]> {
       if (!error && Array.isArray(data)) {
         return data.map((row) => ({
           id: row.id,
-          title: String(row.title || '').replace(/\s*[–—]\s*/g, ' | '),
+          title: String(row.title || '').replace(/\s+[-–—]\s+/g, ' | '),
           slug: row.slug,
           category: row.category,
           client: row.client || '',

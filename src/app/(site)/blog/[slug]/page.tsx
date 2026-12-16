@@ -58,7 +58,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
       <article>
         <header className="articleHero">
-          <div className="container articleWrap">
+          <div className="container">
             <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: post.title }]} />
             <span className="tag">{post.categories?.[0] || 'Digital Marketing'}</span>
             <h1>{post.title}</h1>

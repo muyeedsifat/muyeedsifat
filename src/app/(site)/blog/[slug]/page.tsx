@@ -91,15 +91,84 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </header>
 
         <section className="section" style={{ paddingTop: 20 }}>
-          <div className="container articleWrap">
-            {post.content && post.content.length > 200 ? (
-              <div
-                className="articleContent richHtmlBlock"
-                dangerouslySetInnerHTML={{ __html: post.content }}
-              />
-            ) : (
-              <ArticleBlocks blocks={post.blocks || []} />
-            )}
+          <div className="container blogPostLayout">
+            <div style={{ minWidth: 0 }}>
+              {post.content && post.content.length > 200 ? (
+                <div
+                  className="articleContent richHtmlBlock"
+                  dangerouslySetInnerHTML={{ __html: post.content }}
+                />
+              ) : (
+                <ArticleBlocks blocks={post.blocks || []} />
+              )}
+            </div>
+
+            <aside className="blogServiceSidebar" aria-label="Relevant Services">
+              <div className="card" style={{ padding: '20px', display: 'grid', gap: 14, background: '#f8fafc' }}>
+                <div>
+                  <span className="eyebrow">Recommended Services</span>
+                  <h3 style={{ margin: '6px 0 0', fontSize: '1.1rem' }}>Grow With Muyeed</h3>
+                </div>
+                {[
+                  {
+                    title: 'AI SEO, AEO & GEO',
+                    desc: 'Rank on Google Search, AI Overviews, and ChatGPT citations.',
+                    href: '/services/ai-seo',
+                    match: 'AI SEO'
+                  },
+                  {
+                    title: 'Google Ads Management',
+                    desc: 'High-intent search & value-based bidding for qualified leads.',
+                    href: '/services/google-ads',
+                    match: 'Google Ads'
+                  },
+                  {
+                    title: 'Meta Ads Management',
+                    desc: 'Creative testing & retargeting funnels built for ROAS.',
+                    href: '/services/meta-ads',
+                    match: 'Meta Ads'
+                  },
+                  {
+                    title: 'WordPress Development',
+                    desc: 'Fast Core Web Vitals & high-converting landing pages.',
+                    href: '/services/wordpress-development',
+                    match: 'WordPress'
+                  }
+                ]
+                  .sort((a, b) => {
+                    const cats = (post.categories || []).join(' ').toLowerCase();
+                    const aMatch = cats.includes(a.match.toLowerCase()) ? -1 : 0;
+                    const bMatch = cats.includes(b.match.toLowerCase()) ? -1 : 0;
+                    return aMatch - bMatch;
+                  })
+                  .slice(0, 3)
+                  .map((svc) => (
+                    <Link
+                      key={svc.href}
+                      href={svc.href}
+                      style={{
+                        display: 'block',
+                        padding: '14px',
+                        borderRadius: 10,
+                        background: '#ffffff',
+                        border: '1px solid #e2e8f0',
+                        textDecoration: 'none',
+                        color: 'inherit'
+                      }}
+                    >
+                      <strong style={{ display: 'block', fontSize: '0.95rem', marginBottom: 4 }}>
+                        {svc.title}
+                      </strong>
+                      <span style={{ display: 'block', fontSize: '0.84rem', opacity: 0.78, lineHeight: 1.45 }}>
+                        {svc.desc}
+                      </span>
+                    </Link>
+                  ))}
+                <Link href="/contact" className="btn btnPrimary" style={{ textAlign: 'center' }}>
+                  Book Free Audit →
+                </Link>
+              </div>
+            </aside>
           </div>
         </section>
       </article>

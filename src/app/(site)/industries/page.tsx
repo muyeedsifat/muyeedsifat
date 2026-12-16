@@ -107,22 +107,60 @@ export default function IndustriesPage() {
 
       <section className="section">
         <div className="container">
-          <div className="grid3">
+          <div className="grid3" style={{ alignItems: 'stretch' }}>
             {industries.map((industry) => (
-              <article key={industry.name} className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: 18 }}>
-                <div>
+              <article
+                key={industry.name}
+                className="card"
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: 18,
+                  overflow: 'hidden',
+                  wordBreak: 'break-word',
+                  minWidth: 0
+                }}
+              >
+                <div style={{ minWidth: 0 }}>
                   <span className="tag">{industry.tag}</span>
-                  <h2 style={{ marginTop: 14, marginBottom: 10 }}>{industry.name}</h2>
-                  <p style={{ marginBottom: 16 }}>{industry.summary}</p>
-                  <ul style={{ paddingLeft: 18, margin: 0, display: 'grid', gap: 8 }}>
-                    {industry.projects.map((project) => (
-                      <li key={project.slug}>
-                        <Link href={`/projects/${project.slug}`} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
-                          {project.title}
-                        </Link>
-                      </li>
+                  <h2 style={{ marginTop: 14, marginBottom: 10, fontSize: '1.3rem', lineHeight: 1.3 }}>
+                    {industry.name}
+                  </h2>
+                  <p style={{ marginBottom: 16, fontSize: '0.95rem', lineHeight: 1.55 }}>
+                    {industry.summary}
+                  </p>
+                  <div
+                    style={{
+                      border: '1px solid rgba(0, 0, 0, 0.08)',
+                      borderRadius: 10,
+                      overflow: 'hidden'
+                    }}
+                  >
+                    {industry.projects.map((project, idx) => (
+                      <Link
+                        key={project.slug}
+                        href={`/projects/${project.slug}`}
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 10,
+                          padding: '10px 12px',
+                          backgroundColor: idx % 2 === 0 ? '#f8fafc' : '#ffffff',
+                          textDecoration: 'none',
+                          color: 'inherit',
+                          fontSize: '0.88rem',
+                          fontWeight: 500,
+                          lineHeight: 1.35,
+                          borderTop: idx === 0 ? 'none' : '1px solid rgba(0, 0, 0, 0.06)'
+                        }}
+                      >
+                        <span style={{ minWidth: 0 }}>{project.title}</span>
+                        <span aria-hidden="true" style={{ flexShrink: 0, opacity: 0.6 }}>→</span>
+                      </Link>
                     ))}
-                  </ul>
+                  </div>
                 </div>
                 <div>
                   <Link className="btn btnSecondary" href="/projects">

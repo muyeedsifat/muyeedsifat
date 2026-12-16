@@ -3058,10 +3058,19 @@
   }
 }
 
-/* Global mobile-friendliness safeguards */
+/* Sticky top navigation bar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background-color: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+}
+
+/* Global mobile-friendliness safeguards (overflow-x: clip preserves sticky header) */
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 

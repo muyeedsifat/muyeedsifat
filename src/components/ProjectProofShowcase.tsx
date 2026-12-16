@@ -164,27 +164,37 @@ export function ProjectProofShowcase({
               background: idx % 2 === 0 ? '#ffffff' : '#f8fafc'
             }}
           >
-            <div style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', padding: 16 }}>
+            <div style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', padding: '24px 28px' }}>
               <Image
                 src={shot.url}
                 alt={shot.caption || `${title} highlight ${idx + 1}`}
                 width={1000}
                 height={560}
-                style={{ width: '100%', maxHeight: 440, objectFit: 'contain', display: 'block', margin: '0 auto' }}
+                style={{ width: '100%', maxHeight: 440, objectFit: 'contain', display: 'block', margin: '0 auto', borderRadius: 8 }}
               />
             </div>
-            <div style={{ padding: '22px 26px' }}>
-              <span className="tag" style={{ marginBottom: 8 }}>Milestone 0{idx + 1}</span>
-              <h3 style={{ marginTop: 8, marginBottom: 4, fontSize: '1.15rem' }}>
+            <div style={{ padding: '24px 28px', display: 'grid', gap: 12 }}>
+              <div>
+                <span className="tag">Milestone 0{idx + 1}</span>
+              </div>
+              <h3 style={{ margin: 0, fontSize: '1.2rem', lineHeight: 1.35 }}>
                 {shot.caption.split(':')[0] || `Verified Result #${idx + 1}`}
               </h3>
-              <p style={{ margin: '0 0 14px', fontSize: '0.94rem', fontWeight: 500, opacity: 0.85 }}>
+              <p style={{ margin: 0, fontSize: '0.96rem', fontWeight: 500, lineHeight: 1.65, opacity: 0.85 }}>
                 {shot.caption}
               </p>
               {htmlSections[idx] && (
                 <div
                   className="articleBody"
-                  style={{ borderTop: '1px solid #e2e8f0', paddingTop: 14, fontSize: '0.95rem', lineHeight: 1.65 }}
+                  style={{
+                    borderTop: '1px solid #e2e8f0',
+                    paddingTop: 18,
+                    marginTop: 4,
+                    fontSize: '0.97rem',
+                    lineHeight: 1.75,
+                    display: 'grid',
+                    gap: 14
+                  }}
                   dangerouslySetInnerHTML={{ __html: htmlSections[idx] }}
                 />
               )}

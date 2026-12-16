@@ -474,7 +474,7 @@ export function RichTextEditor({
             title="Align Left"
             onClick={() => exec('justifyLeft')}
           >
-            ←
+            
           </button>
           <button
             type="button"
@@ -490,7 +490,7 @@ export function RichTextEditor({
             title="Align Right"
             onClick={() => exec('justifyRight')}
           >
-            →
+           
           </button>
           <button
             type="button"

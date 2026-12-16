@@ -187,6 +187,13 @@ export default async function ProjectDetailPage({
             </Link>
           </div>
 
+          <div className="card" style={{ background: '#f8fafc', padding: '22px 26px', borderLeft: '4px solid #ff6b00' }}>
+            <span className="eyebrow">Executive Summary</span>
+            <p style={{ marginTop: 8, marginBottom: 0, fontSize: '1.02rem', lineHeight: 1.65 }}>
+              {project.result} {project.metaDescription && project.metaDescription !== project.result ? project.metaDescription : ''}
+            </p>
+          </div>
+
           {project.screenshots && project.screenshots.length > 0 && (
             <ProjectProofShowcase title={project.title} screenshots={project.screenshots} />
           )}

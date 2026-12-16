@@ -80,8 +80,8 @@ export const projects: Project[] = [
       "Topical Authority",
       "Local SERP #1"
     ],
-    "metaTitle": "Hunt's Custom Cargo Case Study | SEO, AEO & GEO Growth",
-    "metaDescription": "How topical authority and AEO/GEO strategy drove 12.6K clicks, 1,200+ top 10 keywords, and Google AI Overview citations for Hunt's Custom Cargo.",
+    "metaTitle": "B2B Manufacturing SEO Case Study: Hunt's Cargo | Muyeed",
+    "metaDescription": "See how our b2b manufacturing seo case study for Hunt's Custom Cargo drove 12.6K clicks and 1,200+ Top 10 rankings. Book your free SEO audit today!",
     "focusKeyword": "b2b manufacturing seo case study",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -136,8 +136,8 @@ export const projects: Project[] = [
       "AEO",
       "Technical Optimization"
     ],
-    "metaTitle": "Tennis Equipment E-Commerce SEO Case Study | $91.2K Sales Growth",
-    "metaDescription": "Learn how technical SEO and high-intent content drove $91.2K in sales and 1,000%+ click growth for a global tennis equipment brand.",
+    "metaTitle": "Ecommerce Tennis Equipment SEO Scaling 11x | Muyeed Sifat",
+    "metaDescription": "Explore our ecommerce tennis equipment seo case study that grew monthly organic clicks 11x and revenue 9.8x. Request your free store SEO audit today!",
     "focusKeyword": "ecommerce tennis equipment seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -220,8 +220,8 @@ export const projects: Project[] = [
       "Car Rental",
       "Google Maps"
     ],
-    "metaTitle": "Vision Rent a Car Mykonos Case Study | 878 Customer Actions & 101 Bookings",
-    "metaDescription": "How Google Business Profile optimization captured tourist demand and drove 878 actions for Vision Rent a Car Mykonos.",
+    "metaTitle": "Vision Rent a Car Mykonos Local SEO Case Study | Muyeed",
+    "metaDescription": "See how Vision Rent a Car Mykonos SEO boosted seasonal tourist bookings and #1 Google Maps visibility. Get your custom local SEO growth plan today!",
     "focusKeyword": "Vision Rent a Car Mykonos SEO",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -344,8 +344,8 @@ export const projects: Project[] = [
       "Google Business Profile",
       "AI Search"
     ],
-    "metaTitle": "CA Garage Doors Local SEO Case Study | 505 Calls & +2,700% Chat Leads",
-    "metaDescription": "How targeted Google Business Profile optimization delivered 505 direct phone calls and 1,022 interactions for CA Garage Doors.",
+    "metaTitle": "Garage Door Local SEO: CA Garage Doors Results | Muyeed",
+    "metaDescription": "Discover how garage door local seo for CA Garage Doors drove 505+ direct phone calls and +2,700% chat inquiries. Book your free local SEO audit now!",
     "focusKeyword": "garage door local seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -443,8 +443,8 @@ export const projects: Project[] = [
       "Lead Generation",
       "Store Foot Traffic"
     ],
-    "metaTitle": "Tech Force PR Local SEO Case Study | 1,072 Customer Calls",
-    "metaDescription": "How Google Business Profile optimization generated 1,072 customer calls and 2,598 local interactions for Tech Force PR.",
+    "metaTitle": "Computer Repair Local SEO: Tech Force PR Growth | Muyeed",
+    "metaDescription": "Learn how computer repair local seo for Tech Force PR captured #1 local pack rankings and high-intent repair leads. Request a free SEO review today!",
     "focusKeyword": "computer repair local seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -522,8 +522,8 @@ export const projects: Project[] = [
       "Retail Growth",
       "Call Lead Gen"
     ],
-    "metaTitle": "Jersey Pickle Local SEO Case Study | +110% Calls Lift",
-    "metaDescription": "Discover how local search optimization drove +110% phone calls and 2,598 interactions for Jersey Pickle LLC.",
+    "metaTitle": "Local Retail SEO Case Study: Jersey Pickle LLC | Muyeed",
+    "metaDescription": "See how our local retail seo case study for Jersey Pickle LLC expanded Google Maps discovery and foot traffic. Book your free local growth audit now!",
     "focusKeyword": "local retail seo case study",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -630,8 +630,8 @@ export const projects: Project[] = [
       "ChatGPT SEO",
       "Perplexity AI"
     ],
-    "metaTitle": "US Mobile Lab SEO Case Study | Local Map Pack & Multi-AI Rankings",
-    "metaDescription": "How local SEO and AI search optimization generated patient calls and multi-engine rankings for US Mobile Lab.",
+    "metaTitle": "Healthcare Local SEO: US Mobile Lab Case Study | Muyeed",
+    "metaDescription": "Explore how healthcare local seo for US Mobile Lab scaled mobile testing bookings and local search authority. Book your free healthcare SEO audit today!",
     "focusKeyword": "healthcare local seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -737,8 +737,8 @@ export const projects: Project[] = [
       "Construction Lead Gen",
       "GMB Performance"
     ],
-    "metaTitle": "County Asphalt Local SEO Case Study | +128% Contractor Calls",
-    "metaDescription": "How local search optimization produced a 128% increase in direct calls and 423 customer actions for County Asphalt.",
+    "metaTitle": "Construction Contractor SEO: County Asphalt | Muyeed Sifat",
+    "metaDescription": "See how construction contractor seo for County Asphalt generated qualified paving leads and local #1 rankings. Get your custom contractor SEO plan!",
     "focusKeyword": "construction contractor seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -789,8 +789,8 @@ export const projects: Project[] = [
       "Beauty Brand",
       "Local Pack #1"
     ],
-    "metaTitle": "Black Magic Tan Australia Case Study | AI Overviews & +469% Clicks",
-    "metaDescription": "How AEO content strategy secured Google AI Overview features and +469% click growth for Black Magic Tan Australia.",
+    "metaTitle": "Beauty Ecommerce AEO: Black Magic Tan Results | Muyeed",
+    "metaDescription": "Discover how beauty ecommerce aeo for Black Magic Tan Australia won Google AI Overviews and buyer traffic. Request your free AI SEO audit today!",
     "focusKeyword": "beauty ecommerce aeo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -837,8 +837,8 @@ export const projects: Project[] = [
       "Local Practice",
       "Patient Inquiries"
     ],
-    "metaTitle": "Mental Health Practice SEO Case Study | +900% Click Growth",
-    "metaDescription": "AEO and GEO optimization that drove a 900%+ increase in patient inquiries for an Atlanta counseling practice.",
+    "metaTitle": "Mental Health Practice AEO & GEO Case Study | Muyeed Sifat",
+    "metaDescription": "Learn how mental health practice aeo geo optimization grew local patient bookings and AI answer citations. Book a confidential SEO consultation today!",
     "focusKeyword": "mental health practice aeo geo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -884,8 +884,8 @@ export const projects: Project[] = [
       "Niche Dominance",
       "1.26M Impressions"
     ],
-    "metaTitle": "Cichlidon.co.il SEO Case Study | 36.9K Clicks & 1.26M Impressions",
-    "metaDescription": "How long-term topical authority scaling generated 36.9K organic clicks and 1,300+ top 10 keywords for Cichlidon.co.il.",
+    "metaTitle": "Ecommerce Topical Authority SEO: Cichlidon | Muyeed Sifat",
+    "metaDescription": "See how ecommerce topical authority seo scaled Cichlidon.co.il over 18 months with compounding organic traffic. Request your free SEO audit today!",
     "focusKeyword": "ecommerce topical authority seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -935,8 +935,8 @@ export const projects: Project[] = [
       "Search Console",
       "On-Page Optimization"
     ],
-    "metaTitle": "Lunarnco.com SEO Case Study | +570% Clicks & 5x Impressions",
-    "metaDescription": "Turnaround SEO case study detailing how targeted technical fixes drove a 570% click increase for Lunarnco.com.",
+    "metaTitle": "Organic SEO Turnaround Case Study: Lunarnco | Muyeed Sifat",
+    "metaDescription": "Explore our organic seo turnaround for Lunarnco.com that reversed traffic decline and rebuilt Page 1 rankings. Book your free recovery audit today!",
     "focusKeyword": "organic seo turnaround",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -982,8 +982,8 @@ export const projects: Project[] = [
       "Bilingual SEO",
       "Organic Traffic"
     ],
-    "metaTitle": "Shopify Sleep Brand SEO Case Study | +500% Click Growth",
-    "metaDescription": "How bilingual search strategy and technical indexing fixes drove +500% clicks for a Shopify mattress and sleep brand.",
+    "metaTitle": "Shopify Sleep Brand SEO: Bilingual Store Growth | Muyeed",
+    "metaDescription": "See how Shopify sleep brand seo scaled bilingual organic traffic, product rankings, and direct store checkout revenue. Get your free Shopify SEO audit!",
     "focusKeyword": "shopify sleep brand seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -1025,8 +1025,8 @@ export const projects: Project[] = [
       "Lead Generation",
       "#1 Ranking"
     ],
-    "metaTitle": "Elite Bath Solutions Local SEO Case Study | #1 Google Rankings",
-    "metaDescription": "How targeted local SEO delivered #1 Google rankings for bathroom remodeling in Woodstock and Cartersville, GA.",
+    "metaTitle": "Bathroom Remodeler Local SEO: Elite Bath | Muyeed Sifat",
+    "metaDescription": "Discover how bathroom remodeler local seo for Elite Bath Solutions won #1 rankings across Woodstock & Cartersville. Book your free local SEO audit!",
     "focusKeyword": "bathroom remodeler local seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -1067,8 +1067,8 @@ export const projects: Project[] = [
       "Immigration Law",
       "Local Intent #1"
     ],
-    "metaTitle": "Sony Law Solicitors Case Study | #1 Immigration Solicitors St Albans",
-    "metaDescription": "How local search optimization secured #1 Google rankings for immigration and asylum solicitors in St Albans, UK.",
+    "metaTitle": "Immigration Solicitors St Albans SEO: Sony Law | Muyeed",
+    "metaDescription": "See how immigration solicitors st albans seo for Sony Law Solicitors captured #1 local rankings and client retainers. Book a free legal SEO audit!",
     "focusKeyword": "immigration solicitors st albans seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -1109,8 +1109,8 @@ export const projects: Project[] = [
       "Singapore B2B",
       "Commercial Intent"
     ],
-    "metaTitle": "Admeth Industrial SEO Case Study | Heat Exchanger Singapore Top 3",
-    "metaDescription": "B2B industrial search optimization delivering Top 3 Google rankings for heat exchangers in Singapore.",
+    "metaTitle": "Heat Exchanger Singapore SEO: Admeth B2B Growth | Muyeed",
+    "metaDescription": "Explore how heat exchanger singapore seo for Admeth Industrial won Top 3 B2B rankings across Southeast Asia. Request your free B2B SEO audit today!",
     "focusKeyword": "heat exchanger singapore seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -1151,8 +1151,8 @@ export const projects: Project[] = [
       "Medical Supplies",
       "Singapore"
     ],
-    "metaTitle": "Alcare Supplies SEO Case Study | Wholesale First Aid Top 3",
-    "metaDescription": "E-commerce and wholesale search optimization driving Top 3 Google rankings for first aid supplies in Singapore.",
+    "metaTitle": "Wholesale First Aid Supplies SEO: Alcare SG | Muyeed",
+    "metaDescription": "See how wholesale first aid supplies seo for Alcare Supplies Singapore drove B2B medical procurement leads. Book your free ecommerce SEO audit today!",
     "focusKeyword": "wholesale first aid supplies seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -1193,8 +1193,8 @@ export const projects: Project[] = [
       "Wedding Decor",
       "Conversational AI"
     ],
-    "metaTitle": "Ubiz Floral SEO & AEO Case Study | Wedding Candelabras Top 3",
-    "metaDescription": "How AEO and e-commerce SEO captured Top 3 rankings for wedding candelabras and AI search queries for Ubiz Floral.",
+    "metaTitle": "Wedding Candelabras SEO & AEO: Ubiz Floral | Muyeed Sifat",
+    "metaDescription": "Discover how wedding candelabras seo aeo optimization for Ubiz Floral boosted organic visibility and event orders. Request a free store audit today!",
     "focusKeyword": "wedding candelabras seo aeo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -1235,8 +1235,8 @@ export const projects: Project[] = [
       "CPA Reduction",
       "B2B Demand Gen"
     ],
-    "metaTitle": "Google Ads Restructure Case Study | -38% CPA Reduction",
-    "metaDescription": "How campaign restructuring and negative keyword sculpting reduced cost per acquisition by 38%.",
+    "metaTitle": "Google Ads Campaign Restructure for B2B SaaS | Muyeed",
+    "metaDescription": "See how our Google Ads campaign restructure cut wasted spend and scaled qualified B2B SaaS pipeline. Book your free Google Ads account audit today!",
     "focusKeyword": "google ads campaign restructure",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -1277,8 +1277,8 @@ export const projects: Project[] = [
       "ROAS Scaling",
       "Creative Testing"
     ],
-    "metaTitle": "Meta Ads Creative Testing Case Study | 3.4x Blended ROAS",
-    "metaDescription": "Structured creative testing and audience segmentation delivering 3.4x ROAS on Meta Ads.",
+    "metaTitle": "Meta Ads Retargeting Funnel: 3.4x ROAS Growth | Muyeed",
+    "metaDescription": "Explore how our Meta Ads retargeting funnel and creative testing framework scaled consumer brand sales to 3.4x ROAS. Get your free Meta Ads audit!",
     "focusKeyword": "meta ads retargeting funnel",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
@@ -1319,8 +1319,8 @@ export const projects: Project[] = [
       "Core Web Vitals",
       "Conversion Rate Optimization"
     ],
-    "metaTitle": "WordPress Speed Optimization Case Study | 98/100 Mobile PageSpeed",
-    "metaDescription": "How custom WordPress optimization took a client site to a 98/100 PageSpeed score and boosted inquiries by 22%.",
+    "metaTitle": "WordPress Conversion Rate Optimization Results | Muyeed",
+    "metaDescription": "See how WordPress conversion rate optimization and Core Web Vitals speed fixes lifted mobile conversions by 22%. Book your free site audit today!",
     "focusKeyword": "wordpress conversion rate optimization",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"

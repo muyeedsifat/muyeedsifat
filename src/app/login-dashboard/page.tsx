@@ -31,7 +31,7 @@ export default function LoginDashboardPage() {
         <div style={{ marginTop: 24, paddingTop: 18, borderTop: '1px solid var(--line)', textAlign: 'center', fontSize: '0.82rem', color: '#888' }}>
           <p style={{ margin: '0 0 6px' }}>Default access: <code>muyeed</code> / <code>ChangeMe!2026</code></p>
           <p style={{ margin: 0 }}>
-            <a href="/" style={{ color: 'var(--orange-dark)', fontWeight: 600 }}>← Return to Website</a>
+            <a href="/" style={{ color: 'var(--orange-dark)', fontWeight: 600 }}>Return to Website</a>
           </p>
         </div>
       </div>

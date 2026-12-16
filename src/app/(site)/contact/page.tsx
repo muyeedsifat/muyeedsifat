@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { ContactForm } from '@/components/ContactForm';
@@ -31,7 +31,7 @@ export default function ContactPage() {
                   <span className="contactLinkLabel">Email Directly</span>
                   <span className="contactLinkVal">{siteConfig.email}</span>
                 </div>
-                <span className="contactLinkArrow" aria-hidden="true">→</span>
+                <span className="contactLinkArrow" aria-hidden="true"></span>
               </a>
               <a className="contactLinkItem" href={siteConfig.linkedIn} target="_blank" rel="noopener noreferrer">
                 <span className="contactIconBox" aria-hidden="true">
@@ -41,7 +41,7 @@ export default function ContactPage() {
                   <span className="contactLinkLabel">LinkedIn Profile</span>
                   <span className="contactLinkVal">Connect on LinkedIn</span>
                 </div>
-                <span className="contactLinkArrow" aria-hidden="true">→</span>
+                <span className="contactLinkArrow" aria-hidden="true"></span>
               </a>
               <a className="contactLinkItem" href="https://wa.me/8801576624428?text=Hi%20Muyeed,%20I%20would%20like%20to%20discuss%20a%20digital%20marketing%20project." target="_blank" rel="noopener noreferrer">
                 <span className="contactIconBox" aria-hidden="true" style={{ background: 'rgba(37, 211, 102, 0.15)', color: '#25D366' }}>
@@ -51,7 +51,7 @@ export default function ContactPage() {
                   <span className="contactLinkLabel">WhatsApp Chat</span>
                   <span className="contactLinkVal">Message on WhatsApp</span>
                 </div>
-                <span className="contactLinkArrow" aria-hidden="true">→</span>
+                <span className="contactLinkArrow" aria-hidden="true"></span>
               </a>
               <a className="contactLinkItem" href={siteConfig.upwork} target="_blank" rel="noopener noreferrer">
                 <span className="contactIconBox" aria-hidden="true">
@@ -61,7 +61,7 @@ export default function ContactPage() {
                   <span className="contactLinkLabel">Upwork Profile</span>
                   <span className="contactLinkVal">Hire on Upwork</span>
                 </div>
-                <span className="contactLinkArrow" aria-hidden="true">→</span>
+                <span className="contactLinkArrow" aria-hidden="true"></span>
               </a>
               <a className="contactLinkItem" href={siteConfig.gbpUrl} target="_blank" rel="noopener noreferrer">
                 <span className="contactIconBox" aria-hidden="true" style={{ background: 'rgba(66, 133, 244, 0.12)', color: '#4285F4' }}>
@@ -71,7 +71,7 @@ export default function ContactPage() {
                   <span className="contactLinkLabel">Google Business Profile</span>
                   <span className="contactLinkVal">Verified Presence</span>
                 </div>
-                <span className="contactLinkArrow" aria-hidden="true">→</span>
+                <span className="contactLinkArrow" aria-hidden="true"></span>
               </a>
               <a className="contactLinkItem" href={siteConfig.twitter} target="_blank" rel="noopener noreferrer">
                 <span className="contactIconBox" aria-hidden="true" style={{ background: 'rgba(15, 23, 42, 0.08)', color: '#0f172a' }}>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                   <span className="contactLinkLabel">X / Twitter</span>
                   <span className="contactLinkVal">@muyeed_sifat</span>
                 </div>
-                <span className="contactLinkArrow" aria-hidden="true">→</span>
+                <span className="contactLinkArrow" aria-hidden="true"></span>
               </a>
               <a className="contactLinkItem" href={siteConfig.discord} target="_blank" rel="noopener noreferrer">
                 <span className="contactIconBox" aria-hidden="true" style={{ background: 'rgba(88, 101, 242, 0.12)', color: '#5865F2' }}>
@@ -91,7 +91,7 @@ export default function ContactPage() {
                   <span className="contactLinkLabel">Discord</span>
                   <span className="contactLinkVal">Chat on Discord</span>
                 </div>
-                <span className="contactLinkArrow" aria-hidden="true">→</span>
+                <span className="contactLinkArrow" aria-hidden="true"></span>
               </a>
             </div>
           </aside>

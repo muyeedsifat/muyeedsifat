@@ -9,8 +9,8 @@ import { projects } from '@/data/projects';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Muyeed Sifat | Digital Marketer & Web Developer',
-  description: 'Muyeed Sifat | Digital Marketer & Web Developer helping businesses grow with AI SEO, Google Ads, Meta Ads, and WordPress development.',
+  title: 'Muyeed Sifat | Digital Marketer & Web Developer (2026)',
+  description: 'Muyeed Sifat | Digital Marketer & Web Developer helping brands scale with AI SEO, Google Ads, Meta Ads & WordPress. Book your free growth audit today!',
   path: '/'
 });
 

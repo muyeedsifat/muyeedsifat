@@ -130,7 +130,7 @@ export default async function ProjectDetailPage({
 
           <div className="btnRow" style={{ marginTop: 20 }}>
             <Link className="btn btnPrimary" href="/contact">
-              Get Similar Results →
+              Get Similar Results
             </Link>
             <Link className="btn btnSecondary" href={serviceLink.href}>
               Explore {serviceLink.label}
@@ -208,7 +208,7 @@ export default async function ProjectDetailPage({
               </span>
             </div>
             <Link href={serviceLink.href} className="btn btnPrimary">
-              View Service →
+              View Service
             </Link>
           </div>
 
@@ -244,7 +244,7 @@ export default async function ProjectDetailPage({
             </p>
             <div className="btnRow">
               <Link href="/contact" className="btn btnPrimary">
-                Start Your Growth Plan →
+                Start Your Growth Plan
               </Link>
               <Link href={serviceLink.href} className="btn btnSecondary">
                 Explore {serviceLink.label}
@@ -278,7 +278,7 @@ export default async function ProjectDetailPage({
                     <p style={{ fontSize: '0.88rem', opacity: 0.8, margin: 0 }}>{rel.result}</p>
                   </div>
                   <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#ff6b00' }}>
-                    Read Case Study →
+                    Read Case Study
                   </span>
                 </Link>
               ))}

@@ -194,15 +194,19 @@ export default async function ProjectDetailPage({
             </p>
           </div>
 
-          {project.screenshots && project.screenshots.length > 0 && (
-            <ProjectProofShowcase title={project.title} screenshots={project.screenshots} />
+          {project.screenshots && project.screenshots.length > 0 ? (
+            <ProjectProofShowcase
+              title={project.title}
+              screenshots={project.screenshots}
+              description={project.description}
+            />
+          ) : (
+            <div
+              className="articleBody"
+              style={{ width: '100%' }}
+              dangerouslySetInnerHTML={{ __html: project.description }}
+            />
           )}
-
-          <div
-            className="articleBody"
-            style={{ width: '100%' }}
-            dangerouslySetInnerHTML={{ __html: project.description }}
-          />
 
           {/* Related Case Studies for Internal Linking */}
           <div style={{ borderTop: '1px solid rgba(0,0,0,0.08)', paddingTop: 32 }}>

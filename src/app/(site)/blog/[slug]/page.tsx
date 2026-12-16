@@ -61,8 +61,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="container">
             <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: post.title }]} />
             <span className="tag">{post.categories?.[0] || 'Digital Marketing'}</span>
-            <h1>{post.title}</h1>
-            <p className="lead">{post.excerpt}</p>
+            <h1 style={{ fontSize: 'clamp(1.85rem, 3vw, 2.45rem)', lineHeight: 1.2, maxWidth: '100%' }}>{post.title}</h1>
+            <p className="lead" style={{ maxWidth: '100%' }}>{post.excerpt}</p>
             <div className="metaRow">
               <span>By {post.author || siteConfig.fullName}</span>
               <span>•</span>
@@ -75,14 +75,15 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               </time>
             </div>
             {post.featuredImage && (
-              <div className="articleFeatured">
+              <div className="articleFeatured" style={{ width: '100%', maxWidth: '100%' }}>
                 <Image
                   src={post.featuredImage}
                   alt={post.featuredAlt || post.title}
                   width={1200}
                   height={630}
                   priority
-                  sizes="(max-width: 900px) 100vw, 860px"
+                  sizes="(max-width: 900px) 100vw, 1120px"
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
                   unoptimized
                 />
               </div>

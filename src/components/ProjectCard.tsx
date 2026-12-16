@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
@@ -283,7 +283,7 @@ export function ProjectCard({
             </span>
             {totalSlides > 0 && (
               <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600 }}>
-                {totalSlides} {totalSlides === 1 ? 'Proof' : 'Proofs'} →
+                {totalSlides} {totalSlides === 1 ? 'Proof' : 'Proofs'}
               </span>
             )}
           </div>
@@ -366,8 +366,8 @@ export function ProjectCard({
                   </h4>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <span className="modalProofHint">
-                      <kbd style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}>←</kbd>
-                      <kbd style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}>→</kbd>
+                      <kbd style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}></kbd>
+                      <kbd style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}></kbd>
                       Browse proofs
                     </span>
                   </div>
@@ -470,7 +470,7 @@ export function ProjectCard({
                           color: '#475569'
                         }}
                       >
-                        ← Prev
+                        Prev
                       </button>
                       <button
                         type="button"
@@ -486,7 +486,7 @@ export function ProjectCard({
                           color: 'var(--orange-dark, #c2410c)'
                         }}
                       >
-                        Next →
+                        Next
                       </button>
                     </div>
                   )}
@@ -527,7 +527,7 @@ export function ProjectCard({
               {slug && (
                 <div style={{ marginTop: 16 }}>
                   <Link href={`/projects/${slug}`} className="btn btnPrimary" onClick={() => setIsOpen(false)}>
-                    Read Full Case Study →
+                    Read Full Case Study
                   </Link>
                 </div>
               )}

@@ -9,6 +9,7 @@ export const siteConfig = {
     'Digital marketer helping businesses grow with AI SEO, Google Ads and Meta Ads, with WordPress development available as a supporting skill.',
   linkedIn: 'https://www.linkedin.com/in/muyeedsifat/',
   upwork: 'https://www.upwork.com/freelancers/~01ceafed69d95ddfae',
+  fiverr: 'https://www.fiverr.com/muyeed_growth',
   gbpUrl: 'https://share.google/ADm3RcqrgEBxl5bFO',
   gbpKgUrl: 'https://www.google.com/search?kgmid=/g/11p7n81z4w',
   gbpName: 'Muyeed Sifat | Digital Marketer & Web Developer',

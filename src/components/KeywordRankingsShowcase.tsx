@@ -155,8 +155,8 @@ export function KeywordRankingsShowcase() {
   const categories = ['All', 'Local SEO', 'E-Commerce', 'B2B SEO', 'Legal & Healthcare'];
 
   const filtered = useMemo(() => {
-    if (activeCategory === 'All') return rankingData;
-    return rankingData.filter((item) => item.category === activeCategory);
+    const list = activeCategory === 'All' ? rankingData : rankingData.filter((item) => item.category === activeCategory);
+    return list.length > 1 && list.length % 2 === 1 ? list.slice(0, -1) : list;
   }, [activeCategory]);
 
   return (

@@ -65,10 +65,10 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       <div className={`pagination ${position === 'top' ? 'paginationTop' : 'paginationBottom'}`} aria-label={`Blog pagination (${position})`}>
         {page > 1 ? (
           <Link href={buildPageUrl(page - 1)} className="paginationArrow" aria-label="Previous page">
-            ← Prev
+            Prev
           </Link>
         ) : (
-          <span className="paginationArrow disabled" aria-disabled="true">← Prev</span>
+          <span className="paginationArrow disabled" aria-disabled="true">Prev</span>
         )}
 
         <div className="paginationNumbers">
@@ -83,10 +83,10 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
 
         {page < totalPages ? (
           <Link href={buildPageUrl(page + 1)} className="paginationArrow" aria-label="Next page">
-            Next →
+            Next
           </Link>
         ) : (
-          <span className="paginationArrow disabled" aria-disabled="true">Next →</span>
+          <span className="paginationArrow disabled" aria-disabled="true">Next</span>
         )}
       </div>
     );
@@ -198,11 +198,11 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                       <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                     </h2>
                     <p className="blogCardExcerpt">{post.excerpt}</p>
-                    <div className="metaRow">
+                    <div className="metaRow" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                       <span>Muyeed Sifat</span>
                       <span>•</span>
-                      <Link className="textLink" href={`/blog/${post.slug}`}>
-                        Read Article →
+                      <Link className="textLink" href={`/blog/${post.slug}`} style={{ margin: 0, display: 'inline-flex', alignItems: 'center' }}>
+                        Read Article
                       </Link>
                     </div>
                   </div>

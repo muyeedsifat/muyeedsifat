@@ -82,7 +82,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "Hunt's Custom Cargo Case Study | SEO, AEO & GEO Growth",
     "metaDescription": "How topical authority and AEO/GEO strategy drove 12.6K clicks, 1,200+ top 10 keywords, and Google AI Overview citations for Hunt's Custom Cargo.",
-    "focusKeyword": "Hunt's Custom Cargo SEO",
+    "focusKeyword": "b2b manufacturing seo case study",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -346,7 +346,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "CA Garage Doors Local SEO Case Study | 505 Calls & +2,700% Chat Leads",
     "metaDescription": "How targeted Google Business Profile optimization delivered 505 direct phone calls and 1,022 interactions for CA Garage Doors.",
-    "focusKeyword": "CA Garage Doors Local SEO",
+    "focusKeyword": "garage door local seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -445,7 +445,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "Tech Force PR Local SEO Case Study | 1,072 Customer Calls",
     "metaDescription": "How Google Business Profile optimization generated 1,072 customer calls and 2,598 local interactions for Tech Force PR.",
-    "focusKeyword": "Tech Force PR Local SEO",
+    "focusKeyword": "computer repair local seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -524,7 +524,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "Jersey Pickle Local SEO Case Study | +110% Calls Lift",
     "metaDescription": "Discover how local search optimization drove +110% phone calls and 2,598 interactions for Jersey Pickle LLC.",
-    "focusKeyword": "Jersey Pickle Local SEO",
+    "focusKeyword": "local retail seo case study",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -632,7 +632,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "US Mobile Lab SEO Case Study | Local Map Pack & Multi-AI Rankings",
     "metaDescription": "How local SEO and AI search optimization generated patient calls and multi-engine rankings for US Mobile Lab.",
-    "focusKeyword": "US Mobile Lab SEO",
+    "focusKeyword": "healthcare local seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -739,7 +739,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "County Asphalt Local SEO Case Study | +128% Contractor Calls",
     "metaDescription": "How local search optimization produced a 128% increase in direct calls and 423 customer actions for County Asphalt.",
-    "focusKeyword": "County Asphalt Local SEO",
+    "focusKeyword": "construction contractor seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -791,7 +791,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "Black Magic Tan Australia Case Study | AI Overviews & +469% Clicks",
     "metaDescription": "How AEO content strategy secured Google AI Overview features and +469% click growth for Black Magic Tan Australia.",
-    "focusKeyword": "Black Magic Tan SEO",
+    "focusKeyword": "beauty ecommerce aeo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -886,7 +886,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "Cichlidon.co.il SEO Case Study | 36.9K Clicks & 1.26M Impressions",
     "metaDescription": "How long-term topical authority scaling generated 36.9K organic clicks and 1,300+ top 10 keywords for Cichlidon.co.il.",
-    "focusKeyword": "cichlidon seo case study",
+    "focusKeyword": "ecommerce topical authority seo",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -937,7 +937,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "Lunarnco.com SEO Case Study | +570% Clicks & 5x Impressions",
     "metaDescription": "Turnaround SEO case study detailing how targeted technical fixes drove a 570% click increase for Lunarnco.com.",
-    "focusKeyword": "lunarnco seo turnaround",
+    "focusKeyword": "organic seo turnaround",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -1279,7 +1279,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "Meta Ads Creative Testing Case Study | 3.4x Blended ROAS",
     "metaDescription": "Structured creative testing and audience segmentation delivering 3.4x ROAS on Meta Ads.",
-    "focusKeyword": "meta ads creative testing case study",
+    "focusKeyword": "meta ads retargeting funnel",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   },
@@ -1321,7 +1321,7 @@ export const projects: Project[] = [
     ],
     "metaTitle": "WordPress Speed Optimization Case Study | 98/100 Mobile PageSpeed",
     "metaDescription": "How custom WordPress optimization took a client site to a 98/100 PageSpeed score and boosted inquiries by 22%.",
-    "focusKeyword": "wordpress pagespeed optimization",
+    "focusKeyword": "wordpress conversion rate optimization",
     "createdAt": "2026-11-18T00:00:00.000Z",
     "updatedAt": "2026-11-18T00:00:00.000Z"
   }

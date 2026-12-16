@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+﻿import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CTA } from '@/components/CTA';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
@@ -157,7 +157,7 @@ export default function IndustriesPage() {
                         }}
                       >
                         <span style={{ minWidth: 0 }}>{project.title}</span>
-                        <span aria-hidden="true" style={{ flexShrink: 0, opacity: 0.6 }}>→</span>
+                        <span aria-hidden="true" style={{ flexShrink: 0, opacity: 0.6 }}></span>
                       </Link>
                     ))}
                   </div>

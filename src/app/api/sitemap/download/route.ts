@@ -38,7 +38,7 @@ export async function GET() {
   // 1. Primary Pages
   const primaryPages = [
     {
-      title: 'Home – Portfolio & Growth Architecture Overview',
+      title: 'Home - Portfolio & Growth Architecture Overview',
       slug: '',
       path: '/',
       url: absoluteUrl('/'),
@@ -47,7 +47,7 @@ export async function GET() {
       desc: 'Main portfolio overview, primary service pillars, client outcomes, and consultation intake.',
     },
     {
-      title: 'Services Hub – Growth & Acquisition Capabilities',
+      title: 'Services Hub - Growth & Acquisition Capabilities',
       slug: 'services',
       path: '/services',
       url: absoluteUrl('/services'),
@@ -56,7 +56,7 @@ export async function GET() {
       desc: 'Comprehensive directory of digital marketing, AI SEO, paid search, and web performance services.',
     },
     {
-      title: 'Projects & Case Studies – 21 Verified Client Outlines',
+      title: 'Projects & Case Studies - 21 Verified Client Outlines',
       slug: 'projects',
       path: '/projects',
       url: absoluteUrl('/projects'),
@@ -74,7 +74,7 @@ export async function GET() {
       desc: 'In-depth technical guides covering AI Overviews, AEO vs GEO vs SEO, and conversion optimization.',
     },
     {
-      title: 'About Muyeed Sifat – Professional Background & Credentials',
+      title: 'About Muyeed Sifat - Professional Background & Credentials',
       slug: 'about',
       path: '/about',
       url: absoluteUrl('/about'),
@@ -104,7 +104,7 @@ export async function GET() {
 
   // 2. Piller Category Pages (Core Service Pillars)
   const pillarCategoryPages = services.map((s) => ({
-    title: `${s.name} – ${s.title}`,
+    title: `${s.name} - ${s.title}`,
     slug: s.slug,
     path: `/services/${s.slug}`,
     url: absoluteUrl(`/services/${s.slug}`),
@@ -209,7 +209,7 @@ export async function GET() {
   // -------------------------------------------------------------
 
   // README.md
-  const readmeContent = `# ${siteConfig.fullName} – Complete Sitemap Export Archive
+  const readmeContent = `# ${siteConfig.fullName} - Complete Sitemap Export Archive
 
 > Generated: ${nowIso}
 > Canonical Website: ${baseUrl}

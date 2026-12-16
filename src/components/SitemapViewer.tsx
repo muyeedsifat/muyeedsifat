@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import type { SitemapItem } from '@/lib/sitemap-data';
+import type { SitemapItemData } from '@/lib/sitemap-data';
 
 const categoryLabels: Record<string, string> = {
   primary: 'Core Pages',
@@ -12,7 +12,7 @@ const categoryLabels: Record<string, string> = {
   post: 'Blog Articles'
 };
 
-export function SitemapViewer({ items }: { items: SitemapItem[] }) {
+export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
   const [query, setQuery] = useState('');
 
   const filtered = useMemo(() => {
@@ -27,7 +27,7 @@ export function SitemapViewer({ items }: { items: SitemapItem[] }) {
   }, [items, query]);
 
   const grouped = useMemo(() => {
-    const map = new Map<string, SitemapItem[]>();
+    const map = new Map<string, SitemapItemData[]>();
     for (const item of filtered) {
       const list = map.get(item.category) || [];
       list.push(item);

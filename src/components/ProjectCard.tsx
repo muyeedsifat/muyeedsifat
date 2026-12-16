@@ -7,6 +7,7 @@ import Image from 'next/image';
 export function ProjectCard({
   category,
   title,
+  slug,
   description,
   result,
   client,
@@ -19,6 +20,7 @@ export function ProjectCard({
 }: {
   category: string;
   title: string;
+  slug?: string;
   description: string;
   result?: string;
   client?: string;
@@ -522,15 +524,15 @@ export function ProjectCard({
                   ? 'Comprehensive Case Study & Technical Methodology'
                   : 'Project Overview & Strategy'}
               </h4>
-              {/<[a-z][\s\S]*>/i.test(description) ? (
-                <div
-                  className="modalStrategyText"
-                  dangerouslySetInnerHTML={{ __html: description }}
-                />
-              ) : (
-                <p className="modalStrategyText">
-                  {description}
-                </p>
+              <p className="modalStrategyText">
+                {result || description.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 220) + '...'}
+              </p>
+              {slug && (
+                <div style={{ marginTop: 16 }}>
+                  <Link href={`/projects/${slug}`} className="btn btnPrimary" onClick={() => setIsOpen(false)}>
+                    Read Full Case Study →
+                  </Link>
+                </div>
               )}
             </div>
 

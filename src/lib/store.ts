@@ -116,7 +116,7 @@ export async function getPosts(): Promise<Post[]> {
         .select('*')
         .order('published_at', { ascending: false, nullsFirst: false });
       if (!error && Array.isArray(data)) {
-        return data.map((row) => ({
+        const supaPosts: Post[] = data.map((row) => ({
           id: row.id,
           title: row.title,
           slug: row.slug,
@@ -139,6 +139,11 @@ export async function getPosts(): Promise<Post[]> {
           updatedAt: row.updated_at,
           publishedAt: row.published_at || row.created_at
         }));
+        const rawLocal = await readJson<unknown>('posts.json', []);
+        const localPosts: Post[] = Array.isArray(rawLocal) ? (rawLocal as Post[]) : [];
+        const seen = new Set(supaPosts.map((p) => p.slug));
+        const merged = [...supaPosts, ...localPosts.filter((p) => !seen.has(p.slug))];
+        return merged.sort((a, b) => new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime());
       }
       console.warn('[Supabase] Failed to fetch posts, falling back to local JSON:', error?.message);
     }

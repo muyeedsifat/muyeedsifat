@@ -64,7 +64,7 @@ export default function AdminLoginForm() {
       </div>
 
       <button className="btn btnPrimary" type="submit" disabled={loading} style={{ width: '100%', marginTop: '6px' }}>
-        {loading ? 'Authenticating…' : 'Enter Dashboard →'}
+        {loading ? 'Authenticating…' : 'Enter Dashboard'}
       </button>
 
       {error && (

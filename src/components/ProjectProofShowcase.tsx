@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -64,7 +64,7 @@ export function ProjectProofShowcase({
                 cursor: 'pointer'
               }}
             >
-              ← Prev
+              Prev
             </button>
             <button
               type="button"
@@ -79,7 +79,7 @@ export function ProjectProofShowcase({
                 cursor: 'pointer'
               }}
             >
-              Next →
+              Next
             </button>
           </div>
         </div>

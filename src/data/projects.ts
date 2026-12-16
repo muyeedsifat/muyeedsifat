@@ -3,7 +3,7 @@ import { Project } from '@/types/content';
 export const projects: Project[] = [
   {
     "id": "proj-hunt-custom-cargo",
-    "title": "Hunt's Custom Cargo - AI SEO, AEO & GEO Growth",
+    "title": "Hunt's Custom Cargo | AI SEO, AEO & GEO Growth",
     "slug": "hunt-custom-cargo-seo-aeo-geo",
     "category": "AI SEO",
     "client": "Hunt's Custom Cargo",
@@ -88,7 +88,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-tennis-equipment-ecommerce",
-    "title": "Tennis Equipment Dominance - E-Commerce Scaling & Revenue",
+    "title": "Tennis Equipment Dominance | E-Commerce Scaling & Revenue",
     "slug": "tennis-equipment-ecommerce-seo",
     "category": "AI SEO",
     "client": "Global Tennis Equipment Brand",
@@ -144,7 +144,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-vision-rent-a-car-mykonos",
-    "title": "Vision Rent a Car Mykonos - Tourist Vehicle Bookings",
+    "title": "Vision Rent a Car Mykonos | Tourist Vehicle Bookings",
     "slug": "vision-rent-a-car-mykonos",
     "category": "Local SEO",
     "client": "Vision Rent a Car Mykonos",
@@ -228,7 +228,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-ca-garage-doors-local-seo",
-    "title": "CA Garage Doors - Emergency Service Lead Acceleration",
+    "title": "CA Garage Doors | Emergency Service Lead Acceleration",
     "slug": "ca-garage-doors-local-seo",
     "category": "Local SEO",
     "client": "CA Garage Doors",
@@ -352,7 +352,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-tech-force-pr-local-seo",
-    "title": "Tech Force PR - High-Intent Repair Lead Generation",
+    "title": "Tech Force PR | High-Intent Repair Lead Generation",
     "slug": "tech-force-pr-local-seo",
     "category": "Local SEO",
     "client": "Tech Force PR (Computer & Console Repair)",
@@ -451,7 +451,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-jersey-pickle-local-seo",
-    "title": "Jersey Pickle LLC - Local Search & Retail Engagement",
+    "title": "Jersey Pickle LLC | Local Search & Retail Engagement",
     "slug": "jersey-pickle-local-seo",
     "category": "Local SEO",
     "client": "Jersey Pickle LLC",
@@ -530,7 +530,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-us-mobile-lab-local-seo",
-    "title": "US Mobile Lab - In-Home Healthcare & Mobile Testing SEO",
+    "title": "US Mobile Lab | In-Home Healthcare & Mobile Testing SEO",
     "slug": "us-mobile-lab-local-seo",
     "category": "Local SEO",
     "client": "US Mobile Lab",
@@ -638,7 +638,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-county-asphalt-construction-seo",
-    "title": "County Asphalt - Construction & Paving Contractor Inquiries",
+    "title": "County Asphalt | Construction & Paving Contractor Inquiries",
     "slug": "county-asphalt-construction-seo",
     "category": "Local SEO",
     "client": "County Asphalt",
@@ -745,7 +745,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-black-magic-tan-australia",
-    "title": "Black Magic Tan Australia - AEO & AI Overviews Placement",
+    "title": "Black Magic Tan Australia | AEO & AI Overviews Placement",
     "slug": "black-magic-tan-australia-aeo",
     "category": "AI SEO",
     "client": "Black Magic Tan Australia",
@@ -797,7 +797,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-mental-health-counseling-aeo-geo",
-    "title": "Mental Health Counseling Practice - Local Healthcare AEO & GEO",
+    "title": "Mental Health Counseling Practice | Local Healthcare AEO & GEO",
     "slug": "mental-health-counseling-aeo-geo",
     "category": "AI SEO",
     "client": "Atlanta Counseling Practice",
@@ -845,7 +845,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-cichlidon-aquarium-seo",
-    "title": "Cichlidon.co.il - 18-Month Topical Authority Scaling",
+    "title": "Cichlidon.co.il | 18-Month Topical Authority Scaling",
     "slug": "cichlidon-aquarium-seo",
     "category": "AI SEO",
     "client": "Cichlidon.co.il",
@@ -892,7 +892,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-lunarnco-organic-growth-seo",
-    "title": "Lunarnco.com - Turnaround Organic Search Optimization",
+    "title": "Lunarnco.com | Turnaround Organic Search Optimization",
     "slug": "lunarnco-organic-growth-seo",
     "category": "AI SEO",
     "client": "Lunarnco.com",
@@ -943,7 +943,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-sleep-brand-seo",
-    "title": "Shopify Sleep Brand - Bilingual E-Commerce SEO",
+    "title": "Shopify Sleep Brand | Bilingual E-Commerce SEO",
     "slug": "shopify-sleep-brand-seo",
     "category": "AI SEO",
     "client": "Shopify Sleep & Mattress Brand",
@@ -990,7 +990,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-elite-bath-solutions",
-    "title": "Elite Bath Solutions - Local Bathroom Remodeling Dominance",
+    "title": "Elite Bath Solutions | Local Bathroom Remodeling Dominance",
     "slug": "elite-bath-solutions-bathroom-remodeling-seo",
     "category": "Local SEO",
     "client": "Elite Bath Solutions (elitebathsolutions.biz)",
@@ -1033,7 +1033,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-sony-law-solicitors",
-    "title": "Sony Law Solicitors - UK Immigration & Asylum Search Authority",
+    "title": "Sony Law Solicitors | UK Immigration & Asylum Search Authority",
     "slug": "sony-law-solicitors-uk-immigration-seo",
     "category": "Local SEO",
     "client": "Sony Law Solicitors (sonylaw.com)",
@@ -1075,7 +1075,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-admeth-singapore-industrial",
-    "title": "Admeth Industrial - Singapore B2B Heat Exchanger Search Dominance",
+    "title": "Admeth Industrial | Singapore B2B Heat Exchanger Search Dominance",
     "slug": "admeth-singapore-industrial-heat-exchangers-seo",
     "category": "AI SEO",
     "client": "Admeth Industrial (admeth.com)",
@@ -1117,7 +1117,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-alcare-supplies-singapore",
-    "title": "Alcare Supplies - Wholesale Medical & First Aid Supply SEO",
+    "title": "Alcare Supplies | Wholesale Medical & First Aid Supply SEO",
     "slug": "alcare-singapore-wholesale-first-aid-seo",
     "category": "AI SEO",
     "client": "Alcare Supplies (alcare.sg)",
@@ -1159,7 +1159,7 @@ export const projects: Project[] = [
   },
   {
     "id": "proj-ubizfloral-wedding-decor",
-    "title": "Ubiz Floral & Decor - Wedding Decor E-Commerce & AEO Optimization",
+    "title": "Ubiz Floral & Decor | Wedding Decor E-Commerce & AEO Optimization",
     "slug": "ubizfloral-wedding-candelabras-aeo-seo",
     "category": "AI SEO",
     "client": "Ubiz Floral & Decor (ubizfloral.com)",

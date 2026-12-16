@@ -200,7 +200,7 @@ export function KeywordRankingsShowcase() {
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 10 }}>
                   <span className="tag">{item.category}</span>
-                  <span style={{ fontSize: '0.85rem', opacity: 0.75 }}>{item.flag} {item.market}</span>
+                  <span style={{ fontSize: '0.85rem', opacity: 0.75 }}>{item.market}</span>
                 </div>
                 <h3 style={{ margin: '0 0 6px', fontSize: '1.2rem' }}>{item.name}</h3>
                 <p style={{ margin: '0 0 14px', fontSize: '0.92rem', opacity: 0.8 }}>{item.highlight}</p>

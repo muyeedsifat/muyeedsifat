@@ -10,10 +10,12 @@ interface Screenshot {
 
 export function ProjectProofShowcase({
   title,
-  screenshots
+  screenshots,
+  description = ''
 }: {
   title: string;
   screenshots: readonly Screenshot[] | Screenshot[];
+  description?: string;
 }) {
   const [active, setActive] = useState(0);
 
@@ -21,6 +23,14 @@ export function ProjectProofShowcase({
 
   const current = screenshots[active];
   const coreProofs = screenshots.slice(0, 4);
+
+  // Split HTML description by <h4> sections so each milestone image is followed by in-depth analysis
+  const htmlSections = description
+    ? description
+        .split(/(?=<h4>)/i)
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
 
   return (
     <div style={{ display: 'grid', gap: 36 }}>
@@ -163,14 +173,21 @@ export function ProjectProofShowcase({
                 style={{ width: '100%', maxHeight: 440, objectFit: 'contain', display: 'block', margin: '0 auto' }}
               />
             </div>
-            <div style={{ padding: '18px 22px' }}>
+            <div style={{ padding: '22px 26px' }}>
               <span className="tag" style={{ marginBottom: 8 }}>Milestone 0{idx + 1}</span>
-              <h3 style={{ marginTop: 8, marginBottom: 6, fontSize: '1.1rem' }}>
+              <h3 style={{ marginTop: 8, marginBottom: 4, fontSize: '1.15rem' }}>
                 {shot.caption.split(':')[0] || `Verified Result #${idx + 1}`}
               </h3>
-              <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.6, opacity: 0.85 }}>
+              <p style={{ margin: '0 0 14px', fontSize: '0.94rem', fontWeight: 500, opacity: 0.85 }}>
                 {shot.caption}
               </p>
+              {htmlSections[idx] && (
+                <div
+                  className="articleBody"
+                  style={{ borderTop: '1px solid #e2e8f0', paddingTop: 14, fontSize: '0.95rem', lineHeight: 1.65 }}
+                  dangerouslySetInnerHTML={{ __html: htmlSections[idx] }}
+                />
+              )}
             </div>
           </article>
         ))}

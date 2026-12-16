@@ -1,6 +1,5 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
-import localPostsJson from '../../data/posts.json';
 import type { MediaItem, Post, Project, CustomPage, ChatSession, SiteSettings } from '@/types/content';
 import { isSupabaseConfigured, getSupabaseAdmin } from '@/lib/supabase';
 
@@ -140,7 +139,8 @@ export async function getPosts(): Promise<Post[]> {
           updatedAt: row.updated_at,
           publishedAt: row.published_at || row.created_at
         }));
-        const localPosts: Post[] = Array.isArray(localPostsJson) ? (localPostsJson as unknown as Post[]) : [];
+        const rawLocal = await readJson<unknown>('posts.json', []);
+        const localPosts: Post[] = Array.isArray(rawLocal) ? (rawLocal as Post[]) : [];
         const seen = new Set(supaPosts.map((p) => p.slug));
         const merged = [...supaPosts, ...localPosts.filter((p) => !seen.has(p.slug))];
         return merged.sort((a, b) => new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime());

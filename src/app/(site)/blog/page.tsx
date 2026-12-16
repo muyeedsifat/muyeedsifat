@@ -188,9 +188,9 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                   </Link>
 
                   <div className="blogCardBody">
-                    <div className="blogCardMetaTop">
-                      <span className="tag">{post.categories?.[0] || 'Digital Marketing'}</span>
-                      <time dateTime={post.publishedAt || post.updatedAt} className="blogDate">
+                    <div className="blogCardMetaTop" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <span className="tag" style={{ margin: 0 }}>{post.categories?.[0] || 'Digital Marketing'}</span>
+                      <time dateTime={post.publishedAt || post.updatedAt} className="blogDate" style={{ margin: 0, lineHeight: 1 }}>
                         {new Date(post.publishedAt || post.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
                       </time>
                     </div>

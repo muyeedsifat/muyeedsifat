@@ -6,8 +6,8 @@ import { FAQ } from '@/components/FAQ';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Service Locations | Global Digital Marketing by Muyeed',
-  description: 'Digital marketing services for ambitious businesses in the USA, UK, Canada, Australia, and Europe across AI SEO, Google Ads, and Meta Ads.',
+  title: 'Global Digital Marketing Locations | USA, UK & EU | Muyeed',
+  description: 'Digital marketing services for ambitious businesses in the USA, UK, Canada, Australia & Europe across AI SEO, Google Ads & Meta Ads. Book your call now!',
   path: '/locations'
 });
 

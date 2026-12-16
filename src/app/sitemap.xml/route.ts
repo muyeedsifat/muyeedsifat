@@ -104,7 +104,7 @@ export async function GET(request: Request) {
   <div style="max-width:1120px;margin:0 auto;display:grid;gap:20px;">
     <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
       <div>
-        <h1 style="margin:0;font-size:1.35rem;">XML Sitemap — Muyeed Sifat</h1>
+        <h1 style="margin:0;font-size:1.35rem;">XML Sitemap - Muyeed Sifat</h1>
         <p style="margin:4px 0 0;font-size:0.9rem;color:#64748b;">${items.length} URLs • Sitemaps.org 0.9 Protocol</p>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">

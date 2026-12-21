@@ -277,11 +277,22 @@ export function ProjectCard({
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span>View case study &amp; proof</span>
             </span>
-            {totalSlides > 0 && (
-              <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600 }}>
-                {totalSlides} {totalSlides === 1 ? 'Proof' : 'Proofs'}
-              </span>
-            )}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+              {slug && (
+                <Link
+                  href={`/projects/${slug}`}
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ fontSize: '0.78rem', color: '#0f172a', textDecoration: 'underline', fontWeight: 600 }}
+                >
+                  Full Page
+                </Link>
+              )}
+              {totalSlides > 0 && (
+                <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600 }}>
+                  {totalSlides} {totalSlides === 1 ? 'Proof' : 'Proofs'}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </article>

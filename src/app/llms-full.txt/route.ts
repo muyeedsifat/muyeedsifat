@@ -70,7 +70,7 @@ ${projects
     (p, i) => `### Case Study ${i + 1}: ${p.title}
 - **Category:** ${p.category}
 - **Client:** ${p.client || 'Confidential'} | **Timeline:** ${p.timeline || 'Ongoing'}
-- **URL:** ${baseUrl}/projects#${p.slug}
+- **URL:** ${baseUrl}/projects/${p.slug}
 - **Verified Outcome:** ${p.result || 'Consistent commercial growth'}
 - **Key Metrics:** ${p.metrics ? p.metrics.map((m) => `${m.value} ${m.label}`).join(' | ') : 'N/A'}
 

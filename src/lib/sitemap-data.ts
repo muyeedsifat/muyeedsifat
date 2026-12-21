@@ -187,8 +187,8 @@ export async function getSitemapData(): Promise<SitemapSummary> {
     const rawProjects = await getProjects();
     projectItems = rawProjects.map((p) => ({
       id: `project-${p.slug}`,
-      url: absoluteUrl(`/projects#${p.slug}`),
-      path: `/projects#${p.slug}`,
+      url: absoluteUrl(`/projects/${p.slug}`),
+      path: `/projects/${p.slug}`,
       title: p.title,
       category: 'project',
       categoryLabel: 'Project',

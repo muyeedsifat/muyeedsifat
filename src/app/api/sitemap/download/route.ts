@@ -131,8 +131,8 @@ export async function GET() {
   const projectList = projects.map((p) => ({
     title: p.title,
     slug: p.slug,
-    path: `/projects#${p.slug}`,
-    url: absoluteUrl(`/projects#${p.slug}`),
+    path: `/projects/${p.slug}`,
+    url: absoluteUrl(`/projects/${p.slug}`),
     priority: '0.85',
     changefreq: 'weekly',
     desc: p.result || `Verified ${p.category} performance case study.`,
@@ -233,7 +233,7 @@ This archive organizes all website URLs and content assets into segregated, stru
 |---|---|---|
 | Primary Pages | ${primaryPages.length} | / |
 | Piller Category Pages | ${pillarCategoryPages.length} | /services/* |
-| Projects | ${projectList.length} | /projects#* |
+| Projects | ${projectList.length} | /projects/* |
 | Location Pages | ${locationPages.length} | /locations |
 | Blog Posts | ${postList.length} | /blog/* |
 | **Total Published Pages** | **${websitePages.length}** | |

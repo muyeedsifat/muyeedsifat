@@ -7,8 +7,8 @@ import { ServiceCard } from '@/components/ServiceCard';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Digital Marketing Services | Muyeed',
-  description: 'Digital marketing services covering AI SEO, Google Ads and Meta Ads, with WordPress development available as a supporting skill when websites or landing pages need improvement.',
+  title: 'Digital Marketing Services | Muyeed Sifat (2026)',
+  description: 'Digital marketing services covering AI SEO, Google Ads, Meta Ads, and WordPress support to grow qualified leads and revenue. Book a free audit!',
   path: '/services'
 });
 

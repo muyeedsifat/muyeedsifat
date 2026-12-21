@@ -4,7 +4,7 @@ import { getSiteUrl } from '@/lib/site';
 export default function robots(): MetadataRoute.Robots {
   const base = getSiteUrl();
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/admin/', '/api/'] }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/admin/', '/api/', '/login-dashboard'] }],
     sitemap: `${base}/sitemap.xml`,
     host: base
   };

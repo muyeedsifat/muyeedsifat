@@ -213,9 +213,6 @@ export function Footer() {
             <a href="/llms.txt" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.82rem', color: '#888888', textDecoration: 'none' }}>
               llms.txt
             </a>
-            <Link href="/login-dashboard" style={{ fontSize: '0.82rem', color: '#666666', textDecoration: 'none' }}>
-              Dashboard Login ↗
-            </Link>
           </div>
         </div>
       </div>

@@ -67,7 +67,7 @@ ${services
 ${projects
   .map(
     (p) =>
-      `- [${p.title}](${baseUrl}/projects#${p.slug}): ${p.category} case study. Measurable outcome: ${p.result}`
+      `- [${p.title}](${baseUrl}/projects/${p.slug}): ${p.category} case study. Measurable outcome: ${p.result}`
   )
   .join('\n')}
 

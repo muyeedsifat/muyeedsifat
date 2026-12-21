@@ -116,31 +116,37 @@ export async function getPosts(): Promise<Post[]> {
         .select('*')
         .order('published_at', { ascending: false, nullsFirst: false });
       if (!error && Array.isArray(data)) {
-        const supaPosts: Post[] = data.map((row) => ({
-          id: row.id,
-          title: row.title,
-          slug: row.slug,
-          excerpt: row.excerpt || '',
-          status: row.status,
-          author: row.author || 'Muyeed Sifat',
-          featuredImage: row.featured_image || '',
-          featuredAlt: row.featured_alt || '',
-          categories: row.categories || [],
-          tags: row.tags || [],
-          focusKeyword: row.focus_keyword || '',
-          metaTitle: row.meta_title || '',
-          metaDescription: row.meta_description || '',
-          canonicalUrl: row.canonical_url || '',
-          schemaType: row.schema_type || 'BlogPosting',
-          customSchema: row.custom_schema || '',
-          faqs: Array.isArray(row.faqs) ? row.faqs : [],
-          blocks: Array.isArray(row.blocks) ? row.blocks : [],
-          createdAt: row.created_at,
-          updatedAt: row.updated_at,
-          publishedAt: row.published_at || row.created_at
-        }));
         const rawLocal = await readJson<unknown>('posts.json', []);
         const localPosts: Post[] = Array.isArray(rawLocal) ? (rawLocal as Post[]) : [];
+        const localBySlug = new Map(localPosts.map((p) => [p.slug, p]));
+        const supaPosts: Post[] = data.map((row) => {
+          const localMatch = localBySlug.get(row.slug);
+          const supaUpdated = new Date(row.updated_at || 0).getTime();
+          const localUpdated = new Date(localMatch?.updatedAt || 0).getTime();
+          return {
+            id: row.id,
+            title: row.title,
+            slug: row.slug,
+            excerpt: row.excerpt || '',
+            status: row.status,
+            author: row.author || 'Muyeed Sifat',
+            featuredImage: row.featured_image || '',
+            featuredAlt: row.featured_alt || '',
+            categories: row.categories || [],
+            tags: row.tags || [],
+            focusKeyword: row.focus_keyword || '',
+            metaTitle: row.meta_title || '',
+            metaDescription: row.meta_description || '',
+            canonicalUrl: row.canonical_url || '',
+            schemaType: row.schema_type || 'BlogPosting',
+            customSchema: row.custom_schema || '',
+            faqs: Array.isArray(row.faqs) ? row.faqs : [],
+            blocks: Array.isArray(row.blocks) ? row.blocks : [],
+            createdAt: row.created_at,
+            updatedAt: localUpdated > supaUpdated ? (localMatch?.updatedAt as string) : row.updated_at,
+            publishedAt: row.published_at || row.created_at
+          };
+        });
         const seen = new Set(supaPosts.map((p) => p.slug));
         const merged = [...supaPosts, ...localPosts.filter((p) => !seen.has(p.slug))];
         return merged.sort((a, b) => new Date(b.updatedAt || 0).getTime() - new Date(a.updatedAt || 0).getTime());

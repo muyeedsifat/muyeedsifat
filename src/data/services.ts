@@ -16,7 +16,7 @@ export type ServiceData = {
   faqs: ServiceFaq[];
   primary: boolean;
   meaning?: { term: string; definition: string }[];
-  coreServices?: { num: string; stage: string; title: string; deliverables: string[]; href?: string }[];
+  coreServices?: { num: string; stage: string; title: string; deliverables: string[]; href?: string; ctaLabel?: string }[];
 };
 
 export const services: ServiceData[] = [
@@ -110,6 +110,7 @@ export const services: ServiceData[] = [
         stage: 'Starting Point',
         title: 'Website Audit',
         href: '/services/seo-audit',
+        ctaLabel: 'Explore SEO & AI Audit',
         deliverables: [
           'AI Visibility Audit (AEO / GEO readiness)',
           'Technical SEO Audit',
@@ -122,6 +123,7 @@ export const services: ServiceData[] = [
         stage: 'Foundation',
         title: 'Tracking & Analysis',
         href: '/services/seo-audit',
+        ctaLabel: 'Review Audit & Tracking',
         deliverables: [
           'Google Search Console, GA4, Google Tag Manager, Bing Webmaster Tools & Microsoft Clarity setup',
           'Competitor gap & positioning analysis',
@@ -144,6 +146,7 @@ export const services: ServiceData[] = [
         stage: 'On-Site',
         title: 'Technical SEO',
         href: '/services/technical-seo',
+        ctaLabel: 'Explore Technical SEO',
         deliverables: [
           'Google Search Console indexing fixes & canonical optimization',
           'Schema markup implementation & Core Web Vitals speed tuning',
@@ -166,6 +169,7 @@ export const services: ServiceData[] = [
         stage: 'Local Visibility (Optional)',
         title: 'Local SEO',
         href: '/services/local-seo',
+        ctaLabel: 'Explore Local SEO',
         deliverables: [
           'Google Business Profile optimization, posts & review management',
           'Local citations, map directions & NAP consistency audits',
@@ -466,7 +470,53 @@ export const services: ServiceData[] = [
       { question: 'How do you connect my Google Business Profile to my website?', answer: 'Through matching NAP details, LocalBusiness schema with hasMap and sameAs properties, and dedicated location landing pages.' },
       { question: 'Can local SEO help with voice search and AI Maps?', answer: 'Yes. Structured local FAQs and clean entity signals help voice assistants and AI summaries recommend your business.' }
     ],
-    primary: false
+    primary: false,
+    meaning: [
+      {
+        term: 'Local SEO',
+        definition: 'Ranks your Google Business Profile and city pages in the top 3 Map Pack for high-intent local searches.'
+      },
+      {
+        term: 'Local AEO',
+        definition: 'Structures hours, pricing, and service-area answers so voice assistants recommend your business first.'
+      },
+      {
+        term: 'Local GEO',
+        definition: 'Connects GBP, NAP citations, and LocalBusiness schema so AI Maps and ChatGPT verify your local authority.'
+      }
+    ],
+    coreServices: [
+      {
+        num: '01',
+        stage: 'GBP Core',
+        title: 'Google Business Profile Optimization',
+        deliverables: [
+          'Primary & secondary category alignment for maximum local relevance',
+          'Geo-relevant service descriptions, weekly GBP posts & photo optimization',
+          'Q&A seeding and review response frameworks'
+        ]
+      },
+      {
+        num: '02',
+        stage: 'Trust Signals',
+        title: 'Citations & NAP Consistency',
+        deliverables: [
+          'Full Name, Address, Phone (NAP) audit across core and industry directories',
+          'Map citation & driving direction signal reinforcement',
+          'Local link building from regional chambers and community publications'
+        ]
+      },
+      {
+        num: '03',
+        stage: 'On-Site Local',
+        title: 'Location Landing Pages & Local Schema',
+        deliverables: [
+          'Unique city & service-area landing pages with real local project proof',
+          'LocalBusiness, GeoCoordinates, and hasMap JSON-LD schema',
+          'Voice-ready local FAQs for near-me and emergency queries'
+        ]
+      }
+    ]
   },
   {
     slug: 'technical-seo',
@@ -536,7 +586,53 @@ export const services: ServiceData[] = [
       { question: 'Do you work on Shopify, WordPress, and Next.js?', answer: 'Yes. Technical SEO fixes are tailored to your exact CMS or custom framework.' },
       { question: 'Will technical SEO improve my Ahrefs Health Score?', answer: 'Yes. Resolving sitemap, canonical, schema, and redirect issues directly raises your site audit health score.' }
     ],
-    primary: false
+    primary: false,
+    meaning: [
+      {
+        term: 'Technical SEO',
+        definition: 'Eliminates crawl bloat, broken links, and indexing errors so search engines prioritize your revenue pages.'
+      },
+      {
+        term: 'Technical AEO',
+        definition: 'Uses clean semantic HTML, FAQPage schema, and fast mobile rendering for instant answer extraction.'
+      },
+      {
+        term: 'Technical GEO',
+        definition: 'Deploys Organization, Product, and Service JSON-LD plus llms.txt so AI crawlers trust your entity data.'
+      }
+    ],
+    coreServices: [
+      {
+        num: '01',
+        stage: 'Indexation',
+        title: 'Crawl Budget & Canonical Governance',
+        deliverables: [
+          'Google Search Console indexing fixes and faceted filter canonicalization',
+          'XML sitemap hygiene (canonical-only URLs) & robots.txt optimization',
+          'Redirect chain cleanup and 404/broken link resolution'
+        ]
+      },
+      {
+        num: '02',
+        stage: 'Structured Data',
+        title: 'Entity Schema & AI Crawler Readiness',
+        deliverables: [
+          'Zero-error JSON-LD markup for Product, Service, LocalBusiness & FAQPage',
+          'LLMs.txt setup (a technical file that helps AI tools read your site correctly)',
+          'Hreflang configuration for multi-region and multilingual catalogs'
+        ]
+      },
+      {
+        num: '03',
+        stage: 'Performance',
+        title: 'Core Web Vitals & Mobile Speed',
+        deliverables: [
+          'LCP, INP, and CLS optimization across landing pages and product templates',
+          'Image compression, script deferral & render-blocking CSS cleanup',
+          'Mobile-friendliness and layout shift verification'
+        ]
+      }
+    ]
   },
   {
     slug: 'seo-audit',
@@ -606,7 +702,53 @@ export const services: ServiceData[] = [
       { question: 'How long does it take to receive the audit?', answer: 'Most audits and video walkthroughs are delivered within 3 to 5 business days.' },
       { question: 'Can my own developer or writer implement the audit?', answer: 'Yes. Every recommendation is documented with clear instructions and exact URLs for your team.' }
     ],
-    primary: false
+    primary: false,
+    meaning: [
+      {
+        term: 'SEO Diagnostics',
+        definition: 'Pinpoints technical blockers, cannibalization, and crawl waste holding back your organic rankings.'
+      },
+      {
+        term: 'AEO Readiness',
+        definition: 'Evaluates how well your headings, tables, and FAQs win featured snippets and voice answers.'
+      },
+      {
+        term: 'GEO Citation Audit',
+        definition: 'Benchmarks your brand visibility and entity clarity inside Google AI Overviews, ChatGPT, and Perplexity.'
+      }
+    ],
+    coreServices: [
+      {
+        num: '01',
+        stage: '4-Pillar Audit',
+        title: 'Full Website & AI Visibility Audit',
+        deliverables: [
+          'Technical SEO Audit (crawlability, canonicals, schema, Core Web Vitals)',
+          'On-Page SEO Audit (meta tags, H1-H4 hierarchy, internal linking, cannibalization)',
+          'Off-Page & AI Visibility Audit (authority gaps, entity mentions, AEO/GEO readiness)'
+        ]
+      },
+      {
+        num: '02',
+        stage: 'Analytics',
+        title: 'Tracking & Measurement Foundation',
+        deliverables: [
+          'Google Search Console, GA4, Google Tag Manager & Bing Webmaster Tools audit/setup',
+          'Microsoft Clarity heatmaps & conversion event verification',
+          'Competitor reverse-engineering & commercial keyword opportunity mapping'
+        ]
+      },
+      {
+        num: '03',
+        stage: 'Action Plan',
+        title: '90-Day Prioritized Growth Roadmap',
+        deliverables: [
+          'Exact URL-by-URL fix list ranked by traffic and revenue impact',
+          'Loom video walkthrough explaining every priority for your team',
+          'Seamless handoff or transition into monthly execution'
+        ]
+      }
+    ]
   }
 ];
 

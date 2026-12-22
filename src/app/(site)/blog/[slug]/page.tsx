@@ -266,7 +266,67 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         </section>
       )}
 
-      <CTA />
+      {(() => {
+        const hay = `${post.slug} ${(post.categories || []).join(' ')} ${post.focusKeyword || ''}`.toLowerCase();
+        if (hay.includes('local seo') || hay.includes('google business')) {
+          return (
+            <CTA
+              title="Ready to Capture More Map Pack Calls & Local Leads?"
+              text="Turn these Local SEO & Google Business Profile strategies into top-3 Map Pack rankings and qualified phone calls."
+              href="/services/local-seo"
+              buttonLabel="Explore Local SEO Service"
+            />
+          );
+        }
+        if (hay.includes('faceted') || hay.includes('technical seo') || hay.includes('crawl')) {
+          return (
+            <CTA
+              title="Need Help Fixing Technical SEO & Crawl Bloat?"
+              text="Eliminate duplicate parameters, sharpen your schema graph, and unlock cleaner organic indexation across your catalog."
+              href="/services/technical-seo"
+              buttonLabel="Explore Technical SEO Service"
+            />
+          );
+        }
+        if (hay.includes('google ads') || hay.includes('ppc') || hay.includes('value-based') || hay.includes('pmax')) {
+          return (
+            <CTA
+              title="Want Lower Google Ads CPA & Higher Qualified ROAS?"
+              text="Get hands-on campaign restructuring, negative keyword hygiene, and Value-Based Bidding built around real revenue."
+              href="/services/google-ads"
+              buttonLabel="Explore Google Ads Service"
+            />
+          );
+        }
+        if (hay.includes('meta ads') || hay.includes('creative testing') || hay.includes('audience')) {
+          return (
+            <CTA
+              title="Ready to Scale Your Meta Ads Creative & ROAS?"
+              text="Build a repeatable Facebook and Instagram creative testing engine that lowers acquisition cost and scales winning angles."
+              href="/services/meta-ads"
+              buttonLabel="Explore Meta Ads Service"
+            />
+          );
+        }
+        if (hay.includes('wordpress') || hay.includes('core web vitals') || hay.includes('speed')) {
+          return (
+            <CTA
+              title="Need Faster WordPress Speed & Higher Conversions?"
+              text="Pass Core Web Vitals on mobile, cut render-blocking bloat, and turn more organic and paid clicks into leads."
+              href="/services/wordpress-development"
+              buttonLabel="Explore WordPress Service"
+            />
+          );
+        }
+        return (
+          <CTA
+            title="Ready to Win Google Rankings & AI Search Citations?"
+            text="Combine technical SEO, Answer Engine Optimization, and Generative Engine Optimization into one revenue-focused system."
+            href="/services/ai-seo"
+            buttonLabel="Explore AI SEO Service"
+          />
+        );
+      })()}
     </>
   );
 }

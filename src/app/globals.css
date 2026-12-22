@@ -3948,3 +3948,29 @@ body {
 }
 .adminMain { padding: 8px 4px; }
 .adminLayout { gap: 36px; padding: 36px 0 72px; }
+
+/* Unified #F97316 Orange Hover States: Buttons, Main Menu & Footer Menu */
+.btnPrimary:hover,
+.mobileLetsTalkBtn:hover {
+  background: #F97316 !important;
+  color: #FAFAFA !important;
+  border-color: #F97316 !important;
+}
+
+.btnSecondary:hover,
+.buttonSmall:hover {
+  border-color: #F97316 !important;
+  color: #F97316 !important;
+}
+
+.desktopNav > a:hover,
+.navDropdown:hover .navDropdownTrigger,
+.navDropdown.isOpen .navDropdownTrigger,
+.mobileNavItem:hover,
+.mobileDrillBtn:hover,
+.siteFooter a:not(.brand):not(.footerSocialLink):hover,
+.footerCol a:hover,
+.footerLinks a:hover,
+footer a:not(.brand):not(.footerSocialLink):hover {
+  color: #F97316 !important;
+}

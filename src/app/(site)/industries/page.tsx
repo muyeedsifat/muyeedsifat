@@ -147,7 +147,7 @@ export default function IndustriesPage() {
                           justifyContent: 'space-between',
                           gap: 10,
                           padding: '10px 12px',
-                          backgroundColor: idx % 2 === 0 ? '#f8fafc' : '#ffffff',
+                          backgroundColor: idx % 2 === 0 ? '#fafafa' : '#ffffff',
                           textDecoration: 'none',
                           color: 'inherit',
                           fontSize: '0.88rem',

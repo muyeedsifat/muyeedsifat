@@ -4,7 +4,6 @@ import React, { useState, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import type { CustomPage } from '@/types/content';
-import { RichTextEditor } from '@/components/RichTextEditor';
 
 export function PagesManager({ initialPages }: { initialPages: CustomPage[] }) {
   const router = useRouter();
@@ -430,20 +429,144 @@ export function PagesManager({ initialPages }: { initialPages: CustomPage[] }) {
                 </div>
               </div>
 
-              {/* Rich Content Editor */}
+              {/* Separate Section Text Boxes */}
+              <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '22px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px', marginBottom: '16px', flexWrap: 'wrap' }}>
+                  <div>
+                    <h3 style={{ margin: '0 0 4px', fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
+                      Page Sections (Separate Text Boxes)
+                    </h3>
+                    <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
+                      Edit each section heading and body copy in its own dedicated box.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn btnSecondary"
+                    style={{ padding: '6px 12px', fontSize: '0.82rem', minHeight: '36px' }}
+                    onClick={() => {
+                      const current = activePage.sections || [];
+                      updateField('sections', [
+                        ...current,
+                        { id: `sec-${Date.now()}`, heading: `Section ${current.length + 1}`, body: '' }
+                      ]);
+                    }}
+                  >
+                    + Add Section
+                  </button>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+                  {(activePage.sections && activePage.sections.length > 0
+                    ? activePage.sections
+                    : [
+                        { id: 'sec-overview', heading: 'Core Value & Overview', body: '' },
+                        { id: 'sec-process', heading: 'Process & Execution', body: '' },
+                        { id: 'sec-proof', heading: 'Results & Proof', body: '' }
+                      ]
+                  ).map((sec, idx, arr) => (
+                    <div
+                      key={sec.id}
+                      style={{
+                        border: '1px solid #e4e4e7',
+                        borderRadius: '10px',
+                        padding: '16px',
+                        background: '#fafafa',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '10px'
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '10px' }}>
+                        <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#F97316', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                          Section {idx + 1}
+                        </span>
+                        {arr.length > 1 && (
+                          <button
+                            type="button"
+                            style={{ background: 'none', border: 'none', color: '#b91c1c', fontSize: '0.78rem', fontWeight: 650, cursor: 'pointer' }}
+                            onClick={() => {
+                              updateField(
+                                'sections',
+                                arr.filter((_, i) => i !== idx)
+                              );
+                            }}
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 650, color: '#334155', marginBottom: '4px' }}>
+                          Section Heading (H2)
+                        </label>
+                        <input
+                          value={sec.heading}
+                          onChange={(e) => {
+                            const updated = arr.map((item, i) =>
+                              i === idx ? { ...item, heading: e.target.value } : item
+                            );
+                            updateField('sections', updated);
+                          }}
+                          placeholder={`Section ${idx + 1} Heading`}
+                          style={{ width: '100%', padding: '9px 12px', fontSize: '0.9rem', fontWeight: 600, border: '1px solid #cbd5e1', borderRadius: '8px', background: '#fff' }}
+                        />
+                      </div>
+                      <div>
+                        <label style={{ display: 'block', fontSize: '0.78rem', fontWeight: 650, color: '#334155', marginBottom: '4px' }}>
+                          Section Copy
+                        </label>
+                        <textarea
+                          rows={4}
+                          value={sec.body}
+                          onChange={(e) => {
+                            const updated = arr.map((item, i) =>
+                              i === idx ? { ...item, body: e.target.value } : item
+                            );
+                            updateField('sections', updated);
+                          }}
+                          placeholder={`Write copy for Section ${idx + 1}...`}
+                          style={{ width: '100%', padding: '10px 12px', fontSize: '0.88rem', lineHeight: 1.55, border: '1px solid #cbd5e1', borderRadius: '8px', background: '#fff', resize: 'vertical' }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Dedicated CTA Section Boxes */}
               <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '22px' }}>
                 <h3 style={{ margin: '0 0 4px', fontSize: '1.05rem', fontWeight: 700, color: '#0f172a' }}>
-                  Page Story &amp; Extended Content
+                  Bottom Call-to-Action (CTA) Section
                 </h3>
-                <p style={{ margin: '0 0 16px', fontSize: '0.82rem', color: '#64748b' }}>
-                  Format rich text, paragraphs, lists, and headings for this page.
+                <p style={{ margin: '0 0 14px', fontSize: '0.82rem', color: '#64748b' }}>
+                  Customize the CTA heading and description shown at the bottom of this page.
                 </p>
-                <RichTextEditor
-                  value={activePage.lead || ''}
-                  onChange={(html) => updateField('lead', html)}
-                  placeholder="Write page content, value proposition, client services, and structured text..."
-                  minHeight={240}
-                />
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 650, color: '#334155', marginBottom: '6px' }}>
+                      CTA Heading
+                    </label>
+                    <input
+                      value={activePage.ctaTitle || ''}
+                      onChange={(e) => updateField('ctaTitle', e.target.value)}
+                      placeholder="e.g. Ready to Grow Your Digital Marketing?"
+                      style={{ width: '100%', padding: '9px 12px', fontSize: '0.88rem', border: '1px solid #cbd5e1', borderRadius: '8px' }}
+                    />
+                  </div>
+                  <div>
+                    <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 650, color: '#334155', marginBottom: '6px' }}>
+                      CTA Description
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={activePage.ctaText || ''}
+                      onChange={(e) => updateField('ctaText', e.target.value)}
+                      placeholder="Tell me what you want to improve and I'll help identify the right approach..."
+                      style={{ width: '100%', padding: '9px 12px', fontSize: '0.88rem', border: '1px solid #cbd5e1', borderRadius: '8px', resize: 'vertical' }}
+                    />
+                  </div>
+                </div>
               </div>
 
               {/* SEO Options & Live Google Preview */}

@@ -140,19 +140,18 @@ export function RichTextEditor({
     const rows = Math.max(1, Math.min(20, tableRows));
     const cols = Math.max(1, Math.min(10, tableCols));
 
-    let html = '<div class="tableResponsive" style="overflow-x:auto;margin:16px 0;"><table style="width:100%;border-collapse:collapse;border:1px solid #e2e8f0;font-size:0.92rem;text-align:left;">';
+    let html = '<div class="tableResponsive"><table>';
     // Header
-    html += '<thead style="background:#f8fafc;border-bottom:2px solid #cbd5e1;"><tr>';
+    html += '<thead><tr>';
     for (let c = 0; c < cols; c++) {
-      html += `<th style="padding:10px 14px;border:1px solid #e2e8f0;font-weight:700;color:#1e293b;">Header ${c + 1}</th>`;
+      html += `<th>Header ${c + 1}</th>`;
     }
     html += '</tr></thead><tbody>';
     // Rows
     for (let r = 0; r < rows; r++) {
-      const bg = r % 2 === 0 ? '#ffffff' : '#f8fafc';
-      html += `<tr style="background:${bg};border-bottom:1px solid #e2e8f0;">`;
+      html += '<tr>';
       for (let c = 0; c < cols; c++) {
-        html += `<td style="padding:10px 14px;border:1px solid #e2e8f0;">Data ${r + 1},${c + 1}</td>`;
+        html += `<td>Data ${r + 1},${c + 1}</td>`;
       }
       html += '</tr>';
     }

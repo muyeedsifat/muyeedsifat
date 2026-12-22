@@ -92,13 +92,20 @@ export function ChatLogsViewer({ initialChats }: { initialChats: ChatSession[] }
               );
               return (
                 <tr key={log.id}>
-                  <td style={{ fontSize: '0.82rem', color: '#64748b', whiteSpace: 'nowrap' }}>
-                    {new Date(log.timestamp).toLocaleString([], {
-                      month: 'short',
-                      day: 'numeric',
-                      hour: '2-digit',
-                      minute: '2-digit'
-                    })}
+                  <td style={{ fontSize: '0.82rem', color: '#4B4B50', whiteSpace: 'nowrap' }}>
+                    {(() => {
+                      const d = new Date(log.timestamp);
+                      if (Number.isNaN(d.getTime())) return 'Recent';
+                      return new Intl.DateTimeFormat('en-US', {
+                        timeZone: 'Asia/Dhaka',
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        hour12: true
+                      }).format(d);
+                    })()}
                   </td>
                   <td>
                     <span className="adminPill" style={{ fontFamily: 'monospace' }}>
@@ -115,7 +122,7 @@ export function ChatLogsViewer({ initialChats }: { initialChats: ChatSession[] }
                   </td>
                   <td style={{ textAlign: 'right' }}>
                     <a
-                      href={`https://wa.me/8801700000000?text=${cleanUserMsg}`}
+                      href={`https://wa.me/8801576624428?text=${cleanUserMsg}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="buttonSmall"

@@ -61,6 +61,9 @@ export type CustomPage = {
   eyebrow?: string;
   lead?: string;
   heroImage?: string;
+  sections?: { id: string; heading: string; body: string }[];
+  ctaTitle?: string;
+  ctaText?: string;
   blocks?: ContentBlock[];
   metaTitle?: string;
   metaDescription?: string;

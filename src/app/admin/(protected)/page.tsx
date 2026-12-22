@@ -14,7 +14,7 @@ export default async function AdminDashboard() {
   const publishedPosts = posts.filter((p) => p.status === 'published').length;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '28px', maxWidth: '1100px' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '32px', maxWidth: '1240px' }}>
       {/* Clean Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px' }}>
         <div>
@@ -41,9 +41,9 @@ export default async function AdminDashboard() {
         </div>
       </div>
 
-      {/* KPI Stats Grid - Clean & Minimal without emojis */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '16px' }}>
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '20px' }}>
+      {/* KPI Stats Grid */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '20px' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e4e4e7', borderRadius: '14px', padding: '24px' }}>
           <div style={{ fontSize: '0.8rem', fontWeight: 650, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             Articles
           </div>
@@ -93,9 +93,9 @@ export default async function AdminDashboard() {
       </div>
 
       {/* Two Column Layout: Recent Case Studies & Recent Posts */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(460px, 1fr))', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '24px' }}>
         {/* Case Studies */}
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '22px' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e4e4e7', borderRadius: '14px', padding: '26px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <h2 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0, color: '#0f172a' }}>Recent Case Studies</h2>
             <Link href="/admin/projects" style={{ fontSize: '0.82rem', color: 'var(--orange-dark, #F97316)', fontWeight: 600 }}>
@@ -132,7 +132,7 @@ export default async function AdminDashboard() {
         </div>
 
         {/* Recent Posts */}
-        <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '22px' }}>
+        <div style={{ background: '#ffffff', border: '1px solid #e4e4e7', borderRadius: '14px', padding: '26px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <h2 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0, color: '#0f172a' }}>Recent Articles</h2>
             <Link href="/admin/posts" style={{ fontSize: '0.82rem', color: 'var(--orange-dark, #F97316)', fontWeight: 600 }}>

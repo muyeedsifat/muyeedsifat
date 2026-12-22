@@ -873,12 +873,12 @@
 }
 
 .btnPrimary {
-  background: var(--orange-dark);
+  background: #171717;
   color: #ffffff;
 }
 
 .btnPrimary:hover {
-  background: #9a3d00;
+  background: #2c2c2c;
   color: #ffffff;
 }
 
@@ -1255,12 +1255,12 @@
 }
 
 .btnPrimary {
-  background: var(--orange-dark);
+  background: #171717;
   color: #ffffff;
 }
 
 .btnPrimary:hover {
-  background: #9a3d00;
+  background: #2c2c2c;
   color: #ffffff;
 }
 
@@ -1607,12 +1607,12 @@
 }
 
 .btnPrimary {
-  background: var(--orange-dark);
+  background: #171717;
   color: #ffffff;
 }
 
 .btnPrimary:hover {
-  background: #9a3d00;
+  background: #2c2c2c;
   color: #ffffff;
 }
 

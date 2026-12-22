@@ -52,7 +52,7 @@ export default async function IndustryDetailPage({
   const serviceSchema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: `${industry.name} - ${industry.focusKeyword}`,
+    name: `${industry.name} | ${industry.focusKeyword}`,
     description: industry.metaDescription,
     serviceType: industry.focusKeyword,
     url: absoluteUrl(`/industries/${industry.slug}`),

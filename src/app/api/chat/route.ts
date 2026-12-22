@@ -3,86 +3,134 @@ import { getSettings, saveChatLog } from '@/lib/store';
 
 export const runtime = 'nodejs';
 
-function getFallbackReply(query: string, authorName: string): string {
+type ContextualReply = {
+  reply: string;
+  followUpQuestion: string;
+  options: string[];
+};
+
+function getContextualData(query: string, authorName: string, whatsappDisplay: string): ContextualReply {
   const q = query.toLowerCase();
 
-  // 1. Greetings & Openers
   if (/^(hi|hello|hey|greetings|good morning|good afternoon|good evening|who are you|what is this)\b/.test(q)) {
-    return `Hello. I represent ${authorName} for AI SEO, Google Ads, Meta Ads, and performance marketing strategy. What growth channel are you looking to scale?`;
+    return {
+      reply: `Hi! I'm ${authorName}. I work hands-on with brands on AI SEO, Google Ads, Meta Ads, and high-converting WordPress sites. What are you looking to improve right now?`,
+      followUpQuestion: 'Which growth channel is your main priority?',
+      options: [
+        'AI SEO, AEO & Google Rankings',
+        'Google Ads & Lowering CPA',
+        'Meta Ads & Scaling ROAS',
+        'WordPress Speed & Conversion'
+      ]
+    };
   }
 
-  // 2. SEO, AEO, GEO, AI Search & Organic Rankings
   if (q.includes('seo') || q.includes('aeo') || q.includes('geo') || q.includes('search') || q.includes('rank') || q.includes('organic') || q.includes('chatgpt') || q.includes('perplexity')) {
-    return `${authorName} implements technical AI SEO and Generative Engine Optimization (GEO) to rank brands across Google Search, ChatGPT, and Perplexity. Share your target domain or connect on WhatsApp to evaluate an organic audit.`;
+    return {
+      reply: `I build AI SEO, AEO, and GEO systems that help your brand rank in Google Search and get cited directly inside Google AI Overviews, ChatGPT, and Perplexity.`,
+      followUpQuestion: 'Which SEO area do you want to focus on first?',
+      options: [
+        'Earn Google AI Overview & LLM Citations',
+        'Local SEO & Google Map Pack Rankings',
+        'Fix Technical SEO & Crawl Issues',
+        'Request a Free SEO & AI Visibility Audit'
+      ]
+    };
   }
 
-  // 3. Google Ads, PPC, Paid Search
   if (q.includes('google ad') || q.includes('ppc') || q.includes('search ad') || q.includes('adwords') || q.includes('cpa') || q.includes('cpc') || q.includes('ad spend')) {
-    return `Google Ads campaigns are engineered with strict negative keyword trees, high-intent match types, and CPA-capped bidding to maximize qualified lead volume. What is your current monthly ad budget?`;
+    return {
+      reply: `I structure Google Ads around high-intent search terms, strict negative keyword lists, offline CRM conversion tracking, and Value-Based Bidding so your budget goes to buyers rather than wasted clicks.`,
+      followUpQuestion: 'What is your main goal with Google Ads right now?',
+      options: [
+        'Cut Wasted Ad Spend & Lower CPA',
+        'Set Up Value-Based Bidding & Tracking',
+        'Search vs. Performance Max Strategy',
+        'Get a Google Ads Account Audit'
+      ]
+    };
   }
 
-  // 4. Meta Ads, Facebook Ads, Instagram Ads, ROAS
   if (q.includes('meta ad') || q.includes('facebook') || q.includes('instagram') || q.includes('roas') || q.includes('social ad') || q.includes('retargeting') || q.includes('funnel')) {
-    return `Meta Ads campaigns use structured creative testing matrices and warm-audience retargeting funnels (case study verified at 4.2x ROAS). Are you targeting direct e-commerce sales or B2B lead acquisition?`;
+    return {
+      reply: `On Meta Ads, I focus on structured creative testing sprints, clear 3-second video hooks, and full-funnel retargeting so you can scale Facebook and Instagram profitably.`,
+      followUpQuestion: 'Where is your Meta Ads funnel getting stuck?',
+      options: [
+        'Creative Testing & Stronger Ad Hooks',
+        'Scaling Budget While Keeping ROAS',
+        'Retargeting & Landing Page Conversion',
+        'Review My Current Meta Ad Account'
+      ]
+    };
   }
 
-  // 5. General Ads
-  if (q.includes('ad') || q.includes('ads') || q.includes('campaign')) {
-    return `${authorName} manages intent-driven Google Search campaigns and structured Meta testing funnels designed to lower customer acquisition cost. What product or service are you promoting?`;
-  }
-
-  // 6. Pricing, Cost, Rates, Retainer
   if (q.includes('price') || q.includes('cost') || q.includes('pricing') || q.includes('rate') || q.includes('rates') || q.includes('how much') || q.includes('quote') || q.includes('budget') || q.includes('fee') || q.includes('fees') || q.includes('retainer')) {
-    return `Engagements are structured on monthly performance retainers or milestone-based contracts tailored to your scope. Connect directly with ${authorName} on WhatsApp (+8801576624428) with your target goals for an immediate estimate.`;
+    return {
+      reply: `I offer focused one-time audits/projects as well as ongoing monthly growth retainers tailored to your scope and channels. Share your domain or goals and I can give you a clear estimate.`,
+      followUpQuestion: 'Which engagement model fits your team best?',
+      options: [
+        'One-Time Audit or Website Sprint',
+        'Monthly Multi-Channel Growth Retainer',
+        'Hire Me via Upwork or Fiverr',
+        'Send My Scope Directly on WhatsApp'
+      ]
+    };
   }
 
-  // 7. Hiring, Contracts, Availability, Upwork
-  if (q.includes('hire') || q.includes('start') || q.includes('available') || q.includes('contract') || q.includes('work with') || q.includes('onboard') || q.includes('freelance') || q.includes('upwork')) {
-    return `${authorName} accepts contracts through his Top Rated Upwork profile or direct enterprise agreements. He responds fastest on WhatsApp at +8801576624428 to confirm availability and project timelines.`;
-  }
-
-  // 8. Results, Proof, Metrics, Case Studies
-  if (q.includes('result') || q.includes('case') || q.includes('proof') || q.includes('track record') || q.includes('portfolio') || q.includes('metric') || q.includes('roi')) {
-    return `Verified client outcomes include +300% organic growth in AI SEO, a 34% reduction in Google Ads CPA, and 4.2x ROAS in Meta paid funnels. Check the Case Studies section or message ${authorName} for niche-specific data.`;
-  }
-
-  // 9. Audits & Strategy Reviews
-  if (q.includes('audit') || q.includes('review') || q.includes('consult') || q.includes('consultation') || q.includes('call') || q.includes('meeting') || q.includes('check my site')) {
-    return `${authorName} provides actionable audits covering search engine intent, ad budget waste, and conversion funnels. Share your website URL or connect on WhatsApp (+8801576624428) to schedule a strategy review.`;
-  }
-
-  // 10. WordPress, Development, Technical Speed
   if (q.includes('wordpress') || q.includes('website') || q.includes('speed') || q.includes('dev') || q.includes('core web vitals') || q.includes('landing page')) {
-    return `WordPress development is provided as a technical foundation focused on sub-second loading speeds, clean schema markup, and high-converting landing page layouts. What improvements does your site need?`;
+    return {
+      reply: `I optimize WordPress websites and landing pages for sub-second speed, green Core Web Vitals, clean schema markup, and higher mobile conversion rates so your SEO and ad traffic convert better.`,
+      followUpQuestion: 'What website bottleneck are you noticing?',
+      options: [
+        'Slow Mobile Speed & Core Web Vitals',
+        'Low Landing Page Conversion Rate',
+        'Schema Markup & Technical Structure',
+        'Request a WordPress Speed Audit'
+      ]
+    };
   }
 
-  // 11. Contact, WhatsApp, Email, Phone
-  if (q.includes('contact') || q.includes('whatsapp') || q.includes('talk') || q.includes('phone') || q.includes('number') || q.includes('email') || q.includes('message')) {
-    return `You can reach ${authorName} directly on WhatsApp at +8801576624428 or by email at muyeedsifatt@gmail.com for the fastest response.`;
+  if (q.includes('result') || q.includes('case') || q.includes('proof') || q.includes('track record') || q.includes('portfolio') || q.includes('metric') || q.includes('roi')) {
+    return {
+      reply: `My recent client results include 1,200+ Top 10 rankings and 400K impressions for Hunt's Custom Cargo, +900% clicks in healthcare AEO, and $91.2K in e-commerce sales (+1,000% click growth).`,
+      followUpQuestion: 'Which type of case study would you like to explore?',
+      options: [
+        'AI SEO & Local SEO Case Studies',
+        'E-Commerce Growth & Revenue Results',
+        'Google Ads & Meta Ads Performance',
+        'Discuss Similar Results for My Brand'
+      ]
+    };
   }
 
-  // 12. LinkedIn
-  if (q.includes('linkedin')) {
-    return `${authorName} is active on LinkedIn at https://www.linkedin.com/in/muyeedsifat/. Feel free to connect there or message directly on WhatsApp for commercial inquiries.`;
+  if (q.includes('audit') || q.includes('review') || q.includes('consult') || q.includes('consultation') || q.includes('call') || q.includes('meeting') || q.includes('check my site')) {
+    return {
+      reply: `I'd be happy to run a practical audit of your rankings, AI Overview visibility, ad account waste, and landing page speed. You can share your URL right here or message me directly on WhatsApp (${whatsappDisplay}).`,
+      followUpQuestion: 'What would you like me to audit first?',
+      options: [
+        'Full AI SEO & Technical Audit',
+        'Google Ads / Meta Ads Waste Audit',
+        'WordPress Speed & Conversion Audit',
+        'Forward My Site URL on WhatsApp'
+      ]
+    };
   }
 
-  // 13. Twitter / X
-  if (q.includes('twitter') || q.includes('x.com') || q.includes('tweet')) {
-    return `${authorName} shares search insights, PPC frameworks, and growth threads on X (Twitter) at https://x.com/muyeed_sifat.`;
-  }
-
-  // 14. Discord
-  if (q.includes('discord')) {
-    return `You can connect with ${authorName} directly on Discord at https://discord.com/users/1467129420715130883.`;
-  }
-
-  // 15. Default
-  return `${authorName} drives revenue acquisition across AI SEO, Google Ads, and Meta Ads. What growth channel or target metric are you focused on?`;
+  return {
+    reply: `Thanks for reaching out! I handle AI SEO, Google Ads, Meta Ads, and WordPress conversion optimization personally without agency handoffs. Tell me a bit about your business or pick an option below.`,
+    followUpQuestion: 'How can I help you grow this quarter?',
+    options: [
+      'Scale Organic & AI Search Traffic',
+      'Improve Google & Meta Ads ROAS',
+      'Fix WordPress Speed & Conversions',
+      'Message Me Directly on WhatsApp'
+    ]
+  };
 }
 
 export async function POST(request: Request) {
   try {
-    const { message, sessionId, history } = await request.json();
+    const { message, sessionId, history, pagePath } = await request.json();
     const userMessage = String(message || '').trim();
 
     if (!userMessage) {
@@ -92,20 +140,23 @@ export async function POST(request: Request) {
     const settings = await getSettings();
     const apiKey = process.env.GEMINI_API_KEY || settings.geminiApiKey || '';
     const authorName = settings.authorName || 'Muyeed Sifat';
+    const whatsappRaw = settings.whatsappNumber || '+8801576624428';
+    const cleanPhone = whatsappRaw.replace(/[^0-9]/g, '') || '8801576624428';
 
+    const contextual = getContextualData(userMessage, authorName, whatsappRaw);
     let reply = '';
 
     if (apiKey) {
       try {
-        const systemInstruction = `You are the executive AI strategist representing ${authorName}, a Senior Digital Marketer specializing in AI SEO (AEO/GEO), Google Ads, Meta Ads, and performance conversion strategy.
-Verified contact links: WhatsApp +8801576624428, Upwork https://www.upwork.com/freelancers/~01ceafed69d95ddfae, LinkedIn https://www.linkedin.com/in/muyeedsifat/, Email muyeedsifatt@gmail.com.
+        const systemInstruction = `You are ${authorName}, a Digital Marketer & Web Developer specializing in AI SEO (AEO/GEO), Google Ads, Meta Ads, and WordPress conversion optimization.
+Speak directly to the visitor in FIRST PERSON ("I", "my", "me") as if you are chatting with them yourself — never refer to yourself in the third person.
+Verified contact: WhatsApp ${whatsappRaw}, Upwork https://www.upwork.com/freelancers/~01ceafed69d95ddfae, Fiverr https://www.fiverr.com/muyeed_growth, Email muyeedsifatt@gmail.com.
+Current page visitor is viewing: ${pagePath || '/'}.
 
-STRICT CONSTRAINTS:
-1. TONE: Mature, direct, authoritative, and strategic. Speak as a trusted growth consultant to founders and marketing directors.
-2. LENGTH: Exactly 1 to 2 sentences per response. Never write long paragraphs, pleasantries, or bulleted lists.
-3. INTENT FOCUS: Address the client's commercial intent immediately without conversational filler ("Sure!", "Great question!").
-4. CALL TO ACTION: When the user asks about hiring, pricing, audits, or project scopes, direct them to message Muyeed on WhatsApp (+8801576624428) or Upwork.
-5. ZERO EMOJIS: Absolutely never include emojis in any response.`;
+CONSTRAINTS:
+1. TONE: Warm, direct, knowledgeable, conversational, and practical.
+2. LENGTH: 2 short sentences max. No bullet lists or markdown bolding.
+3. ZERO EMOJIS.`;
 
         const formattedContents = [
           ...(Array.isArray(history)
@@ -130,8 +181,8 @@ STRICT CONSTRAINTS:
               systemInstruction: { parts: [{ text: systemInstruction }] },
               contents: formattedContents,
               generationConfig: {
-                maxOutputTokens: 100,
-                temperature: 0.3
+                maxOutputTokens: 110,
+                temperature: 0.35
               }
             })
           }
@@ -139,8 +190,7 @@ STRICT CONSTRAINTS:
 
         if (res.ok) {
           const geminiData = await res.json();
-          const candidateText =
-            geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
+          const candidateText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (candidateText) {
             reply = candidateText.trim();
           }
@@ -151,10 +201,30 @@ STRICT CONSTRAINTS:
     }
 
     if (!reply) {
-      reply = getFallbackReply(userMessage, authorName);
+      reply = contextual.reply;
     }
 
-    // Record chat conversation into Supabase / store
+    // Build pre-filled WhatsApp forwarding URL containing the exact visitor query
+    const forwardText = `Hi Muyeed, I just asked on your website (${pagePath || '/'}): "${userMessage}"`;
+    const whatsappForwardUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(forwardText)}`;
+
+    // Optional server-side webhook notification if configured in environment
+    const webhookUrl = process.env.WHATSAPP_WEBHOOK_URL;
+    if (webhookUrl) {
+      fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'website_chatbot',
+          sessionId,
+          pagePath: pagePath || '/',
+          userMessage,
+          botReply: reply,
+          timestamp: new Date().toISOString()
+        })
+      }).catch(() => {});
+    }
+
     try {
       await saveChatLog({
         sessionId: String(sessionId || `anon-${Date.now()}`),
@@ -167,11 +237,20 @@ STRICT CONSTRAINTS:
       console.warn('[Store] Failed to save chat log:', saveErr);
     }
 
-    return NextResponse.json({ reply, ok: true });
+    return NextResponse.json({
+      reply,
+      followUpQuestion: contextual.followUpQuestion,
+      options: contextual.options,
+      whatsappForwardUrl,
+      ok: true
+    });
   } catch (error) {
     console.error('[Chat API Error]', error);
     return NextResponse.json({
-      reply: 'Muyeed is available for strategy discussions. You can reach him directly on WhatsApp at +8801576624428.',
+      reply: "I'd love to help with your growth strategy. Feel free to send your question directly to my WhatsApp at +8801576624428.",
+      followUpQuestion: 'How would you like to proceed?',
+      options: ['AI SEO & Search Visibility', 'Google & Meta Ads', 'WordPress Speed Audit'],
+      whatsappForwardUrl: 'https://wa.me/8801576624428',
       ok: true
     });
   }

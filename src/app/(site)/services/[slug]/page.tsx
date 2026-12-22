@@ -194,6 +194,111 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      {/* AI SEO Meaning & 7-Step Core Services Breakdown (when defined) */}
+      {service.meaning && service.meaning.length > 0 && (
+        <section className="section sectionSoft">
+          <div className="container">
+            <div className="center" style={{ maxWidth: 740, margin: '0 auto 32px' }}>
+              <span className="eyebrow">What Is AI SEO</span>
+              <h2>SEO, AEO &amp; GEO Working Together</h2>
+              <p className="lead">
+                AI SEO combines three connected disciplines so your brand ranks on Google Search and gets cited inside AI answers.
+              </p>
+            </div>
+            <div className="grid3" style={{ gap: 22 }}>
+              {service.meaning.map((item) => (
+                <article key={item.term} className="card" style={{ background: '#ffffff' }}>
+                  <span className="tag">{item.term}</span>
+                  <h3 style={{ marginTop: 8, marginBottom: 8 }}>{item.term}</h3>
+                  <p style={{ margin: 0, fontSize: '0.95rem', lineHeight: 1.6 }}>{item.definition}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {service.coreServices && service.coreServices.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div className="center" style={{ maxWidth: 760, margin: '0 auto 36px' }}>
+              <span className="eyebrow">Service Breakdown &amp; Delivery Process</span>
+              <h2>7-Step AI SEO Core Services</h2>
+              <p className="lead">
+                Moving from audit and tracking foundations to on-site optimization, authority, optional local visibility, and AI citations.
+              </p>
+            </div>
+            <div style={{ display: 'grid', gap: 18 }}>
+              {service.coreServices.map((step, idx) => (
+                <article
+                  key={step.num}
+                  className="card"
+                  style={{
+                    padding: 0,
+                    overflow: 'hidden',
+                    background: idx % 2 === 0 ? '#ffffff' : '#fafafa'
+                  }}
+                >
+                  <div
+                    style={{
+                      background: '#171717',
+                      color: '#ffffff',
+                      padding: '14px 22px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexWrap: 'wrap',
+                      gap: 12
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                      <span
+                        style={{
+                          background: '#ff7d00',
+                          color: '#ffffff',
+                          fontWeight: 800,
+                          fontSize: '0.82rem',
+                          padding: '4px 10px',
+                          borderRadius: 999
+                        }}
+                      >
+                        {step.num}
+                      </span>
+                      <strong style={{ fontSize: '1.08rem' }}>{step.title}</strong>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                      <span style={{ fontSize: '0.82rem', color: '#d9d9d9', fontWeight: 600 }}>
+                        {step.stage}
+                      </span>
+                      {step.href && (
+                        <Link
+                          href={step.href}
+                          style={{
+                            fontSize: '0.82rem',
+                            fontWeight: 700,
+                            color: '#ff7d00',
+                            textDecoration: 'underline'
+                          }}
+                        >
+                          Dedicated Page
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                  <div style={{ padding: '18px 24px' }}>
+                    <ul style={{ margin: 0 }}>
+                      {step.deliverables.map((d) => (
+                        <li key={d}>{d}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Who It Helps Section */}
       <section className="section sectionSoft">
         <div className="container grid2">

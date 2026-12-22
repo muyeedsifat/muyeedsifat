@@ -194,15 +194,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      {/* AI SEO Meaning & 7-Step Core Services Breakdown (when defined) */}
+      {/* Search, AEO & GEO Alignment Section (when defined) */}
       {service.meaning && service.meaning.length > 0 && (
         <section className="section sectionSoft">
           <div className="container">
             <div className="center" style={{ maxWidth: 740, margin: '0 auto 32px' }}>
-              <span className="eyebrow">What Is AI SEO</span>
-              <h2>SEO, AEO &amp; GEO Working Together</h2>
+              <span className="eyebrow">SEO • AEO • GEO</span>
+              <h2>How {service.name} Works Across Search &amp; AI</h2>
               <p className="lead">
-                AI SEO combines three connected disciplines so your brand ranks on Google Search and gets cited inside AI answers.
+                Every {service.name} engagement aligns traditional search rankings, direct answer extraction, and generative AI citations.
               </p>
             </div>
             <div className="grid3" style={{ gap: 22 }}>
@@ -223,9 +223,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           <div className="container">
             <div className="center" style={{ maxWidth: 760, margin: '0 auto 36px' }}>
               <span className="eyebrow">Service Breakdown &amp; Delivery Process</span>
-              <h2>7-Step AI SEO Core Services</h2>
+              <h2>{service.name} Core Deliverables</h2>
               <p className="lead">
-                Moving from audit and tracking foundations to on-site optimization, authority, optional local visibility, and AI citations.
+                Structured step-by-step execution designed to improve crawlability, rankings, AI citations, and qualified conversions.
               </p>
             </div>
             <div style={{ display: 'grid', gap: 18 }}>
@@ -273,14 +273,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                       {step.href && (
                         <Link
                           href={step.href}
+                          className="btn btnPrimary"
                           style={{
-                            fontSize: '0.82rem',
-                            fontWeight: 700,
-                            color: '#ff7d00',
-                            textDecoration: 'underline'
+                            minHeight: 34,
+                            padding: '0 14px',
+                            fontSize: '0.8rem',
+                            borderRadius: 8
                           }}
                         >
-                          Dedicated Page
+                          {step.ctaLabel || `Explore ${step.title}`}
                         </Link>
                       )}
                     </div>

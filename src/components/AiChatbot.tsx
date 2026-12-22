@@ -232,16 +232,45 @@ export function AiChatbot({
               <div key={m.id} className={`chatBubbleWrap ${m.sender === 'user' ? 'bubbleUser' : 'bubbleBot'}`}>
                 <div className="chatBubble">
                   <p>{m.text}</p>
-                  {m.sender === 'bot' && m.whatsappForwardUrl && m.id !== 'welcome-1' && (
-                    <a
-                      href={m.whatsappForwardUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="chatForwardWhatsappLink"
-                    >
-                      <WhatsAppIcon size={13} />
-                      <span>Send this query to my WhatsApp</span>
-                    </a>
+                  {m.sender === 'bot' && m.id !== 'welcome-1' && (
+                    <div className="chatSocialRow">
+                      {m.whatsappForwardUrl && (
+                        <a
+                          href={m.whatsappForwardUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="chatSocialIconBtn"
+                          aria-label="Send query on WhatsApp"
+                          title="Send query on WhatsApp"
+                        >
+                          <WhatsAppIcon size={14} />
+                          <span>WhatsApp</span>
+                        </a>
+                      )}
+                      <a
+                        href="https://www.linkedin.com/in/muyeedsifat/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="chatSocialIconBtn"
+                        aria-label="Message on LinkedIn"
+                        title="Message on LinkedIn"
+                      >
+                        <LinkedInIcon size={14} />
+                        <span>LinkedIn</span>
+                      </a>
+                      <a
+                        href={`mailto:muyeedsifatt@gmail.com?subject=${encodeURIComponent('Growth Inquiry from Website Chat')}`}
+                        className="chatSocialIconBtn"
+                        aria-label="Send Email"
+                        title="Send Email"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <rect x="2" y="4" width="20" height="16" rx="2" />
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                        <span>Email</span>
+                      </a>
+                    </div>
                   )}
                 </div>
                 <span className="chatBubbleTime">{m.time}</span>
@@ -324,16 +353,24 @@ export function AiChatbot({
           </form>
 
           <div className="chatbotFooterLinks">
-            <a href="https://www.upwork.com/freelancers/~01ceafed69d95ddfae" target="_blank" rel="noopener noreferrer">
-              <UpworkIcon size={13} /> Upwork
+            <a href="https://www.upwork.com/freelancers/~01ceafed69d95ddfae" target="_blank" rel="noopener noreferrer" aria-label="Upwork">
+              <UpworkIcon size={14} /> <span>Upwork</span>
             </a>
             <span>•</span>
-            <a href="https://www.linkedin.com/in/muyeedsifat/" target="_blank" rel="noopener noreferrer">
-              <LinkedInIcon size={13} /> LinkedIn
+            <a href="https://www.linkedin.com/in/muyeedsifat/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <LinkedInIcon size={14} /> <span>LinkedIn</span>
             </a>
             <span>•</span>
-            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon size={13} /> WhatsApp
+            <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+              <WhatsAppIcon size={14} /> <span>WhatsApp</span>
+            </a>
+            <span>•</span>
+            <a href="mailto:muyeedsifatt@gmail.com" aria-label="Email">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>Email</span>
             </a>
           </div>
         </div>

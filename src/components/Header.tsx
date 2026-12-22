@@ -111,8 +111,8 @@ export function Header() {
               padding: '0 16px',
               height: '46px',
               borderRadius: '12px',
-              background: '#25D366',
-              color: '#fff',
+              background: '#171717',
+              color: '#ffffff',
               fontWeight: 700,
               fontSize: '0.88rem',
               transition: 'transform 0.2s, background 0.2s'

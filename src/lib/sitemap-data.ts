@@ -1,4 +1,5 @@
 import { services } from '@/data/services';
+import { industriesData } from '@/data/industries';
 import { getPublishedPosts, getProjects, getPages } from '@/lib/store';
 import { absoluteUrl } from '@/lib/site';
 
@@ -149,20 +150,35 @@ export async function getSitemapData(): Promise<SitemapSummary> {
     },
   ];
 
-  // 2. Piller Category Pages (Core Service Pillars)
-  const pillarItems: SitemapItemData[] = services.map((s) => ({
-    id: `pillar-${s.slug}`,
-    url: absoluteUrl(`/services/${s.slug}`),
-    path: `/services/${s.slug}`,
-    title: `${s.name} - ${s.title}`,
-    category: 'pillar',
-    categoryLabel: 'Piller Category Page',
-    description: s.description,
-    lastmod: nowIso,
-    formattedDate: formatDate(nowIso),
-    changefreq: 'weekly',
-    priority: s.primary ? '0.9' : '0.8',
-  }));
+  // 2. Piller Category Pages (Core Service Pillars + Industry Verticals)
+  const pillarItems: SitemapItemData[] = [
+    ...services.map((s) => ({
+      id: `pillar-${s.slug}`,
+      url: absoluteUrl(`/services/${s.slug}`),
+      path: `/services/${s.slug}`,
+      title: `${s.name} - ${s.title}`,
+      category: 'pillar' as const,
+      categoryLabel: 'Piller Category Page',
+      description: s.description,
+      lastmod: nowIso,
+      formattedDate: formatDate(nowIso),
+      changefreq: 'weekly' as const,
+      priority: s.primary ? '0.9' : '0.8',
+    })),
+    ...industriesData.map((ind) => ({
+      id: `industry-${ind.slug}`,
+      url: absoluteUrl(`/industries/${ind.slug}`),
+      path: `/industries/${ind.slug}`,
+      title: `${ind.name} - ${ind.focusKeyword}`,
+      category: 'pillar' as const,
+      categoryLabel: 'Industry Service Page',
+      description: ind.metaDescription,
+      lastmod: nowIso,
+      formattedDate: formatDate(nowIso),
+      changefreq: 'weekly' as const,
+      priority: '0.85',
+    }))
+  ];
 
   // 3. Location Pages
   const locationItems: SitemapItemData[] = [

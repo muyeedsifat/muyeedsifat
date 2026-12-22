@@ -38,6 +38,7 @@ export default function HomePage() {
                 width={900}
                 height={1125}
                 priority
+                fetchPriority="high"
                 sizes="(max-width: 980px) 100vw, 46vw"
               />
             </div>

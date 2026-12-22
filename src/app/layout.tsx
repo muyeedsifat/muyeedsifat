@@ -1,8 +1,16 @@
 import type { Metadata } from 'next';
+import { Poppins } from 'next/font/google';
 import Script from 'next/script';
 import '@/app/globals.css';
 import { getSiteUrl, siteConfig } from '@/lib/site';
 import { getSettings } from '@/lib/store';
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  display: 'swap',
+  variable: '--font-poppins',
+});
 
 function parseGscVerification(raw?: string | null): string {
   if (!raw) return '5388e14e0b0d0a6d';
@@ -56,41 +64,32 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const metaPixelId = typeof settings?.metaPixelId === 'string' ? settings.metaPixelId.trim() : '';
 
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-        {/* Google Tag Manager in <head> for immediate discovery and GSC verification */}
+    <html lang="en" className={poppins.variable}>
+      <head />
+      <body className={poppins.className}>
+        {/* Google Tag Manager (non-blocking lazyOnload) */}
         {gtmId && (
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-              new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-              j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-              'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-              })(window,document,'script','dataLayer','${gtmId}');`
-            }}
-          />
+          <Script id="gtm-script" strategy="lazyOnload">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${gtmId}');`}
+          </Script>
         )}
 
-        {/* Google Analytics 4 (GA4 in <head>) */}
+        {/* Google Analytics 4 (non-blocking lazyOnload) */}
         {ga4Id && (
           <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} />
-            <script
-              dangerouslySetInnerHTML={{
-                __html: `window.dataLayer = window.dataLayer || [];
-                function gtag(){dataLayer.push(arguments);}
-                gtag('js', new Date());
-                gtag('config', '${ga4Id}');`
-              }}
-            />
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${ga4Id}`} strategy="lazyOnload" />
+            <Script id="ga4-config" strategy="lazyOnload">
+              {`window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${ga4Id}');`}
+            </Script>
           </>
         )}
-      </head>
-      <body>
         {/* Google Tag Manager (noscript fallback immediately after opening body tag) */}
         {gtmId && (
           <noscript>
@@ -105,7 +104,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
         {/* Microsoft Clarity */}
         {clarityId && (
-          <Script id="clarity-script" strategy="afterInteractive">
+          <Script id="clarity-script" strategy="lazyOnload">
             {`(function(c,l,a,r,i,t,y){
               c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
               t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -116,7 +115,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
 
         {/* Meta (Facebook) Pixel */}
         {metaPixelId && (
-          <Script id="meta-pixel-script" strategy="afterInteractive">
+          <Script id="meta-pixel-script" strategy="lazyOnload">
             {`!function(f,b,e,v,n,t,s)
             {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
             n.callMethod.apply(n,arguments):n.queue.push(arguments)};

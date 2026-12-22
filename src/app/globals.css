@@ -1,5 +1,5 @@
 :root{
-  --orange:#ff7d00;--orange-dark:#e86e00;--orange-soft:#fff5ea;--ink:#171717;--muted:#626262;
+  --orange:#ff7d00;--orange-dark:#b84a00;--orange-soft:#fff5ea;--ink:#171717;--muted:#525252;
   --line:#e9e9e9;--soft:#fafafa;--white:#fff;--radius:20px;--shadow:0 18px 55px rgba(24,24,24,.08);
   --max:1180px;
 }
@@ -862,6 +862,64 @@
 }
 
 /* ==========================================================================
+   PageSpeed Accessibility & Contrast Enhancements (WCAG AA)
+   ========================================================================== */
+.eyebrow,
+.tag,
+.projectCardLink,
+.blogCardLink,
+.serviceCard a:not(.btn) {
+  color: var(--orange-dark);
+}
+
+.btnPrimary {
+  background: var(--orange-dark);
+  color: #ffffff;
+}
+
+.btnPrimary:hover {
+  background: #9a3d00;
+  color: #ffffff;
+}
+
+.articleContent a:not(.btn),
+.card a:not(.btn):not(.projectCardOverlayLink),
+.footerLinks a,
+.breadcrumbs a,
+.projectCardLink,
+.blogCardLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.btn,
+.navLink,
+.navDropLink,
+.footerLinks a,
+.breadcrumbs a,
+.projectCardLink,
+.blogCardLink,
+.mobileMenu a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
    RICH TEXT WYSIWYG EDITOR STYLES
    ========================================================================== */
 
@@ -1185,6 +1243,64 @@
   font-weight: 600;
 }
 
+/* ==========================================================================
+   PageSpeed Accessibility & Contrast Enhancements (WCAG AA)
+   ========================================================================== */
+.eyebrow,
+.tag,
+.projectCardLink,
+.blogCardLink,
+.serviceCard a:not(.btn) {
+  color: var(--orange-dark);
+}
+
+.btnPrimary {
+  background: var(--orange-dark);
+  color: #ffffff;
+}
+
+.btnPrimary:hover {
+  background: #9a3d00;
+  color: #ffffff;
+}
+
+.articleContent a:not(.btn),
+.card a:not(.btn):not(.projectCardOverlayLink),
+.footerLinks a,
+.breadcrumbs a,
+.projectCardLink,
+.blogCardLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.btn,
+.navLink,
+.navDropLink,
+.footerLinks a,
+.breadcrumbs a,
+.projectCardLink,
+.blogCardLink,
+.mobileMenu a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
 .modalTimelineText {
   font-size: 0.8rem;
   color: #94a3b8;
@@ -1477,6 +1593,64 @@
   border-radius: 6px;
   color: #475569;
   font-weight: 600;
+}
+
+/* ==========================================================================
+   PageSpeed Accessibility & Contrast Enhancements (WCAG AA)
+   ========================================================================== */
+.eyebrow,
+.tag,
+.projectCardLink,
+.blogCardLink,
+.serviceCard a:not(.btn) {
+  color: var(--orange-dark);
+}
+
+.btnPrimary {
+  background: var(--orange-dark);
+  color: #ffffff;
+}
+
+.btnPrimary:hover {
+  background: #9a3d00;
+  color: #ffffff;
+}
+
+.articleContent a:not(.btn),
+.card a:not(.btn):not(.projectCardOverlayLink),
+.footerLinks a,
+.breadcrumbs a,
+.projectCardLink,
+.blogCardLink {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+}
+
+.btn,
+.navLink,
+.navDropLink,
+.footerLinks a,
+.breadcrumbs a,
+.projectCardLink,
+.blogCardLink,
+.mobileMenu a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.footerLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 /* Symmetric Modal Footer Buttons */

@@ -91,19 +91,19 @@ export default async function IndustryDetailPage({
       </section>
 
       <section className="section">
-        <div className="container" style={{ maxWidth: 920, margin: '0 auto', display: 'grid', gap: 36 }}>
-          {/* AEO & Voice Search Direct Answer */}
+        <div className="container" style={{ display: 'grid', gap: 40 }}>
+          {/* Direct Answer Block for Conversational & Voice Search */}
           <div
             className="card"
             style={{
               background: '#fafafa',
-              padding: '24px 28px',
+              padding: '26px 30px',
               borderLeft: '4px solid #ff7d00'
             }}
           >
-            <span className="eyebrow">AEO &amp; Voice Search Summary</span>
-            <h2 style={{ marginTop: 6, marginBottom: 10, fontSize: '1.3rem' }}>
-              How {industry.focusKeyword} Drives Measurable Growth
+            <span className="eyebrow">{industry.name} Overview</span>
+            <h2 style={{ marginTop: 6, marginBottom: 10, fontSize: '1.35rem' }}>
+              {industry.directQuestion}
             </h2>
             <p style={{ margin: 0, fontSize: '1rem', lineHeight: 1.7 }}>{industry.directAnswer}</p>
           </div>
@@ -111,8 +111,8 @@ export default async function IndustryDetailPage({
           {/* Industry Challenges & Conversational Voice Queries */}
           <div className="grid2" style={{ gap: 24, alignItems: 'stretch' }}>
             <article className="card">
-              <span className="tag">Key Challenges</span>
-              <h3 style={{ marginTop: 8 }}>What Holds {industry.name} Brands Back</h3>
+              <span className="tag">Common Growth Bottlenecks</span>
+              <h3 style={{ marginTop: 8 }}>Why Do {industry.name} Brands Lose High-Intent Traffic?</h3>
               <ul>
                 {industry.challenges.map((c, idx) => (
                   <li key={idx}>{c}</li>
@@ -121,8 +121,8 @@ export default async function IndustryDetailPage({
             </article>
 
             <article className="card" style={{ background: '#fafafa' }}>
-              <span className="tag">Voice &amp; AI Search Intent</span>
-              <h3 style={{ marginTop: 8 }}>Questions Buyers Ask AI Assistants</h3>
+              <span className="tag">Conversational &amp; Voice Queries</span>
+              <h3 style={{ marginTop: 8 }}>How Do {industry.name} Buyers Search by Voice &amp; AI?</h3>
               <ul>
                 {industry.voiceQueries.map((q, idx) => (
                   <li key={idx}>{q}</li>
@@ -135,7 +135,7 @@ export default async function IndustryDetailPage({
           <div>
             <span className="eyebrow">Execution Framework</span>
             <h2 style={{ marginTop: 6, marginBottom: 18, fontSize: '1.45rem' }}>
-              4-Step {industry.name} Growth Playbook
+              How Does Our 4-Step {industry.name} Strategy Work?
             </h2>
             <div style={{ border: '1px solid #e9e9e9', borderRadius: 14, overflow: 'hidden' }}>
               {industry.playbook.map((item, idx) => (

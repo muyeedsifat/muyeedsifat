@@ -232,7 +232,7 @@ export default function LocationsPage() {
 
                 <div>
                   <Link
-                    href={`/contact?region=${encodeURIComponent(region.name)}`}
+                    href="/contact"
                     className="btn btnSecondary"
                   >
                     Inquire for {region.name}

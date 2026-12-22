@@ -10,7 +10,7 @@ export function pageMetadata(input: {
   noIndex?: boolean;
 }): Metadata {
   const canonical = absoluteUrl(input.path);
-  const image = absoluteUrl(input.image || '/images/hero-muyeed.webp');
+  const image = absoluteUrl(input.image || '/images/og-social-card.jpg');
   return {
     title: { absolute: input.title },
     description: input.description,
@@ -22,7 +22,7 @@ export function pageMetadata(input: {
       description: input.description,
       url: canonical,
       siteName: siteConfig.name,
-      images: [{ url: image, alt: input.title }]
+      images: [{ url: image, width: 1200, height: 630, alt: input.title }]
     },
     twitter: {
       card: 'summary_large_image',
@@ -39,7 +39,7 @@ export function postMetadata(post: Post): Metadata {
   const canonical = post.canonicalUrl || absoluteUrl(`/blog/${post.slug}`);
   const title = post.metaTitle || `${post.title} | Muyeed`;
   const description = post.metaDescription || post.excerpt;
-  const image = post.featuredImage ? absoluteUrl(post.featuredImage) : absoluteUrl('/images/hero-muyeed.webp');
+  const image = post.featuredImage ? absoluteUrl(post.featuredImage) : absoluteUrl('/images/og-social-card.jpg');
   return {
     title: { absolute: title },
     description,

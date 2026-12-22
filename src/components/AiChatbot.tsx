@@ -9,60 +9,78 @@ type Message = {
   sender: 'user' | 'bot';
   text: string;
   time: string;
-  followUpQuestion?: string;
-  options?: string[];
-  whatsappForwardUrl?: string;
+  isFinalStep?: boolean;
 };
 
-function getInitialContextualMessage(pathname: string, cleanPhone: string): Message {
-  let text =
-    "Hi! I'm Muyeed Sifat. I help brands grow with AI SEO, Google Ads, Meta Ads, and fast WordPress landing pages. What are you looking to scale right now?";
-  let followUpQuestion = 'Pick a topic below or type your question:';
-  let options = [
-    'Scale AI SEO & Google Rankings',
-    'Lower Google Ads CPA & Boost ROAS',
-    'Optimize Meta Ads Creative & Funnel',
-    'Audit My Website Speed & Conversions'
-  ];
+type Requirements = {
+  service?: string;
+  goal?: string;
+  timeline?: string;
+  notes?: string;
+};
 
-  if (pathname.includes('/services/ai-seo') || pathname.includes('/services/local-seo') || pathname.includes('/services/technical-seo')) {
-    text = "Hi! I'm Muyeed Sifat. Since you're checking out my SEO services, are you looking to rank higher in Google, win AI Overview citations, or fix technical crawl issues?";
-    followUpQuestion = 'Which SEO goal matches your priority?';
-    options = [
-      'Rank in Google AI Overviews & ChatGPT',
-      'Boost Local SEO & Map Pack Calls',
-      'Fix Technical SEO & Schema',
-      'Request an SEO & AI Visibility Audit'
-    ];
-  } else if (pathname.includes('/services/google-ads') || pathname.includes('/services/meta-ads')) {
-    text = "Hi! I'm Muyeed Sifat. Looking to cut wasted ad spend or scale your paid acquisition ROAS? Tell me a bit about your campaigns.";
-    followUpQuestion = 'Which paid media challenge can I help with?';
-    options = [
-      'Restructure Google Ads & Lower CPA',
-      'Scale Meta Ads Creative & ROAS',
-      'Fix Conversion & Offline CRM Tracking',
-      'Book a Paid Ads Account Review'
-    ];
-  } else if (pathname.includes('/projects')) {
-    text = "Hi! I'm Muyeed Sifat. Want to know how I achieved these client case study metrics, or see what's realistic for your niche?";
-    followUpQuestion = 'What would you like to explore?';
-    options = [
-      'How You Scale AI SEO & Traffic',
-      'E-Commerce & Local Lead Results',
-      'Request a Custom Strategy for My Site'
-    ];
+const SERVICE_OPTIONS = [
+  'AI SEO, AEO & GEO',
+  'Local SEO & Google Business Profile',
+  'Google Ads & PPC',
+  'Meta Ads (Facebook & Instagram)',
+  'Web Development (WordPress / Shopify / Wix / Webflow)'
+];
+
+const GOAL_BY_SERVICE: Record<string, { question: string; options: string[] }> = {
+  'AI SEO, AEO & GEO': {
+    question: 'What is your main SEO goal?',
+    options: [
+      'Rank Higher in Google Search',
+      'Get Cited in AI Overviews & ChatGPT',
+      'Fix Technical SEO & Indexing',
+      'Full SEO & AI Visibility Audit'
+    ]
+  },
+  'Local SEO & Google Business Profile': {
+    question: 'What do you need most for local growth?',
+    options: [
+      'Top 3 Google Map Pack Rankings',
+      'More Phone Calls & Direction Clicks',
+      'GBP Optimization & Review Strategy',
+      'Multi-Location Local Pages'
+    ]
+  },
+  'Google Ads & PPC': {
+    question: 'What is your main Google Ads priority?',
+    options: [
+      'Lower Cost Per Lead (CPA)',
+      'Value-Based Bidding & CRM Tracking',
+      'Search vs. Performance Max Audit',
+      'Launch New High-Intent Campaigns'
+    ]
+  },
+  'Meta Ads (Facebook & Instagram)': {
+    question: 'What is your main Meta Ads goal?',
+    options: [
+      'Creative Testing & Better Hooks',
+      'Scale ROAS Profitably',
+      'Full-Funnel Retargeting',
+      'Fix Pixel & Landing Page Conversion'
+    ]
+  },
+  'Web Development (WordPress / Shopify / Wix / Webflow)': {
+    question: 'Which platform & improvement do you need?',
+    options: [
+      'WordPress Speed & Core Web Vitals',
+      'Shopify Store & Conversion Rate',
+      'Wix / Webflow Redesign',
+      'High-Converting Landing Page'
+    ]
   }
+};
 
-  return {
-    id: 'welcome-1',
-    sender: 'bot',
-    text,
-    time: 'Just now',
-    followUpQuestion,
-    options,
-    whatsappForwardUrl: `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hi Muyeed, I'm messaging from ${pathname || '/'}.`)}`
-  };
-}
+const TIMELINE_OPTIONS = [
+  'One-Time Audit or Quick Fix',
+  'Dedicated Project Sprint (2 to 4 Weeks)',
+  'Ongoing Monthly Growth Retainer',
+  'Not Sure Yet, Need Advice'
+];
 
 export function AiChatbot({
   whatsappNumber = '+8801576624428',
@@ -73,15 +91,22 @@ export function AiChatbot({
 }) {
   const pathname = usePathname() || '/';
   const cleanPhone = whatsappNumber.replace(/[^0-9]/g, '') || '8801576624428';
-  const encodedPrompt = encodeURIComponent(whatsappPrompt);
-  const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodedPrompt}`;
+  const whatsappUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(whatsappPrompt)}`;
 
   const [isOpen, setIsOpen] = useState(false);
   const [optionsMinimized, setOptionsMinimized] = useState(false);
+  const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
+  const [reqs, setReqs] = useState<Requirements>({});
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<Message[]>(() => [
-    getInitialContextualMessage(pathname, cleanPhone)
+  const [copiedNote, setCopiedNote] = useState('');
+  const [messages, setMessages] = useState<Message[]>([
+    {
+      id: 'welcome-1',
+      sender: 'bot',
+      text: "Hi! I'm Muyeed Sifat. Let's pinpoint what you need in 3 quick steps so I can help right away. Which service are you looking for?",
+      time: 'Just now'
+    }
   ]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
@@ -97,80 +122,198 @@ export function AiChatbot({
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, isOpen, optionsMinimized]);
+  }, [messages, isOpen, optionsMinimized, step]);
 
-  async function handleSend(textToSend?: string) {
-    const query = (textToSend || input).trim();
-    if (!query || loading) return;
+  function nowTime() {
+    return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  }
 
-    // If user clicks a WhatsApp forwarding option directly
-    if (query.toLowerCase().includes('whatsapp')) {
-      const lastUserQuery = [...messages].reverse().find((m) => m.sender === 'user')?.text;
-      const forwardMsg = lastUserQuery
-        ? `Hi Muyeed, I asked on your website (${pathname}): "${lastUserQuery}"`
-        : `Hi Muyeed, I'm reaching out from your website (${pathname}) regarding: ${query}`;
-      window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(forwardMsg)}`, '_blank', 'noopener,noreferrer');
+  function buildRequirementsText(r: Requirements) {
+    const parts = [
+      `Hi Muyeed, here are my project requirements (from ${pathname}):`,
+      r.service ? `Service: ${r.service}` : null,
+      r.goal ? `Goal: ${r.goal}` : null,
+      r.timeline ? `Timeline: ${r.timeline}` : null,
+      r.notes ? `Notes: ${r.notes}` : null
+    ].filter(Boolean);
+    return parts.join('\n');
+  }
+
+  function handleSelectOption(option: string) {
+    if (loading) return;
+    const t = nowTime();
+    setMessages((prev) => [
+      ...prev,
+      { id: `user-${Date.now()}`, sender: 'user', text: option, time: t }
+    ]);
+    setOptionsMinimized(false);
+
+    if (step === 1) {
+      const nextReqs = { ...reqs, service: option };
+      setReqs(nextReqs);
+      setStep(2);
+      const nextQ = GOAL_BY_SERVICE[option]?.question || 'What is your main goal?';
+      setMessages((prev) => [
+        ...prev,
+        { id: `bot-${Date.now() + 1}`, sender: 'bot', text: nextQ, time: t }
+      ]);
       return;
     }
 
-    const userMsg: Message = {
-      id: `user-${Date.now()}`,
-      sender: 'user',
-      text: query,
-      time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-    };
-
-    setMessages((prev) => [...prev, userMsg]);
-    if (!textToSend) setInput('');
-    setLoading(true);
-    setOptionsMinimized(false);
-
-    try {
-      const res = await fetch('/api/chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          message: query,
-          sessionId: sessionIdRef.current,
-          pagePath: pathname,
-          history: messages.slice(-6).map((m) => ({
-            role: m.sender === 'user' ? 'user' : 'assistant',
-            content: m.text
-          }))
-        })
-      });
-
-      const data = await res.json();
-      const botMsg: Message = {
-        id: `bot-${Date.now()}`,
-        sender: 'bot',
-        text: data.reply || "I'd be happy to help with your AI SEO, Google Ads, Meta Ads, or WordPress goals. You can also send this directly to my WhatsApp!",
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        followUpQuestion: data.followUpQuestion,
-        options: Array.isArray(data.options) ? data.options : undefined,
-        whatsappForwardUrl: data.whatsappForwardUrl
-      };
-      setMessages((prev) => [...prev, botMsg]);
-    } catch {
-      const fallbackForward = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hi Muyeed, I asked on your website (${pathname}): "${query}"`)}`;
+    if (step === 2) {
+      const nextReqs = { ...reqs, goal: option };
+      setReqs(nextReqs);
+      setStep(3);
       setMessages((prev) => [
         ...prev,
         {
-          id: `bot-err-${Date.now()}`,
+          id: `bot-${Date.now() + 1}`,
           sender: 'bot',
-          text: `I'm available directly for strategy discussions. Click below to send your query straight to my WhatsApp (${whatsappNumber}).`,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          whatsappForwardUrl: fallbackForward
+          text: 'What kind of timeline or engagement works best for you?',
+          time: t
         }
       ]);
-    } finally {
-      setLoading(false);
+      return;
+    }
+
+    if (step === 3) {
+      const finalReqs = { ...reqs, timeline: option };
+      setReqs(finalReqs);
+      setStep(4);
+      const summaryLine = `Got it! You need ${finalReqs.service} focused on ${finalReqs.goal} (${finalReqs.timeline}). Where would you like to send these requirements?`;
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `bot-${Date.now() + 1}`,
+          sender: 'bot',
+          text: summaryLine,
+          time: t,
+          isFinalStep: true
+        }
+      ]);
+
+      // Log completed requirements silently to backend /admin/chats
+      fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: buildRequirementsText(finalReqs),
+          sessionId: sessionIdRef.current,
+          pagePath: pathname
+        })
+      }).catch(() => {});
     }
   }
 
-  const latestBotWithOptions = [...messages]
-    .reverse()
-    .find((m) => m.sender === 'bot' && m.options && m.options.length > 0);
+  async function handleCustomMessage(e: React.FormEvent) {
+    e.preventDefault();
+    const query = input.trim();
+    if (!query || loading) return;
+
+    const t = nowTime();
+    setMessages((prev) => [
+      ...prev,
+      { id: `user-${Date.now()}`, sender: 'user', text: query, time: t }
+    ]);
+    setInput('');
+
+    const updatedReqs: Requirements = {
+      ...reqs,
+      notes: reqs.notes ? `${reqs.notes}; ${query}` : query
+    };
+    setReqs(updatedReqs);
+
+    if (step < 4) {
+      setLoading(true);
+      try {
+        const res = await fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            message: query,
+            sessionId: sessionIdRef.current,
+            pagePath: pathname,
+            history: messages.slice(-4).map((m) => ({
+              role: m.sender === 'user' ? 'user' : 'assistant',
+              content: m.text
+            }))
+          })
+        });
+        const data = await res.json();
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `bot-${Date.now() + 1}`,
+            sender: 'bot',
+            text: data.reply || 'Noted! Pick an option below or send your requirements directly.',
+            time: nowTime()
+          }
+        ]);
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `bot-${Date.now() + 1}`,
+            sender: 'bot',
+            text: 'Got your note! Choose an option below or send your requirements directly.',
+            time: nowTime()
+          }
+        ]);
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `bot-${Date.now() + 1}`,
+          sender: 'bot',
+          text: 'Added to your requirements! Choose WhatsApp, Email, or LinkedIn below to send it over.',
+          time: nowTime(),
+          isFinalStep: true
+        }
+      ]);
+    }
+  }
+
+  function handleReset() {
+    setStep(1);
+    setReqs({});
+    setCopiedNote('');
+    setOptionsMinimized(false);
+    setMessages([
+      {
+        id: `welcome-${Date.now()}`,
+        sender: 'bot',
+        text: "Let's start fresh! Which service are you looking for?",
+        time: nowTime()
+      }
+    ]);
+  }
+
+  const reqSummaryText = buildRequirementsText(reqs);
+  const waDispatchUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(reqSummaryText)}`;
+  const emailDispatchUrl = `mailto:muyeedsifatt@gmail.com?subject=${encodeURIComponent(
+    `Project Inquiry: ${reqs.service || 'Digital Marketing'}`
+  )}&body=${encodeURIComponent(reqSummaryText)}`;
+
+  const currentQuestionTitle =
+    step === 1
+      ? 'Step 1 of 3: Select Service'
+      : step === 2
+        ? 'Step 2 of 3: Select Goal'
+        : step === 3
+          ? 'Step 3 of 3: Select Timeline'
+          : 'Send Requirements To Muyeed';
+
+  const currentOptions =
+    step === 1
+      ? SERVICE_OPTIONS
+      : step === 2
+        ? (reqs.service && GOAL_BY_SERVICE[reqs.service]?.options) || GOAL_BY_SERVICE['AI SEO, AEO & GEO'].options
+        : step === 3
+          ? TIMELINE_OPTIONS
+          : [];
 
   return (
     <div className="chatbotWrapper">
@@ -209,7 +352,7 @@ export function AiChatbot({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="chatbotWhatsappHeaderBtn"
-                title="Forward chat to Muyeed on WhatsApp"
+                title="Message on WhatsApp"
                 aria-label="Open WhatsApp"
               >
                 <WhatsAppIcon size={16} />
@@ -232,43 +375,44 @@ export function AiChatbot({
               <div key={m.id} className={`chatBubbleWrap ${m.sender === 'user' ? 'bubbleUser' : 'bubbleBot'}`}>
                 <div className="chatBubble">
                   <p>{m.text}</p>
-                  {m.sender === 'bot' && m.id !== 'welcome-1' && (
-                    <div className="chatSocialRow">
-                      {m.whatsappForwardUrl && (
-                        <a
-                          href={m.whatsappForwardUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="chatSocialIconBtn"
-                          aria-label="Send query on WhatsApp"
-                          title="Send query on WhatsApp"
-                        >
-                          <WhatsAppIcon size={14} />
-                          <span>WhatsApp</span>
-                        </a>
-                      )}
+                  {m.isFinalStep && (
+                    <div className="chatSocialRow" style={{ marginTop: 12 }}>
                       <a
-                        href="https://www.linkedin.com/in/muyeedsifat/"
+                        href={waDispatchUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="chatSocialIconBtn"
-                        aria-label="Message on LinkedIn"
-                        title="Message on LinkedIn"
+                        aria-label="Send requirements on WhatsApp"
                       >
-                        <LinkedInIcon size={14} />
-                        <span>LinkedIn</span>
+                        <WhatsAppIcon size={14} />
+                        <span>WhatsApp</span>
                       </a>
                       <a
-                        href={`mailto:muyeedsifatt@gmail.com?subject=${encodeURIComponent('Growth Inquiry from Website Chat')}`}
+                        href={emailDispatchUrl}
                         className="chatSocialIconBtn"
-                        aria-label="Send Email"
-                        title="Send Email"
+                        aria-label="Send requirements via Email"
                       >
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                           <rect x="2" y="4" width="20" height="16" rx="2" />
                           <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                         </svg>
                         <span>Email</span>
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/muyeedsifat/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="chatSocialIconBtn"
+                        aria-label="Send requirements on LinkedIn"
+                        onClick={() => {
+                          if (navigator.clipboard) {
+                            navigator.clipboard.writeText(reqSummaryText).catch(() => {});
+                            setCopiedNote('Summary copied! Paste it into LinkedIn.');
+                          }
+                        }}
+                      >
+                        <LinkedInIcon size={14} />
+                        <span>LinkedIn</span>
                       </a>
                     </div>
                   )}
@@ -277,13 +421,16 @@ export function AiChatbot({
               </div>
             ))}
 
-            {/* Contextual Multiple-Choice Options inside the chat display box (minimizable) */}
-            {!loading && latestBotWithOptions && latestBotWithOptions.options && (
+            {copiedNote && (
+              <div style={{ fontSize: '0.76rem', color: '#F97316', fontWeight: 600, paddingLeft: 4 }}>
+                {copiedNote}
+              </div>
+            )}
+
+            {!loading && step < 4 && (
               <div className="chatOptionsCard">
                 <div className="chatOptionsHeader">
-                  <span className="chatOptionsTitle">
-                    {latestBotWithOptions.followUpQuestion || 'Suggested Next Steps'}
-                  </span>
+                  <span className="chatOptionsTitle">{currentQuestionTitle}</span>
                   <button
                     type="button"
                     className="chatOptionsToggle"
@@ -296,12 +443,12 @@ export function AiChatbot({
 
                 {!optionsMinimized && (
                   <div className="chatOptionsGrid">
-                    {latestBotWithOptions.options.map((opt) => (
+                    {currentOptions.map((opt) => (
                       <button
                         key={opt}
                         type="button"
                         className="chatOptionBtn"
-                        onClick={() => handleSend(opt)}
+                        onClick={() => handleSelectOption(opt)}
                       >
                         <span>{opt}</span>
                         <span className="chatOptionArrow" aria-hidden="true">›</span>
@@ -309,6 +456,18 @@ export function AiChatbot({
                     ))}
                   </div>
                 )}
+              </div>
+            )}
+
+            {!loading && step === 4 && (
+              <div style={{ display: 'flex', justifyContent: 'flex-start' }}>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  className="chatOptionsToggle"
+                >
+                  Start Over / Change Requirements
+                </button>
               </div>
             )}
 
@@ -324,18 +483,12 @@ export function AiChatbot({
             <div ref={messagesEndRef} />
           </div>
 
-          <form
-            className="chatbotInputArea"
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleSend();
-            }}
-          >
+          <form className="chatbotInputArea" onSubmit={handleCustomMessage}>
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Type your question for Muyeed…"
+              placeholder={step === 4 ? 'Add extra note or website URL…' : 'Or type your URL / question…'}
               aria-label="Your message"
               disabled={loading}
             />

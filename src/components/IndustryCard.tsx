@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
@@ -25,13 +25,25 @@ export function IndustryCard({
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
 
-  const screenshots = selectedProject
+  const allScreenshots = selectedProject
     ? selectedProject.screenshots && selectedProject.screenshots.length > 0
       ? selectedProject.screenshots
-      : selectedProject.featuredImage
-        ? [{ url: selectedProject.featuredImage, caption: selectedProject.featuredAlt || selectedProject.title }]
+      : selectedProject.featuredImage && !selectedProject.featuredImage.endsWith('.svg')
+        ? [{ url: selectedProject.featuredImage, caption: selectedProject.featuredAlt || `${selectedProject.title} Verified Performance Proof` }]
         : []
     : [];
+
+  const totalSlides = allScreenshots.length;
+
+  const handlePrevSlide = useCallback(() => {
+    if (totalSlides <= 1) return;
+    setActiveSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  }, [totalSlides]);
+
+  const handleNextSlide = useCallback(() => {
+    if (totalSlides <= 1) return;
+    setActiveSlide((prev) => (prev + 1) % totalSlides);
+  }, [totalSlides]);
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -39,21 +51,17 @@ export function IndustryCard({
     document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedProject(null);
-      if (e.key === 'ArrowLeft' && screenshots.length > 1) {
-        setActiveSlide((prev) => (prev - 1 + screenshots.length) % screenshots.length);
-      }
-      if (e.key === 'ArrowRight' && screenshots.length > 1) {
-        setActiveSlide((prev) => (prev + 1) % screenshots.length);
-      }
+      if (e.key === 'ArrowLeft') handlePrevSlide();
+      if (e.key === 'ArrowRight') handleNextSlide();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => {
       document.body.style.overflow = original;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [selectedProject, screenshots.length]);
+  }, [selectedProject, handlePrevSlide, handleNextSlide]);
 
-  const currentShot = screenshots[activeSlide];
+  const currentScreenshot = allScreenshots[activeSlide];
 
   return (
     <>
@@ -133,122 +141,205 @@ export function IndustryCard({
         <div
           role="dialog"
           aria-modal="true"
+          aria-labelledby="industry-project-modal-title"
           className="projectModalOverlay"
           onClick={() => setSelectedProject(null)}
         >
           <div
             className="projectModalContainer"
             onClick={(e) => e.stopPropagation()}
-            style={{ background: '#ffffff', borderRadius: 20, padding: 28, maxWidth: 840, width: '92%', maxHeight: '90vh', overflowY: 'auto' }}
           >
-            <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: 16, marginBottom: 18 }}>
-              <div>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginBottom: 6 }}>
-                  <span className="tag" style={{ marginBottom: 0 }}>{selectedProject.category}</span>
-                  <span style={{ fontSize: '0.85rem', color: '#626262' }}>
-                    Client: <strong>{selectedProject.client}</strong> • {selectedProject.timeline}
-                  </span>
-                </div>
-                <h2 style={{ margin: '6px 0 0', fontSize: '1.45rem', lineHeight: 1.25 }}>
-                  {selectedProject.title}
-                </h2>
-              </div>
-              <button
-                type="button"
-                aria-label="Close modal"
-                onClick={() => setSelectedProject(null)}
-                style={{
-                  width: 36,
-                  height: 36,
-                  borderRadius: '50%',
-                  border: '1px solid #e9e9e9',
-                  background: '#ffffff',
-                  color: '#171717',
-                  fontSize: '1.1rem',
-                  fontWeight: 700,
-                  cursor: 'pointer',
-                  flexShrink: 0
-                }}
-              >
-                ×
-              </button>
+            <button
+              onClick={() => setSelectedProject(null)}
+              aria-label="Close modal"
+              className="modalCloseBtn"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+
+            <div className="modalMetaRow">
+              <span className="modalCategoryPill">{selectedProject.category}</span>
+              {selectedProject.client && (
+                <span className="modalClientText">Client: {selectedProject.client}</span>
+              )}
+              {selectedProject.timeline && (
+                <span className="modalTimelineText">• {selectedProject.timeline}</span>
+              )}
             </div>
 
+            <h2 id="industry-project-modal-title" className="modalTitleText">
+              {selectedProject.title}
+            </h2>
+
             {selectedProject.metrics && selectedProject.metrics.length > 0 && (
-              <div className="grid4" style={{ gap: 12, marginBottom: 20 }}>
-                {selectedProject.metrics.slice(0, 4).map((m, idx) => (
-                  <div
-                    key={m.label || idx}
-                    style={{
-                      background: '#fafafa',
-                      border: '1px solid #e9e9e9',
-                      borderRadius: 12,
-                      padding: '12px 10px',
-                      textAlign: 'center'
-                    }}
-                  >
-                    <div style={{ fontSize: '1.15rem', fontWeight: 700, color: '#ff7d00' }}>{m.value}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#626262', marginTop: 2 }}>{m.label}</div>
+              <div className="modalBentoBar">
+                {selectedProject.metrics.map((m, i) => (
+                  <div key={i} className="modalBentoCell">
+                    <div className="modalMetricValue">{m.value}</div>
+                    <div className="modalMetricLabel">{m.label}</div>
                   </div>
                 ))}
               </div>
             )}
 
-            {currentShot && (
-              <div style={{ border: '1px solid #e9e9e9', borderRadius: 14, overflow: 'hidden', marginBottom: 20 }}>
-                <div style={{ background: '#fafafa', padding: 14, height: 360, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Image
-                    src={currentShot.url}
-                    alt={currentShot.caption || selectedProject.title}
-                    width={1000}
-                    height={560}
-                    style={{ maxWidth: '100%', maxHeight: '100%', width: 'auto', height: 'auto', objectFit: 'contain' }}
-                  />
+            {allScreenshots.length > 0 && currentScreenshot && (
+              <div className="modalProofSection">
+                <div className="modalProofHeader">
+                  <h4 className="modalProofHeading">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange, #ff7d00)" strokeWidth="2.5">
+                      <polyline points="9 11 12 14 22 4" />
+                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                    </svg>
+                    Verified Performance &amp; Proof Gallery
+                  </h4>
                 </div>
-                <div style={{ padding: '12px 16px', borderTop: '1px solid #e9e9e9', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 500, flex: '1 1 260px' }}>
-                    {currentShot.caption}
-                  </span>
-                  {screenshots.length > 1 && (
-                    <div style={{ display: 'flex', gap: 8 }}>
+
+                <div className="modalCarouselViewer">
+                  <div className="carouselCounterPill">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    <span>Proof {activeSlide + 1} of {totalSlides}</span>
+                  </div>
+
+                  {totalSlides > 1 && (
+                    <button
+                      type="button"
+                      aria-label="Previous proof image"
+                      className="carouselNavBtn carouselNavPrev"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handlePrevSlide();
+                      }}
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="15 18 9 12 15 6" />
+                      </svg>
+                    </button>
+                  )}
+
+                  <div className="carouselSlideBox">
+                    <Image
+                      src={currentScreenshot.url}
+                      alt={currentScreenshot.caption}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 860px"
+                      priority={activeSlide === 0}
+                      style={{ objectFit: 'contain' }}
+                    />
+                  </div>
+
+                  {totalSlides > 1 && (
+                    <button
+                      type="button"
+                      aria-label="Next proof image"
+                      className="carouselNavBtn carouselNavNext"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleNextSlide();
+                      }}
+                    >
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+
+                <div className="carouselCaptionBar">
+                  <span>{currentScreenshot.caption}</span>
+                  {totalSlides > 1 && (
+                    <div style={{ display: 'flex', gap: '6px', flexShrink: 0 }}>
                       <button
                         type="button"
-                        onClick={() => setActiveSlide((prev) => (prev - 1 + screenshots.length) % screenshots.length)}
-                        className="btn btnSecondary"
-                        style={{ minHeight: 36, padding: '0 12px', fontSize: '0.84rem' }}
+                        onClick={handlePrevSlide}
+                        style={{
+                          background: '#ffffff',
+                          border: '1px solid #d9d9d9',
+                          borderRadius: '6px',
+                          padding: '4px 10px',
+                          fontSize: '0.74rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          color: '#626262'
+                        }}
                       >
                         Prev
                       </button>
                       <button
                         type="button"
-                        onClick={() => setActiveSlide((prev) => (prev + 1) % screenshots.length)}
-                        className="btn btnPrimary"
-                        style={{ minHeight: 36, padding: '0 12px', fontSize: '0.84rem' }}
+                        onClick={handleNextSlide}
+                        style={{
+                          background: 'var(--orange-soft, #fff5ea)',
+                          border: '1px solid var(--orange, #ff7d00)',
+                          borderRadius: '6px',
+                          padding: '4px 10px',
+                          fontSize: '0.74rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          color: 'var(--orange-dark, #e86e00)'
+                        }}
                       >
                         Next
                       </button>
                     </div>
                   )}
                 </div>
+
+                {totalSlides > 1 && (
+                  <div className="carouselFilmstrip">
+                    {allScreenshots.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className={`carouselThumbItem ${activeSlide === idx ? 'active' : ''}`}
+                        onClick={() => setActiveSlide(idx)}
+                        title={`Jump to Proof ${idx + 1}`}
+                      >
+                        <span className="carouselThumbNumber">{idx + 1}</span>
+                        <Image
+                          src={item.url}
+                          alt={item.caption}
+                          fill
+                          sizes="96px"
+                          style={{ objectFit: 'cover', objectPosition: 'top' }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'space-between', alignItems: 'center' }}>
-              <Link
-                href={`/projects/${selectedProject.slug}`}
-                className="btn btnPrimary"
-                onClick={() => setSelectedProject(null)}
-              >
-                Read Full Case Study
-              </Link>
-              <button
-                type="button"
-                className="btn btnSecondary"
-                onClick={() => setSelectedProject(null)}
-              >
-                Close
-              </button>
+            <div className="modalStrategySection">
+              <h4 className="modalStrategyHeading">
+                Comprehensive Case Study &amp; Technical Methodology
+              </h4>
+              <div style={{ marginTop: 16 }}>
+                <Link
+                  href={`/projects/${selectedProject.slug}`}
+                  className="btn btnPrimary"
+                  onClick={() => setSelectedProject(null)}
+                >
+                  Read Full Case Study
+                </Link>
+              </div>
             </div>
+
+            {selectedProject.result && (
+              <div className="modalResultBox">
+                <div className="modalResultIcon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                </div>
+                <span style={{ fontSize: '0.9rem', fontWeight: 600 }}>{selectedProject.result}</span>
+              </div>
+            )}
           </div>
         </div>
       )}

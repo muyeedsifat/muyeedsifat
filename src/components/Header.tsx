@@ -7,11 +7,14 @@ import { Logo } from '@/components/Logo';
 
 const primaryServices = [
   ['AI SEO', '/services/ai-seo'],
-  ['Local SEO', '/services/local-seo'],
-  ['Technical SEO', '/services/technical-seo'],
-  ['SEO & AI Audit', '/services/seo-audit'],
   ['Google Ads', '/services/google-ads'],
   ['Meta Ads', '/services/meta-ads']
+] as const;
+
+const aiSeoSubServices = [
+  ['Local SEO', '/services/local-seo'],
+  ['Technical SEO', '/services/technical-seo'],
+  ['SEO & AI Audit', '/services/seo-audit']
 ] as const;
 
 const industryLinks = [
@@ -26,6 +29,7 @@ const industryLinks = [
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isAiSubOpen, setIsAiSubOpen] = useState(false);
   const [isIndustriesOpen, setIsIndustriesOpen] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const industriesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -34,6 +38,7 @@ export function Header() {
   // Close dropdown whenever page route changes
   useEffect(() => {
     setIsOpen(false);
+    setIsAiSubOpen(false);
     setIsIndustriesOpen(false);
   }, [pathname]);
 
@@ -93,11 +98,63 @@ export function Header() {
               </svg>
             </Link>
             <div className="dropdownMenu">
-              {primaryServices.map(([label, href]) => (
-                <Link key={href} href={href} onClick={handleItemClick}>
-                  {label}
-                </Link>
-              ))}
+              {primaryServices.map(([label, href]) =>
+                href === '/services/ai-seo' ? (
+                  <div
+                    key={href}
+                    style={{ position: 'relative' }}
+                    onMouseEnter={() => setIsAiSubOpen(true)}
+                    onMouseLeave={() => setIsAiSubOpen(false)}
+                  >
+                    <Link
+                      href={href}
+                      onClick={handleItemClick}
+                      style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}
+                    >
+                      <span>{label}</span>
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <polyline points="9 18 15 12 9 6" />
+                      </svg>
+                    </Link>
+                    {isAiSubOpen && (
+                      <div
+                        className="dropdownMenu"
+                        style={{
+                          position: 'absolute',
+                          top: -6,
+                          left: '100%',
+                          marginLeft: 6,
+                          opacity: 1,
+                          visibility: 'visible',
+                          transform: 'none',
+                          pointerEvents: 'auto',
+                          minWidth: 190
+                        }}
+                      >
+                        {aiSeoSubServices.map(([subLabel, subHref]) => (
+                          <Link key={subHref} href={subHref} onClick={handleItemClick}>
+                            {subLabel}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <Link key={href} href={href} onClick={handleItemClick}>
+                    {label}
+                  </Link>
+                )
+              )}
               <div className="dropdownSep" />
               <span className="dropdownNote">Supporting skill</span>
               <Link
@@ -194,9 +251,17 @@ export function Header() {
           <div className="mobilePanel">
             <Link href="/services">Services Overview</Link>
             {primaryServices.map(([label, href]) => (
-              <Link key={href} href={href} style={{ paddingLeft: 20 }}>
-                ↳ {label}
-              </Link>
+              <div key={href} style={{ display: 'grid' }}>
+                <Link href={href} style={{ paddingLeft: 20 }}>
+                  {label}
+                </Link>
+                {href === '/services/ai-seo' &&
+                  aiSeoSubServices.map(([subLabel, subHref]) => (
+                    <Link key={subHref} href={subHref} style={{ paddingLeft: 36, fontSize: '0.88rem' }}>
+                      {subLabel}
+                    </Link>
+                  ))}
+              </div>
             ))}
             <Link
               href="/services/wordpress-development"

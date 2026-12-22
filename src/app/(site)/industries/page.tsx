@@ -137,7 +137,7 @@ export default function IndustriesPage() {
                       overflow: 'hidden'
                     }}
                   >
-                    {industry.projects.map((project, idx) => (
+                    {industry.projects.slice(0, 2).map((project, idx) => (
                       <Link
                         key={project.slug}
                         href={`/projects/${project.slug}`}

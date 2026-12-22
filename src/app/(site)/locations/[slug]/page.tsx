@@ -176,7 +176,7 @@ export default async function LocationDetailPage({
             <h2 style={{ marginTop: 6, marginBottom: 18, fontSize: '1.45rem' }}>
               {location.name} Client Case Studies
             </h2>
-            <div className="grid2" style={{ gap: 20 }}>
+            <div className={matchingProjects.length >= 3 ? 'grid3' : 'grid2'} style={{ gap: matchingProjects.length >= 3 ? 22 : 20 }}>
               {matchingProjects.map((proj, idx) => (
                 <ProjectCard
                   key={proj.slug}

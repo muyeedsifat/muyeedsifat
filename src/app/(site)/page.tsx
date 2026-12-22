@@ -46,7 +46,7 @@ export default function HomePage() {
               <Image
                 className="heroAvatarImg"
                 src="/images/hero-muyeed.webp"
-                alt=""
+                alt="Muyeed Sifat digital marketer and web developer"
                 width={900}
                 height={1125}
                 priority
@@ -71,7 +71,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section sectionSoft"><div className="container"><span className="eyebrow">Selected Work</span><h2>Marketing Projects and Results</h2><div className="grid3" style={{ marginTop: 30 }}>{projects.slice(0, 3).map((project, index) => <ProjectCard key={project.title} {...project} index={index} />)}</div><div className="btnRow" style={{ justifyContent: 'center' }}><Link className="btn btnSecondary" href="/projects">View All Projects</Link></div></div></section>
+      <section className="section sectionSoft"><div className="container"><span className="eyebrow">Selected Work</span><h2>Marketing Projects and Results</h2><div className="grid3" style={{ marginTop: 30 }}>{projects.slice(0, 3).map((project, index) => <ProjectCard key={project.title} slug={project.slug} title={project.title} category={project.category} client={project.client} timeline={project.timeline} metrics={project.metrics} featuredImage={project.featuredImage} featuredAlt={project.featuredAlt} proofCount={project.screenshots?.length || 0} description="" index={index} />)}</div><div className="btnRow" style={{ justifyContent: 'center' }}><Link className="btn btnSecondary" href="/projects">View All Projects</Link></div></div></section>
 
       <KeywordRankingsShowcase />
 

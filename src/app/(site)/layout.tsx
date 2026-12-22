@@ -13,39 +13,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     sameAs: [siteConfig.linkedIn, siteConfig.upwork, siteConfig.fiverr, siteConfig.gbpUrl, siteConfig.gbpKgUrl, siteConfig.twitter, siteConfig.discord],
     knowsAbout: ['Digital Marketing','AI SEO','Search Engine Optimization','Answer Engine Optimization','Generative Engine Optimization','Google Ads','Meta Ads','WordPress Development']
   };
-  const localBusinessSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    name: siteConfig.gbpName,
-    url: getSiteUrl(),
-    image: `${getSiteUrl()}/images/hero-muyeed.webp`,
-    telephone: siteConfig.whatsappNumber,
-    email: siteConfig.email,
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '50 Nawab Katra Nimtoli Ln',
-      addressLocality: 'Dhaka',
-      postalCode: '1000',
-      addressCountry: 'BD'
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: 23.7225594,
-      longitude: 90.4012362
-    },
-    hasMap: siteConfig.gbpUrl,
-    sameAs: [siteConfig.gbpUrl, siteConfig.gbpKgUrl, siteConfig.linkedIn, siteConfig.upwork, siteConfig.fiverr, siteConfig.twitter],
-    openingHoursSpecification: {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-      opens: '00:00',
-      closes: '23:59'
-    }
-  };
   return (
     <>
       <JsonLd data={personSchema} />
-      <JsonLd data={localBusinessSchema} />
       <Header />
       <main>{children}</main>
       <Footer />

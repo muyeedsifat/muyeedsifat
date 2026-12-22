@@ -127,7 +127,7 @@ export default function ContactPage() {
             <span className="eyebrow">How We Work Together</span>
             <h2>From First Message to Measurable Growth</h2>
             <p className="lead">
-              Every engagement starts with clarity—no bloated agency handoffs, no generic templates, and direct senior execution from day one.
+              Every engagement starts with clarity: no bloated agency handoffs, no generic templates, and direct senior execution from day one.
             </p>
           </div>
           <div className="grid3" style={{ gap: 22 }}>
@@ -142,7 +142,7 @@ export default function ContactPage() {
               <span className="tag">Step 02</span>
               <h3 style={{ marginTop: 8 }}>Prioritized 90-Day Roadmap</h3>
               <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.65 }}>
-                You receive a clear breakdown of quick wins, technical fixes, keyword opportunities, and realistic timelines—whether you need AI SEO, Local SEO, Google Ads, Meta Ads, or web development.
+                You receive a clear breakdown of quick wins, technical fixes, keyword opportunities, and realistic timelines whether you need AI SEO, Local SEO, Google Ads, Meta Ads, or web development.
               </p>
             </article>
             <article className="card" style={{ background: '#ffffff' }}>
@@ -152,6 +152,11 @@ export default function ContactPage() {
                 Once aligned, execution starts within 3 to 5 business days with transparent tracking in Search Console, GA4, and ad platforms tied directly to leads and revenue.
               </p>
             </article>
+          </div>
+
+          <div className="card" style={{ marginTop: 28, background: '#ffffff' }}>
+            <h3>What to Include in Your Project Brief for a Faster Audit</h3>
+            <p>To get the most accurate recommendations in my initial reply, share your primary domain URL, target geographic regions, core products or services, and your main 90-day growth objective (such as scaling qualified leads, lowering Google Ads cost per acquisition, earning Google AI Overview citations, or fixing WordPress Core Web Vitals). If you already run active ad accounts or Search Console properties, noting your monthly budget range and current CRM or booking flow helps me pinpoint immediate conversion leaks before we even get on a call.</p>
           </div>
         </div>
       </section>

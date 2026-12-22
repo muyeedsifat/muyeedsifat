@@ -96,7 +96,7 @@ export function ProjectProofShowcase({
         >
           <Image
             src={current.url}
-            alt={current.caption || `${title} proof ${active + 1}`}
+            alt={(current.caption || `${title} proof ${active + 1}`).slice(0, 120)}
             width={1200}
             height={700}
             priority
@@ -167,7 +167,7 @@ export function ProjectProofShowcase({
             <div style={{ background: '#ffffff', borderBottom: '1px solid #e9e9e9', padding: '24px 28px' }}>
               <Image
                 src={shot.url}
-                alt={shot.caption || `${title} highlight ${idx + 1}`}
+                alt={(shot.caption || `${title} highlight ${idx + 1}`).slice(0, 120)}
                 width={1000}
                 height={560}
                 style={{ width: '100%', maxHeight: 440, objectFit: 'contain', display: 'block', margin: '0 auto', borderRadius: 8 }}

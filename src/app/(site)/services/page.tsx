@@ -125,6 +125,25 @@ export default function ServicesPage() {
       </section>
       <section className="section"><div className="container grid2"><div><span className="eyebrow">Why Work With Me</span><h2>One Digital Marketing View</h2><p className="lead">I can connect organic visibility, paid acquisition and landing-page performance instead of treating them as separate problems.</p></div><div className="grid2"><article className="card"><h3>Search + AI Visibility</h3><p>Traditional SEO is combined with AEO and GEO where the strategy benefits from broader answer-engine visibility.</p></article><article className="card"><h3>Paid Acquisition</h3><p>Google Ads and Meta Ads are structured around audience intent, measurement and conversion goals.</p></article><article className="card"><h3>Hands-On Execution</h3><p>Strategy can move directly into implementation, testing and optimization.</p></article><article className="card"><h3>Website Support</h3><p>WordPress is used when the site or landing page becomes a conversion bottleneck.</p></article></div></div></section>
       <section className="section sectionSoft"><div className="container"><span className="eyebrow">Project Preview</span><h2>Work Across Core Channels</h2><div className="grid3" style={{marginTop:28}}><article className="card"><span className="tag">AI SEO</span><h3>Organic Growth Strategy</h3><p>Search, content and authority improvements focused on sustainable organic visibility.</p><Link className="textLink" href="/projects">View Projects</Link></article><article className="card"><span className="tag">Google Ads</span><h3>Search Campaign Restructure</h3><p>Campaign architecture organized around intent, search terms and conversion measurement.</p><Link className="textLink" href="/projects">View Projects</Link></article><article className="card"><span className="tag">Meta Ads</span><h3>Creative Testing Campaign</h3><p>Audience and creative testing structured to produce clearer performance learning.</p><Link className="textLink" href="/projects">View Projects</Link></article></div></div></section>
+      <section className="section">
+        <div className="container">
+          <div style={{ maxWidth: 820, marginBottom: 24 }}>
+            <span className="eyebrow">Channel Selection Guide</span>
+            <h2>Choosing the Right Service Mix for Your Stage of Growth</h2>
+            <p className="lead">Different growth bottlenecks require different combinations of organic search, paid media, and website conversion engineering.</p>
+          </div>
+          <div className="grid2" style={{ gap: 22 }}>
+            <article className="card">
+              <h3>When to Lead With AI SEO, Local SEO &amp; Technical SEO</h3>
+              <p>Choose organic search optimization when buyers already research your category on Google, ChatGPT, or Google Maps and you want compounding inbound traffic without paying for every single click. Typical deliverables include full technical crawls, entity schema graphs, answer-first landing pages, and Google Business Profile optimization.</p>
+            </article>
+            <article className="card">
+              <h3>When to Pair Paid Acquisition With WordPress Speed</h3>
+              <p>Launch Google Ads or Meta Ads when you need immediate pipeline velocity, faster offer testing, or seasonal demand capture. Pairing paid campaigns with fast WordPress landing pages, clean GTM conversion tracking, and value-based bidding ensures ad spend scales profitable customer acquisition instead of wasted clicks.</p>
+            </article>
+          </div>
+        </div>
+      </section>
       <FAQ title="Digital Marketing Service Questions" faqs={faqs} />
       <CTA title="Need a Clearer Marketing Plan?" text="Tell me what you want to improve and I’ll help identify which channel or combination makes the most sense." />
     </>

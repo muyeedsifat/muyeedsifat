@@ -3,12 +3,18 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { projects as staticProjects } from '@/data/projects';
+
+function clampAlt(text?: string, fallback = 'Case study performance proof'): string {
+  const clean = (text || fallback).replace(/\s+/g, ' ').trim();
+  return clean.length <= 120 ? clean : clean.slice(0, 117).trimEnd() + '...';
+}
 
 export function ProjectCard({
   category,
   title,
   slug,
-  description,
+  description = '',
   result,
   client,
   timeline,
@@ -16,12 +22,13 @@ export function ProjectCard({
   featuredImage,
   featuredAlt,
   screenshots,
+  proofCount,
   tags,
 }: {
   category: string;
   title: string;
   slug?: string;
-  description: string;
+  description?: string;
   result?: string;
   client?: string;
   timeline?: string;
@@ -29,6 +36,7 @@ export function ProjectCard({
   featuredImage?: string;
   featuredAlt?: string;
   screenshots?: readonly { url: string; caption: string }[] | { url: string; caption: string }[];
+  proofCount?: number;
   tags?: readonly string[] | string[];
   index?: number;
 }) {
@@ -38,11 +46,19 @@ export function ProjectCard({
 
   const allScreenshots = React.useMemo(() => {
     if (screenshots && screenshots.length > 0) return screenshots;
+    if (isOpen) {
+      const matched = staticProjects.find((p) => (slug && p.slug === slug) || p.title === title);
+      if (matched?.screenshots && matched.screenshots.length > 0) return matched.screenshots;
+    }
     if (featuredImage && !featuredImage.endsWith('.svg')) {
       return [{ url: featuredImage, caption: featuredAlt || `${title} Verified Performance Proof` }];
     }
     return [];
-  }, [screenshots, featuredImage, featuredAlt, title]);
+  }, [screenshots, isOpen, slug, title, featuredImage, featuredAlt]);
+
+  const displayProofCount = screenshots && screenshots.length > 0
+    ? screenshots.length
+    : (typeof proofCount === 'number' && proofCount > 0 ? proofCount : allScreenshots.length);
 
   const totalSlides = allScreenshots.length;
 
@@ -170,12 +186,12 @@ export function ProjectCard({
           >
             <Image
               src={featuredImage}
-              alt={featuredAlt || title}
+              alt={clampAlt(featuredAlt, `${title} verified SEO and marketing case study`)}
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               style={{ objectFit: 'cover', objectPosition: 'top center' }}
             />
-            {allScreenshots.length > 0 && (
+            {displayProofCount > 0 && (
               <span
                 style={{
                   position: 'absolute',
@@ -198,7 +214,7 @@ export function ProjectCard({
                   <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
                   <circle cx="12" cy="13" r="4" />
                 </svg>
-                {allScreenshots.length} {allScreenshots.length === 1 ? 'Proof' : 'Proofs'}
+                {displayProofCount} {displayProofCount === 1 ? 'Proof' : 'Proofs'}
               </span>
             )}
           </div>
@@ -417,7 +433,7 @@ export function ProjectCard({
                   >
                     <Image
                       src={currentScreenshot.url}
-                      alt={currentScreenshot.caption}
+                      alt={clampAlt(currentScreenshot.caption, `${title} proof`)}
                       fill
                       sizes="(max-width: 768px) 100vw, 860px"
                       priority={activeSlide === 0}
@@ -512,7 +528,7 @@ export function ProjectCard({
                         <span className="carouselThumbNumber">{idx + 1}</span>
                         <Image
                           src={item.url}
-                          alt={item.caption}
+                          alt={clampAlt(item.caption, `${title} thumbnail`)}
                           fill
                           sizes="96px"
                           style={{ objectFit: 'cover', objectPosition: 'top' }}
@@ -641,7 +657,7 @@ export function ProjectCard({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={lightboxScreenshot.url}
-                alt={lightboxScreenshot.caption}
+                alt={clampAlt(lightboxScreenshot.caption, `${title} full proof`)}
                 style={{
                   maxWidth: '88vw',
                   maxHeight: '70vh',
@@ -686,7 +702,7 @@ export function ProjectCard({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.url}
-                      alt={item.caption}
+                      alt={clampAlt(item.caption, `${title} thumbnail`)}
                       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                     />
                   </div>

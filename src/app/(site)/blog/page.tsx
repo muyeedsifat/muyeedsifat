@@ -226,6 +226,17 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
         </div>
       </section>
 
+      <section className="section sectionSoft">
+        <div className="container">
+          <div style={{ maxWidth: 860 }}>
+            <span className="eyebrow">Editorial Research</span>
+            <h2>Practical Playbooks Built From Real Campaign Data</h2>
+            <p>Every guide published in this library is written from hands-on client implementation across AI SEO, Answer Engine Optimization, Generative Engine Optimization, Google Ads, Meta Ads, and WordPress performance engineering. Instead of recycling generic definitions, each article breaks down 2026 algorithm updates, structured testing frameworks, conversion tracking setups, and measurable execution checklists you can apply immediately.</p>
+            <p style={{ marginTop: 12 }}>Looking for verified campaign outcomes alongside these frameworks? Browse our <Link href="/projects">client case studies</Link>, explore <Link href="/services/ai-seo">AI SEO services</Link>, or review <Link href="/industries">industry-specific growth strategies</Link>.</p>
+          </div>
+        </div>
+      </section>
+
       <FAQ
         title="Digital Marketing Blog Questions"
         faqs={[

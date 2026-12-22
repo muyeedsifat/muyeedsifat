@@ -365,16 +365,17 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {relevantProjects.map((project, index) => (
               <ProjectCard
                 key={project.id || project.slug}
+                slug={project.slug}
                 category={project.category}
                 title={project.title}
-                description={project.description}
+                description=""
                 result={project.result}
                 client={project.client}
                 timeline={project.timeline}
                 metrics={project.metrics}
                 featuredImage={project.featuredImage}
                 featuredAlt={project.featuredAlt}
-                screenshots={project.screenshots}
+                proofCount={project.screenshots?.length || 0}
                 tags={project.tags}
                 index={index}
               />

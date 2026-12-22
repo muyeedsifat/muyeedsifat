@@ -13,7 +13,7 @@ export function CTA({ title = 'Ready to Grow Your Digital Marketing?', text = 'T
             <Link className="btn btnPrimary" href="/contact">Let&apos;s Talk</Link>
           </div>
           <div className="ctaMedia">
-            <Image src="/images/cta-muyeed.webp" alt="" width={900} height={1125} sizes="(max-width: 800px) 100vw, 340px" />
+            <Image src="/images/cta-muyeed.webp" alt="Muyeed Sifat digital marketing and AI SEO consultant" width={900} height={1125} sizes="(max-width: 800px) 100vw, 340px" />
           </div>
         </div>
       </div>

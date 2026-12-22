@@ -24,7 +24,13 @@ const faqs = [
 ];
 
 export default async function ProjectsPage() {
-  const projects = await getProjects().catch(() => []);
+  const rawProjects = await getProjects().catch(() => []);
+  const projects = rawProjects.map((p) => ({
+    ...p,
+    description: '',
+    screenshots: [],
+    proofCount: p.screenshots?.length || 0
+  }));
 
   return (
     <>
@@ -42,6 +48,17 @@ export default async function ProjectsPage() {
       <section className="section">
         <div className="container">
           <ProjectsFilter initialProjects={projects} />
+        </div>
+      </section>
+
+      <section className="section sectionSoft">
+        <div className="container">
+          <div style={{ maxWidth: 860 }}>
+            <span className="eyebrow">Verification Standards</span>
+            <h2>How Every Case Study Metric Is Tracked and Verified</h2>
+            <p>Every project showcased above is backed by first-party analytics from Google Search Console, Google Business Profile insights, Google Analytics 4, Shopify or WooCommerce order logs, and live ad platform reporting. Rather than cherry-picking vanity impressions, each case study documents the starting diagnostic bottlenecks, the exact technical and content changes deployed, and the resulting lift in qualified clicks, phone calls, rankings, AI Overview citations, or tracked sales.</p>
+            <p style={{ marginTop: 12 }}>Click any project card to preview verified performance screenshots, or open the dedicated case study page for the full breakdown, keyword rankings, and strategic takeaways.</p>
+          </div>
         </div>
       </section>
 

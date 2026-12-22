@@ -165,7 +165,22 @@ export default async function IndustryDetailPage({
             </h2>
             <div className="grid2" style={{ gap: 20 }}>
               {matchingProjects.map((proj, idx) => (
-                <ProjectCard key={proj.slug} {...proj} index={idx} />
+                <ProjectCard
+                  key={proj.slug}
+                  slug={proj.slug}
+                  category={proj.category}
+                  title={proj.title}
+                  description=""
+                  result={proj.result}
+                  client={proj.client}
+                  timeline={proj.timeline}
+                  metrics={proj.metrics}
+                  featuredImage={proj.featuredImage}
+                  featuredAlt={proj.featuredAlt}
+                  proofCount={proj.screenshots?.length || 0}
+                  tags={proj.tags}
+                  index={idx}
+                />
               ))}
             </div>
           </div>

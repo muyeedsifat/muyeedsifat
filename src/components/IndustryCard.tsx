@@ -4,7 +4,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
+import { projects as staticProjects } from '@/data/projects';
 import type { Project } from '@/types/content';
+
+function clampAlt(text?: string, fallback = 'Case study proof'): string {
+  const clean = (text || fallback).replace(/\s+/g, ' ').trim();
+  return clean.length <= 120 ? clean : clean.slice(0, 117).trimEnd() + '...';
+}
 
 interface IndustryCardProps {
   slug: string;
@@ -26,11 +32,17 @@ export function IndustryCard({
   const [activeSlide, setActiveSlide] = useState(0);
 
   const allScreenshots = selectedProject
-    ? selectedProject.screenshots && selectedProject.screenshots.length > 0
-      ? selectedProject.screenshots
-      : selectedProject.featuredImage && !selectedProject.featuredImage.endsWith('.svg')
-        ? [{ url: selectedProject.featuredImage, caption: selectedProject.featuredAlt || `${selectedProject.title} Verified Performance Proof` }]
-        : []
+    ? (() => {
+        const matched = staticProjects.find((p) => p.slug === selectedProject.slug || p.title === selectedProject.title);
+        const shots = selectedProject.screenshots && selectedProject.screenshots.length > 0
+          ? selectedProject.screenshots
+          : matched?.screenshots;
+        if (shots && shots.length > 0) return shots;
+        if (selectedProject.featuredImage && !selectedProject.featuredImage.endsWith('.svg')) {
+          return [{ url: selectedProject.featuredImage, caption: selectedProject.featuredAlt || `${selectedProject.title} Verified Performance Proof` }];
+        }
+        return [];
+      })()
     : [];
 
   const totalSlides = allScreenshots.length;
@@ -226,7 +238,7 @@ export function IndustryCard({
                   <div className="carouselSlideBox">
                     <Image
                       src={currentScreenshot.url}
-                      alt={currentScreenshot.caption}
+                      alt={clampAlt(currentScreenshot.caption, `${selectedProject.title} proof`)}
                       fill
                       sizes="(max-width: 768px) 100vw, 860px"
                       priority={activeSlide === 0}
@@ -303,7 +315,7 @@ export function IndustryCard({
                         <span className="carouselThumbNumber">{idx + 1}</span>
                         <Image
                           src={item.url}
-                          alt={item.caption}
+                          alt={clampAlt(item.caption, `${selectedProject.title} thumbnail`)}
                           fill
                           sizes="96px"
                           style={{ objectFit: 'cover', objectPosition: 'top' }}

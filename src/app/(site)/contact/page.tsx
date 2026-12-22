@@ -2,19 +2,41 @@
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { ContactForm } from '@/components/ContactForm';
+import { FAQ } from '@/components/FAQ';
+import { JsonLd } from '@/components/JsonLd';
 import { GoogleIcon, TwitterIcon, DiscordIcon } from '@/components/Icons';
-import { pageMetadata } from '@/lib/seo';
+import { faqSchema, pageMetadata } from '@/lib/seo';
 import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Contact Muyeed | Digital Marketing Projects',
-  description: 'Get in touch with Muyeed Sifat to discuss high-impact AI SEO, performance Google Ads, Meta Ads management, or conversion-focused WordPress development.',
+  title: 'Contact Muyeed Sifat | Digital Marketing & SEO Consultation',
+  description: 'Contact Muyeed Sifat to discuss AI SEO, Local SEO, Google Ads, Meta Ads, or WordPress & Shopify growth. Book your free strategy consultation today!',
   path: '/contact'
 });
+
+const contactFaqs = [
+  {
+    question: 'What happens after I submit the contact form?',
+    answer: 'I review your website, current search or ad channels, and business goals within 24 hours, then reply with a clear next step or a link to schedule a strategy call.'
+  },
+  {
+    question: 'Can we start with a one-time SEO or Ads audit before a monthly retainer?',
+    answer: 'Yes. Many clients begin with a one-time SEO & AI Visibility Audit or Google Ads account audit so you can see the exact opportunities before committing to ongoing work.'
+  },
+  {
+    question: 'Do you work with international clients across time zones?',
+    answer: 'Yes. I work with businesses across the USA, UK, Canada, Australia, Singapore, and Europe with overlapping live-call windows and weekly Loom video updates.'
+  },
+  {
+    question: 'Can I hire you directly or through Upwork and Fiverr?',
+    answer: 'Yes. You can work with me directly via invoice or milestone contracts, or through my verified Upwork and Fiverr profiles.'
+  }
+];
 
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={faqSchema(contactFaqs)} />
       <section className="pageHero"><div className="container"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} /><span className="eyebrow">Contact</span><h1>Let&apos;s Talk About Your Growth Goal</h1><p className="lead">Share the channel, problem or result you want to improve. I’ll use that context to understand the right next step.</p></div></section>
       <section className="section">
         <div className="container contactGrid">
@@ -98,7 +120,44 @@ export default function ContactPage() {
           <div className="formCard"><ContactForm /></div>
         </div>
       </section>
-      <CTA title="Prefer to Start on Upwork?" text="You can also contact me directly through my Upwork profile or LinkedIn." />
+
+      <section className="section sectionSoft">
+        <div className="container">
+          <div className="center" style={{ maxWidth: 720, margin: '0 auto 32px' }}>
+            <span className="eyebrow">How We Work Together</span>
+            <h2>From First Message to Measurable Growth</h2>
+            <p className="lead">
+              Every engagement starts with clarity—no bloated agency handoffs, no generic templates, and direct senior execution from day one.
+            </p>
+          </div>
+          <div className="grid3" style={{ gap: 22 }}>
+            <article className="card" style={{ background: '#ffffff' }}>
+              <span className="tag">Step 01</span>
+              <h3 style={{ marginTop: 8 }}>Discovery &amp; Channel Review</h3>
+              <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.65 }}>
+                Share your website URL and target market. I inspect your current Google Search rankings, AI Overview visibility, ad spend efficiency, and landing page speed before our call.
+              </p>
+            </article>
+            <article className="card" style={{ background: '#ffffff' }}>
+              <span className="tag">Step 02</span>
+              <h3 style={{ marginTop: 8 }}>Prioritized 90-Day Roadmap</h3>
+              <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.65 }}>
+                You receive a clear breakdown of quick wins, technical fixes, keyword opportunities, and realistic timelines—whether you need AI SEO, Local SEO, Google Ads, Meta Ads, or web development.
+              </p>
+            </article>
+            <article className="card" style={{ background: '#ffffff' }}>
+              <span className="tag">Step 03</span>
+              <h3 style={{ marginTop: 8 }}>Hands-On Execution &amp; Reporting</h3>
+              <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.65 }}>
+                Once aligned, execution starts within 3 to 5 business days with transparent tracking in Search Console, GA4, and ad platforms tied directly to leads and revenue.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <FAQ title="Consultation &amp; Onboarding FAQs" faqs={contactFaqs} />
+      <CTA title="Prefer to Start on Upwork or Fiverr?" text="You can also reach out directly through my Upwork, Fiverr, or LinkedIn profiles." />
     </>
   );
 }

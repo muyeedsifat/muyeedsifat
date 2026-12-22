@@ -7,8 +7,8 @@ import { FAQ } from '@/components/FAQ';
 import { JsonLd } from '@/components/JsonLd';
 import { industriesData } from '@/data/industries';
 import { projects } from '@/data/projects';
-import { absoluteUrl, faqSchema, pageMetadata } from '@/lib/seo';
-import { siteConfig } from '@/lib/site';
+import { faqSchema, pageMetadata } from '@/lib/seo';
+import { absoluteUrl, siteConfig } from '@/lib/site';
 
 export function generateStaticParams() {
   return industriesData.map((ind) => ({ slug: ind.slug }));

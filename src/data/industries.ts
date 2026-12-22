@@ -8,6 +8,7 @@ export interface IndustryPageData {
   metaDescription: string;
   headline: string;
   summary: string;
+  directQuestion: string;
   directAnswer: string;
   voiceQueries: string[];
   challenges: string[];
@@ -28,6 +29,7 @@ export const industriesData: IndustryPageData[] = [
     metaDescription: 'Scale online store revenue with ecommerce seo services, faceted navigation fixes, product schema, and Meta Ads. Book your free store audit today!',
     headline: 'Ecommerce SEO Services Built for Catalog Scale & Direct Checkout Revenue',
     summary: 'Scaling online stores with technical faceted-navigation SEO, product schema, AEO buying guides, and high-ROAS Meta Ads creative testing.',
+    directQuestion: 'How do ecommerce seo services increase online store revenue in 2026?',
     directAnswer: 'Effective ecommerce seo services eliminate faceted-navigation crawl bloat, structure Product and Offer JSON-LD schema, and target high-intent buying guides that earn citations in Google AI Overviews and ChatGPT while lowering paid acquisition costs.',
     voiceQueries: [
       'How do I fix Shopify faceted navigation crawl bloat for SEO?',
@@ -83,6 +85,7 @@ export const industriesData: IndustryPageData[] = [
     metaDescription: 'Grow clinic bookings with healthcare seo services built on E-E-A-T, local map-pack dominance, and trusted AI answers. Book a confidential audit!',
     headline: 'Healthcare SEO Services Designed for E-E-A-T Trust & Local Patient Bookings',
     summary: 'Helping clinics, mobile labs, and wholesale medical suppliers capture high-intent local patient searches and trusted AI Overview citations.',
+    directQuestion: 'What makes healthcare seo services effective for clinics and medical providers?',
     directAnswer: 'Specialized healthcare seo services align clinical and patient-first language with strict Google E-E-A-T signals, MedicalBusiness schema, and Google Business Profile optimization so patients find and book your practice across Google Maps and AI search.',
     voiceQueries: [
       'How can a medical clinic rank higher on Google Maps near me?',
@@ -135,6 +138,7 @@ export const industriesData: IndustryPageData[] = [
     metaDescription: 'Win emergency calls and contractor leads with home services seo, Google Maps dominance, and local service pages. Request your free local audit!',
     headline: 'Home Services SEO Engineered for Emergency Calls & Local Map-Pack Dominance',
     summary: 'Driving emergency service calls, contractor inquiries, and local map-pack dominance for remodeling, paving, and repair businesses.',
+    directQuestion: 'How does home services seo generate more emergency calls and contractor leads?',
     directAnswer: 'High-performing home services seo combines hyper-local service-area pages, Google Business Profile optimization, and urgent-intent Google Ads so homeowners find and call your business first during near-me and voice searches.',
     voiceQueries: [
       'Who can help my contracting company rank #1 on Google Maps?',
@@ -187,6 +191,7 @@ export const industriesData: IndustryPageData[] = [
     metaDescription: 'Bypass aggregators with manufacturing seo services, technical spec indexing, and AI Overview citations for B2B buyers. Book a free B2B SEO audit!',
     headline: 'Manufacturing SEO Services That Connect Direct Suppliers With B2B Procurement Buyers',
     summary: 'Bypassing aggregators and directories so direct manufacturers and B2B industrial suppliers win high-ticket procurement inquiries.',
+    directQuestion: 'How do manufacturing seo services help direct suppliers outrank B2B directories?',
     directAnswer: 'Results-driven manufacturing seo services turn buried PDF spec sheets into crawlable, schema-enhanced product pages and technical buying guides, helping direct manufacturers outrank directories and win citations in B2B AI search.',
     voiceQueries: [
       'How can a direct manufacturer outrank industrial directories on Google?',
@@ -238,6 +243,7 @@ export const industriesData: IndustryPageData[] = [
     metaDescription: 'Capture qualified client retainers with law firm seo services, practice-area authority, and fast WordPress landing pages. Book your free audit!',
     headline: 'Law Firm SEO Services Built for Practice-Area Authority & Qualified Retainers',
     summary: 'Building search authority, Core Web Vitals speed, and high-converting landing pages for law firms and professional service providers.',
+    directQuestion: 'How do law firm seo services win qualified client retainers in competitive cities?',
     directAnswer: 'Strategic law firm seo services pair hyper-targeted practice-area pages with LegalService schema, local Map Pack optimization, and fast WordPress conversion paths so prospective clients book consultations instead of bouncing to competitors.',
     voiceQueries: [
       'How do immigration and specialty law firms rank #1 in local search?',
@@ -289,6 +295,7 @@ export const industriesData: IndustryPageData[] = [
     metaDescription: 'Increase direct bookings and store visits with local business seo services, Google Maps optimization, and voice search AEO. Book a free audit!',
     headline: 'Local Business SEO Services That Turn Tourist & Nearby Searches Into Direct Bookings',
     summary: 'Capturing seasonal tourist bookings and high-intent local repair customers through Google Maps and localized search strategies.',
+    directQuestion: 'How do local business seo services drive direct bookings without OTA commissions?',
     directAnswer: 'Targeted local business seo services optimize your Google Business Profile, regional landing pages, and mobile booking speed so travelers and nearby customers book directly with you instead of paying third-party OTA commissions.',
     voiceQueries: [
       'How can a local rental or hospitality business get more direct bookings from Google Maps?',
@@ -340,6 +347,7 @@ export const industriesData: IndustryPageData[] = [
     metaDescription: 'Scale qualified B2B pipeline with b2b saas seo services, value-based Google Ads, and topical authority clusters. Book your free strategy call!',
     headline: 'B2B SaaS SEO Services & Paid Search Engineered for Qualified Pipeline',
     summary: 'Restructuring search campaigns for qualified pipeline and scaling niche content ecosystems with long-term topical authority.',
+    directQuestion: 'How do b2b saas seo services turn zero-click AI search into qualified pipeline?',
     directAnswer: 'Modern b2b saas seo services pair bottom-of-funnel comparison hubs and entity-rich topical authority with value-based Google Ads bidding, capturing buyers inside ChatGPT, Perplexity, and Google Search while eliminating wasted ad spend.',
     voiceQueries: [
       'How do B2B SaaS brands get recommended by ChatGPT and Perplexity?',

@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useState } from 'react';
 import Image from 'next/image';
@@ -39,7 +39,7 @@ export function ProjectProofShowcase({
         <div
           style={{
             padding: '14px 20px',
-            background: '#0f172a',
+            background: '#171717',
             color: '#ffffff',
             display: 'flex',
             alignItems: 'center',
@@ -73,7 +73,7 @@ export function ProjectProofShowcase({
                 padding: '5px 12px',
                 borderRadius: 8,
                 border: 'none',
-                background: '#ff6b00',
+                background: '#ff7d00',
                 color: '#ffffff',
                 fontWeight: 600,
                 cursor: 'pointer'
@@ -86,7 +86,7 @@ export function ProjectProofShowcase({
 
         <div
           style={{
-            background: '#f8fafc',
+            background: '#fafafa',
             padding: 16,
             height: 460,
             display: 'flex',
@@ -115,7 +115,7 @@ export function ProjectProofShowcase({
         <div
           style={{
             padding: '14px 20px',
-            borderTop: '1px solid #e2e8f0',
+            borderTop: '1px solid #e9e9e9',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -136,7 +136,7 @@ export function ProjectProofShowcase({
                   height: 8,
                   borderRadius: 999,
                   border: 'none',
-                  background: idx === active ? '#ff6b00' : '#cbd5e1',
+                  background: idx === active ? '#ff7d00' : '#d9d9d9',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease'
                 }}
@@ -161,10 +161,10 @@ export function ProjectProofShowcase({
             style={{
               padding: 0,
               overflow: 'hidden',
-              background: idx % 2 === 0 ? '#ffffff' : '#f8fafc'
+              background: idx % 2 === 0 ? '#ffffff' : '#fafafa'
             }}
           >
-            <div style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', padding: '24px 28px' }}>
+            <div style={{ background: '#ffffff', borderBottom: '1px solid #e9e9e9', padding: '24px 28px' }}>
               <Image
                 src={shot.url}
                 alt={shot.caption || `${title} highlight ${idx + 1}`}
@@ -187,7 +187,7 @@ export function ProjectProofShowcase({
                 <div
                   className="articleBody"
                   style={{
-                    borderTop: '1px solid #e2e8f0',
+                    borderTop: '1px solid #e9e9e9',
                     paddingTop: 18,
                     marginTop: 4,
                     fontSize: '0.97rem',

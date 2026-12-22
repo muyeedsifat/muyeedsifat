@@ -98,7 +98,7 @@ export default async function AdminDashboard() {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '22px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <h2 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0, color: '#0f172a' }}>Recent Case Studies</h2>
-            <Link href="/admin/projects" style={{ fontSize: '0.82rem', color: 'var(--orange-dark, #c2410c)', fontWeight: 600 }}>
+            <Link href="/admin/projects" style={{ fontSize: '0.82rem', color: 'var(--orange-dark, #F97316)', fontWeight: 600 }}>
               View all →
             </Link>
           </div>
@@ -135,7 +135,7 @@ export default async function AdminDashboard() {
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '22px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
             <h2 style={{ fontSize: '1.05rem', fontWeight: 700, margin: 0, color: '#0f172a' }}>Recent Articles</h2>
-            <Link href="/admin/posts" style={{ fontSize: '0.82rem', color: 'var(--orange-dark, #c2410c)', fontWeight: 600 }}>
+            <Link href="/admin/posts" style={{ fontSize: '0.82rem', color: 'var(--orange-dark, #F97316)', fontWeight: 600 }}>
               View all →
             </Link>
           </div>

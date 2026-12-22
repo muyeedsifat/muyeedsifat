@@ -43,10 +43,10 @@ export default async function AdminProjectsPage() {
         </div>
 
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '18px' }}>
-          <div style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#c2410c', fontWeight: 650 }}>
+          <div style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#F97316', fontWeight: 650 }}>
             AI SEO &amp; Organic
           </div>
-          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#c2410c', margin: '4px 0 2px' }}>
+          <div style={{ fontSize: '1.8rem', fontWeight: 800, color: '#F97316', margin: '4px 0 2px' }}>
             {aiSeoCount}
           </div>
           <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Search authority cases</div>
@@ -100,7 +100,7 @@ export default async function AdminProjectsPage() {
                         fontWeight: 750,
                         textTransform: 'uppercase',
                         letterSpacing: '0.05em',
-                        color: p.category?.toLowerCase().includes('seo') ? '#c2410c' : p.category?.toLowerCase().includes('meta') ? '#0284c7' : '#2563eb',
+                        color: p.category?.toLowerCase().includes('seo') ? '#F97316' : p.category?.toLowerCase().includes('meta') ? '#0284c7' : '#2563eb',
                         background: p.category?.toLowerCase().includes('seo') ? '#fff7ed' : p.category?.toLowerCase().includes('meta') ? '#f0f9ff' : '#eff6ff',
                         padding: '4px 9px',
                         borderRadius: '6px',

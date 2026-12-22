@@ -269,7 +269,7 @@ export function PagesManager({ initialPages }: { initialPages: CustomPage[] }) {
                     </td>
 
                     <td style={{ padding: '14px 14px', verticalAlign: 'middle' }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: titleLen >= 40 && titleLen <= 65 ? '#166534' : '#c2410c' }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: titleLen >= 40 && titleLen <= 65 ? '#166534' : '#F97316' }}>
                         {titleLen} chars
                       </div>
                       <div style={{ fontSize: '0.71rem', color: '#64748b', marginTop: '2px' }}>
@@ -278,7 +278,7 @@ export function PagesManager({ initialPages }: { initialPages: CustomPage[] }) {
                     </td>
 
                     <td style={{ padding: '14px 14px', verticalAlign: 'middle' }}>
-                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: descLen >= 120 && descLen <= 165 ? '#166534' : '#c2410c' }}>
+                      <div style={{ fontSize: '0.78rem', fontWeight: 700, color: descLen >= 120 && descLen <= 165 ? '#166534' : '#F97316' }}>
                         {descLen} chars
                       </div>
                       <div style={{ fontSize: '0.71rem', color: '#64748b', marginTop: '2px' }}>
@@ -475,7 +475,7 @@ export function PagesManager({ initialPages }: { initialPages: CustomPage[] }) {
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <label style={{ fontSize: '0.8rem', fontWeight: 650, color: '#334155' }}>Meta Title</label>
-                      <span style={{ fontSize: '0.75rem', color: liveMetaTitle.length > 60 ? '#c2410c' : '#166534', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.75rem', color: liveMetaTitle.length > 60 ? '#F97316' : '#166534', fontWeight: 600 }}>
                         {liveMetaTitle.length}/60 chars (Optimal: 40-60)
                       </span>
                     </div>
@@ -490,7 +490,7 @@ export function PagesManager({ initialPages }: { initialPages: CustomPage[] }) {
                   <div>
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '4px' }}>
                       <label style={{ fontSize: '0.8rem', fontWeight: 650, color: '#334155' }}>Meta Description</label>
-                      <span style={{ fontSize: '0.75rem', color: liveMetaDesc.length > 160 ? '#c2410c' : '#166534', fontWeight: 600 }}>
+                      <span style={{ fontSize: '0.75rem', color: liveMetaDesc.length > 160 ? '#F97316' : '#166534', fontWeight: 600 }}>
                         {liveMetaDesc.length}/160 chars (Optimal: 120-160)
                       </span>
                     </div>

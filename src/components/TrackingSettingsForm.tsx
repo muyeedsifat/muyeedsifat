@@ -215,7 +215,7 @@ export function TrackingSettingsForm({ initial }: { initial: Record<string, unkn
             <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <rect width="18" height="18" x="3" y="3" rx="2" />
                     <path d="M3 9h18M9 21V9" />
                   </svg>
@@ -235,7 +235,7 @@ export function TrackingSettingsForm({ initial }: { initial: Record<string, unkn
                   fontWeight: 650,
                   borderRadius: '6px',
                   background: '#ffffff',
-                  color: '#ea580c',
+                  color: '#F97316',
                   border: '1px solid #cbd5e1',
                   cursor: 'pointer',
                   textAlign: 'center',

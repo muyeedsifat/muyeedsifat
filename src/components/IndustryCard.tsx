@@ -201,7 +201,7 @@ export function IndustryCard({
               <div className="modalProofSection">
                 <div className="modalProofHeader">
                   <h4 className="modalProofHeading">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange, #ff7d00)" strokeWidth="2.5">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange, #F97316)" strokeWidth="2.5">
                       <polyline points="9 11 12 14 22 4" />
                       <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
                     </svg>
@@ -288,13 +288,13 @@ export function IndustryCard({
                         onClick={handleNextSlide}
                         style={{
                           background: 'var(--orange-soft, #fff5ea)',
-                          border: '1px solid var(--orange, #ff7d00)',
+                          border: '1px solid var(--orange, #F97316)',
                           borderRadius: '6px',
                           padding: '4px 10px',
                           fontSize: '0.74rem',
                           fontWeight: 700,
                           cursor: 'pointer',
-                          color: 'var(--orange-dark, #e86e00)'
+                          color: 'var(--orange-dark, #F97316)'
                         }}
                       >
                         Next

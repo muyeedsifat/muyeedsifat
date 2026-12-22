@@ -125,7 +125,7 @@ export function RichTextEditor({
 
     if (linkText.trim()) {
       const targetAttr = linkNewTab ? ' target="_blank" rel="noopener noreferrer"' : '';
-      const linkHtml = `<a href="${url}"${targetAttr} style="color: #ff6b00; text-decoration: underline; font-weight: 500;">${linkText.trim()}</a>`;
+      const linkHtml = `<a href="${url}"${targetAttr} style="color: #F97316; text-decoration: underline; font-weight: 500;">${linkText.trim()}</a>`;
       exec('insertHTML', linkHtml);
     } else {
       exec('createLink', url);
@@ -308,7 +308,7 @@ export function RichTextEditor({
 
   const paletteColors = [
     { name: 'Dark Slate', hex: '#0f172a' },
-    { name: 'Brand Orange', hex: '#ff6b00' },
+    { name: 'Brand Orange', hex: '#F97316' },
     { name: 'Emerald', hex: '#10b981' },
     { name: 'Sapphire', hex: '#2563eb' },
     { name: 'Crimson', hex: '#dc2626' },
@@ -416,7 +416,7 @@ export function RichTextEditor({
               setShowHighlightPicker(false);
             }}
           >
-            <span style={{ borderBottom: '3px solid #ff6b00', paddingBottom: '1px', fontWeight: 700 }}>A</span>
+            <span style={{ borderBottom: '3px solid #F97316', paddingBottom: '1px', fontWeight: 700 }}>A</span>
           </button>
           {showColorPicker && (
             <div className="pickerDropdown">

@@ -201,7 +201,7 @@ export default function SeoAuditDashboardPage() {
                 fontWeight: 700,
                 textTransform: 'uppercase',
                 letterSpacing: '0.06em',
-                color: 'var(--orange-dark, #c2410c)',
+                color: 'var(--orange-dark, #F97316)',
                 background: 'var(--orange-soft, #fff7ed)',
                 padding: '3px 8px',
                 borderRadius: '5px'
@@ -302,7 +302,7 @@ export default function SeoAuditDashboardPage() {
 
           {/* 4-Core Keyword Placement Card */}
           <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '18px 20px', boxShadow: '0 2px 10px rgba(0, 0, 0, 0.02)' }}>
-            <div style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--orange-dark, #c2410c)', fontWeight: 700 }}>
+            <div style={{ fontSize: '0.76rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--orange-dark, #F97316)', fontWeight: 700 }}>
               4-Core Focus Placement
             </div>
             <div style={{ fontSize: '1.9rem', fontWeight: 800, color: '#0f172a', margin: '6px 0 2px' }}>
@@ -358,7 +358,7 @@ export default function SeoAuditDashboardPage() {
       {data && data.actionItems && data.actionItems.length > 0 && (
         <div style={{ background: '#ffffff', border: '1px solid #fed7aa', borderRadius: '12px', padding: '18px 22px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ea580c" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F97316" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="10" />
               <line x1="12" y1="8" x2="12" y2="12" />
               <line x1="12" y1="16" x2="12.01" y2="16" />
@@ -371,11 +371,11 @@ export default function SeoAuditDashboardPage() {
             {data.actionItems.slice(0, 4).map((item) => (
               <div key={item.id} style={{ background: '#fffaf5', border: '1px solid #ffedd5', borderRadius: '8px', padding: '12px 14px' }}>
                 <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#0f172a', marginBottom: '2px' }}>{item.title}</div>
-                <div style={{ fontSize: '0.78rem', color: '#c2410c', marginBottom: '4px' }}>{item.issue}</div>
+                <div style={{ fontSize: '0.78rem', color: '#F97316', marginBottom: '4px' }}>{item.issue}</div>
                 <div style={{ fontSize: '0.74rem', color: '#64748b' }}>{item.fix}</div>
                 <Link
                   href={item.editUrl}
-                  style={{ display: 'inline-block', marginTop: '6px', fontSize: '0.76rem', fontWeight: 700, color: '#ea580c', textDecoration: 'none' }}
+                  style={{ display: 'inline-block', marginTop: '6px', fontSize: '0.76rem', fontWeight: 700, color: '#F97316', textDecoration: 'none' }}
                 >
                   Edit and Fix Now →
                 </Link>
@@ -529,7 +529,7 @@ export default function SeoAuditDashboardPage() {
                           padding: '3px 7px',
                           borderRadius: '4px',
                           background: item.type === 'blog' ? '#eff6ff' : item.type === 'service' ? '#fff7ed' : item.type === 'project' ? '#f0fdf4' : '#f8fafc',
-                          color: item.type === 'blog' ? '#1d4ed8' : item.type === 'service' ? '#c2410c' : item.type === 'project' ? '#166534' : '#475569',
+                          color: item.type === 'blog' ? '#1d4ed8' : item.type === 'service' ? '#F97316' : item.type === 'project' ? '#166534' : '#475569',
                           whiteSpace: 'nowrap',
                           marginTop: '1px'
                         }}
@@ -579,7 +579,7 @@ export default function SeoAuditDashboardPage() {
                           borderRadius: '5px',
                           whiteSpace: 'nowrap',
                           background: item.fourCore.score === 4 ? '#dcfce7' : '#ffedd5',
-                          color: item.fourCore.score === 4 ? '#166534' : '#c2410c'
+                          color: item.fourCore.score === 4 ? '#166534' : '#F97316'
                         }}
                       >
                         {item.fourCore.score}/4 Core Places
@@ -618,7 +618,7 @@ export default function SeoAuditDashboardPage() {
                         fontSize: '0.78rem',
                         fontWeight: 700,
                         whiteSpace: 'nowrap',
-                        color: item.metaTitle.status === 'passed' ? '#166534' : '#c2410c'
+                        color: item.metaTitle.status === 'passed' ? '#166534' : '#F97316'
                       }}
                     >
                       {item.metaTitle.length} chars
@@ -635,7 +635,7 @@ export default function SeoAuditDashboardPage() {
                         fontSize: '0.78rem',
                         fontWeight: 700,
                         whiteSpace: 'nowrap',
-                        color: item.metaDescription.status === 'passed' ? '#166534' : '#c2410c'
+                        color: item.metaDescription.status === 'passed' ? '#166534' : '#F97316'
                       }}
                     >
                       {item.metaDescription.length} chars
@@ -802,7 +802,7 @@ export default function SeoAuditDashboardPage() {
                   padding: '3px 8px',
                   borderRadius: '5px',
                   background: inspectingItem.type === 'blog' ? '#eff6ff' : '#fff7ed',
-                  color: inspectingItem.type === 'blog' ? '#1d4ed8' : '#c2410c'
+                  color: inspectingItem.type === 'blog' ? '#1d4ed8' : '#F97316'
                 }}
               >
                 {inspectingItem.type} Audit Report
@@ -920,7 +920,7 @@ export default function SeoAuditDashboardPage() {
                   </div>
 
                   {chk.recommendation && (
-                    <div style={{ fontSize: '0.78rem', color: '#ea580c', fontWeight: 650, marginLeft: '26px', marginTop: '2px' }}>
+                    <div style={{ fontSize: '0.78rem', color: '#F97316', fontWeight: 650, marginLeft: '26px', marginTop: '2px' }}>
                       Recommendation: {chk.recommendation}
                     </div>
                   )}

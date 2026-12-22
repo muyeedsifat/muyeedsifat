@@ -99,7 +99,7 @@ export default async function IndustryDetailPage({
             style={{
               background: '#fafafa',
               padding: '26px 30px',
-              borderLeft: '4px solid #ff7d00'
+              borderLeft: '4px solid #F97316'
             }}
           >
             <span className="eyebrow">{industry.name} Overview</span>
@@ -198,7 +198,7 @@ export default async function IndustryDetailPage({
                 >
                   <span className="tag">{other.tag}</span>
                   <strong style={{ fontSize: '1rem' }}>{other.name}</strong>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#e86e00' }}>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#F97316' }}>
                     {other.focusKeyword}
                   </span>
                 </Link>

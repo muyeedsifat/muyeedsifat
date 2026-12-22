@@ -229,7 +229,7 @@ export function ProjectCard({
                 fontWeight: 700,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
-                color: 'var(--orange-dark, #e86e00)',
+                color: 'var(--orange-dark, #F97316)',
                 background: 'var(--orange-soft, #fff5ea)',
                 padding: '4px 9px',
                 borderRadius: '6px'
@@ -285,7 +285,7 @@ export function ProjectCard({
               justifyContent: 'space-between',
               fontSize: '0.84rem',
               fontWeight: 650,
-              color: 'var(--orange-dark, #e86e00)',
+              color: 'var(--orange-dark, #F97316)',
               paddingTop: '12px',
               borderTop: '1px solid #f3f4f6'
             }}
@@ -506,7 +506,7 @@ export function ProjectCard({
                           fontSize: '0.74rem',
                           fontWeight: 700,
                           cursor: 'pointer',
-                          color: 'var(--orange-dark, #e86e00)'
+                          color: 'var(--orange-dark, #F97316)'
                         }}
                       >
                         Next

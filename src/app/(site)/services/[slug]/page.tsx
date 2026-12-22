@@ -254,7 +254,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <span
                         style={{
-                          background: '#ff7d00',
+                          background: '#F97316',
                           color: '#ffffff',
                           fontWeight: 800,
                           fontSize: '0.82rem',

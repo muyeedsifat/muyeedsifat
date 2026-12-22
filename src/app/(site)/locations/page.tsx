@@ -194,7 +194,7 @@ export default function LocationsPage() {
                   <h3 style={{ marginTop: 14, marginBottom: 6, fontSize: '1.3rem', lineHeight: 1.3 }}>
                     {region.name}
                   </h3>
-                  <p style={{ margin: '0 0 12px', fontSize: '0.95rem', fontWeight: 600, color: '#ff7d00' }}>
+                  <p style={{ margin: '0 0 12px', fontSize: '0.95rem', fontWeight: 600, color: '#F97316' }}>
                     {region.headline}
                   </p>
                   <p style={{ margin: '0 0 16px', fontSize: '0.93rem', lineHeight: 1.55, opacity: 0.85 }}>

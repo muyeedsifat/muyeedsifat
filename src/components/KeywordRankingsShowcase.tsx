@@ -225,7 +225,7 @@ export function KeywordRankingsShowcase() {
                         style={{
                           flexShrink: 0,
                           background: '#fff5ea',
-                          color: '#e86e00',
+                          color: '#F97316',
                           border: '1px solid #ffd9b5',
                           padding: '2px 8px',
                           borderRadius: 6,

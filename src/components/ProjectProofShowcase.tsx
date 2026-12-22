@@ -73,7 +73,7 @@ export function ProjectProofShowcase({
                 padding: '5px 12px',
                 borderRadius: 8,
                 border: 'none',
-                background: '#ff7d00',
+                background: '#F97316',
                 color: '#ffffff',
                 fontWeight: 600,
                 cursor: 'pointer'
@@ -136,7 +136,7 @@ export function ProjectProofShowcase({
                   height: 8,
                   borderRadius: 999,
                   border: 'none',
-                  background: idx === active ? '#ff7d00' : '#d9d9d9',
+                  background: idx === active ? '#F97316' : '#d9d9d9',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease'
                 }}

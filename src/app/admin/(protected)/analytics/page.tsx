@@ -273,7 +273,7 @@ export default function AnalyticsDashboardPage() {
                 padding: '8px 16px',
                 fontSize: '0.88rem',
                 fontWeight: activeTab === tab.id ? 700 : 500,
-                color: activeTab === tab.id ? 'var(--orange-dark, #c2410c)' : '#64748b',
+                color: activeTab === tab.id ? 'var(--orange-dark, #F97316)' : '#64748b',
                 borderBottom: activeTab === tab.id ? '2px solid var(--orange, #f97316)' : '2px solid transparent',
                 background: 'transparent',
                 border: 'none',
@@ -292,7 +292,7 @@ export default function AnalyticsDashboardPage() {
             padding: '6px 14px',
             fontSize: '0.82rem',
             fontWeight: 700,
-            color: 'var(--orange-dark, #c2410c)',
+            color: 'var(--orange-dark, #F97316)',
             background: 'var(--orange-soft, #fff7ed)',
             borderRadius: '6px',
             border: '1px solid #ffedd5',
@@ -345,10 +345,10 @@ export default function AnalyticsDashboardPage() {
         </div>
 
         <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '12px', padding: '16px' }}>
-          <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#c2410c', fontWeight: 650 }}>
+          <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#F97316', fontWeight: 650 }}>
             Qualified Leads
           </div>
-          <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#c2410c', margin: '4px 0 2px' }}>
+          <div style={{ fontSize: '1.75rem', fontWeight: 800, color: '#F97316', margin: '4px 0 2px' }}>
             {leads}
           </div>
           <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>WhatsApp &amp; Form</div>
@@ -500,7 +500,7 @@ export default function AnalyticsDashboardPage() {
                       <div style={{ display: 'flex', gap: '18px', fontSize: '0.82rem', color: '#64748b' }}>
                         <span><strong>{sCount}</strong> sessions</span>
                         <span><strong>{uCount}</strong> visitors</span>
-                        <span style={{ color: lCount > 0 ? '#c2410c' : '#94a3b8', fontWeight: lCount > 0 ? 700 : 500 }}>
+                        <span style={{ color: lCount > 0 ? '#F97316' : '#94a3b8', fontWeight: lCount > 0 ? 700 : 500 }}>
                           <strong>{lCount}</strong> leads
                         </span>
                       </div>
@@ -582,7 +582,7 @@ export default function AnalyticsDashboardPage() {
                   href="https://clarity.microsoft.com/projects/view/zfapy6czo5/heatmaps"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ea580c', textDecoration: 'none' }}
+                  style={{ fontSize: '0.82rem', fontWeight: 700, color: '#F97316', textDecoration: 'none' }}
                 >
                   Open Heatmaps &rarr;
                 </a>
@@ -800,7 +800,7 @@ export default function AnalyticsDashboardPage() {
                       <span><strong>{pr.metricValues?.[0]?.value || 0}</strong> views</span>
                       <span><strong>{pr.metricValues?.[1]?.value || 0}</strong> visitors</span>
                       {Number(pr.metricValues?.[2]?.value || 0) > 0 && (
-                        <span style={{ color: '#c2410c', fontWeight: 700 }}><strong>{pr.metricValues?.[2]?.value}</strong> leads</span>
+                        <span style={{ color: '#F97316', fontWeight: 700 }}><strong>{pr.metricValues?.[2]?.value}</strong> leads</span>
                       )}
                     </div>
                   </div>

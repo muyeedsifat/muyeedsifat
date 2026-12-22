@@ -28,14 +28,25 @@ const industryLinks = [
   ['B2B SaaS & Niche Brands', '/industries/b2b-saas-niche-brands']
 ] as const;
 
+const locationLinks = [
+  ['United States', '/locations/united-states'],
+  ['United Kingdom', '/locations/united-kingdom'],
+  ['Singapore', '/locations/singapore'],
+  ['Australia', '/locations/australia'],
+  ['Europe', '/locations/europe'],
+  ['Bangladesh & Global Remote', '/locations/global-remote']
+] as const;
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isAiSubOpen, setIsAiSubOpen] = useState(false);
   const [isIndustriesOpen, setIsIndustriesOpen] = useState(false);
+  const [isLocationsOpen, setIsLocationsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileView, setMobileView] = useState<'main' | 'services' | 'ai-seo' | 'industries'>('main');
+  const [mobileView, setMobileView] = useState<'main' | 'services' | 'ai-seo' | 'industries' | 'locations'>('main');
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const industriesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const locationsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname();
 
   // Close dropdown whenever page route changes
@@ -43,6 +54,7 @@ export function Header() {
     setIsOpen(false);
     setIsAiSubOpen(false);
     setIsIndustriesOpen(false);
+    setIsLocationsOpen(false);
     setMobileOpen(false);
     setMobileView('main');
   }, [pathname]);
@@ -211,7 +223,46 @@ export function Header() {
               ))}
             </div>
           </div>
-          <Link href="/locations">Locations</Link>
+          <div
+            className={`navDropdown ${isLocationsOpen ? 'isOpen' : ''}`}
+            onMouseEnter={() => {
+              if (locationsTimeoutRef.current) clearTimeout(locationsTimeoutRef.current);
+              setIsLocationsOpen(true);
+            }}
+            onMouseLeave={() => {
+              if (locationsTimeoutRef.current) clearTimeout(locationsTimeoutRef.current);
+              locationsTimeoutRef.current = setTimeout(() => setIsLocationsOpen(false), 120);
+            }}
+          >
+            <Link
+              href="/locations"
+              className="navDropdownTrigger"
+              onClick={() => setIsLocationsOpen(false)}
+            >
+              <span>Locations</span>
+              <svg
+                className="navArrow"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </Link>
+            <div className="dropdownMenu">
+              {locationLinks.map(([label, href]) => (
+                <Link key={href} href={href} onClick={() => setIsLocationsOpen(false)}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
           <Link href="/about">About</Link>
           <Link href="/blog">Blog</Link>
         </nav>
@@ -290,9 +341,16 @@ export function Header() {
                       <polyline points="9 18 15 12 9 6" />
                     </svg>
                   </button>
-                  <Link href="/locations" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
-                    Locations
-                  </Link>
+                  <button
+                    type="button"
+                    className="mobileDrillBtn"
+                    onClick={() => setMobileView('locations')}
+                  >
+                    <span>Locations</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
                   <Link href="/about" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
                     About
                   </Link>
@@ -398,6 +456,34 @@ export function Header() {
                     All Industries Overview
                   </Link>
                   {industryLinks.map(([label, href]) => (
+                    <Link
+                      key={href}
+                      href={href}
+                      className="mobileNavItem"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+
+              {mobileView === 'locations' && (
+                <div className="mobileMenuList">
+                  <button
+                    type="button"
+                    className="mobileBackBtn"
+                    onClick={() => setMobileView('main')}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                    <span>Back to Menu</span>
+                  </button>
+                  <Link href="/locations" className="mobileNavItem mobileOverviewLink" onClick={() => setMobileOpen(false)}>
+                    All Locations Overview
+                  </Link>
+                  {locationLinks.map(([label, href]) => (
                     <Link
                       key={href}
                       href={href}

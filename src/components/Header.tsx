@@ -11,14 +11,27 @@ const primaryServices = [
   ['Meta Ads', '/services/meta-ads']
 ] as const;
 
+const industryLinks = [
+  ['E-Commerce & Retail', '/industries/ecommerce-retail'],
+  ['Healthcare & Wellness', '/industries/healthcare-wellness'],
+  ['Home Services & Construction', '/industries/home-services-construction'],
+  ['Industrial & Manufacturing', '/industries/industrial-manufacturing'],
+  ['Legal & Professional', '/industries/legal-professional-services'],
+  ['Travel & Local Services', '/industries/travel-hospitality-local'],
+  ['B2B SaaS & Niche Brands', '/industries/b2b-saas-niche-brands']
+] as const;
+
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isIndustriesOpen, setIsIndustriesOpen] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const industriesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const pathname = usePathname();
 
   // Close dropdown whenever page route changes
   useEffect(() => {
     setIsOpen(false);
+    setIsIndustriesOpen(false);
   }, [pathname]);
 
   const handleMouseEnter = () => {
@@ -93,7 +106,46 @@ export function Header() {
             </div>
           </div>
           <Link href="/projects">Projects</Link>
-          <Link href="/industries">Industries</Link>
+          <div
+            className={`navDropdown ${isIndustriesOpen ? 'isOpen' : ''}`}
+            onMouseEnter={() => {
+              if (industriesTimeoutRef.current) clearTimeout(industriesTimeoutRef.current);
+              setIsIndustriesOpen(true);
+            }}
+            onMouseLeave={() => {
+              if (industriesTimeoutRef.current) clearTimeout(industriesTimeoutRef.current);
+              industriesTimeoutRef.current = setTimeout(() => setIsIndustriesOpen(false), 120);
+            }}
+          >
+            <Link
+              href="/industries"
+              className="navDropdownTrigger"
+              onClick={() => setIsIndustriesOpen(false)}
+            >
+              <span>Industries</span>
+              <svg
+                className="navArrow"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </Link>
+            <div className="dropdownMenu">
+              {industryLinks.map(([label, href]) => (
+                <Link key={href} href={href} onClick={() => setIsIndustriesOpen(false)}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
           <Link href="/locations">Locations</Link>
           <Link href="/about">About</Link>
           <Link href="/blog">Blog</Link>
@@ -150,6 +202,12 @@ export function Header() {
               ↳ WordPress Development
             </Link>
             <Link href="/projects">Projects</Link>
+            <Link href="/industries">Industries Overview</Link>
+            {industryLinks.map(([label, href]) => (
+              <Link key={href} href={href} style={{ paddingLeft: 20 }}>
+                {label}
+              </Link>
+            ))}
             <Link href="/locations">Locations</Link>
             <Link href="/about">About</Link>
             <Link href="/blog">Blog</Link>
@@ -162,7 +220,7 @@ export function Header() {
                 alignItems: 'center',
                 gap: '8px',
                 padding: '10px',
-                color: '#25D366',
+                color: '#171717',
                 fontWeight: 700
               }}
             >

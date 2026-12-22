@@ -3014,10 +3014,10 @@
 /* Distinct styling & hover effect for blog/case-study anchor links */
 .articleBody a:not(.btn),
 .articleContent a:not(.btn) {
-  color: #ea580c;
+  color: var(--orange-dark);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(234, 88, 12, 0.5);
+  text-decoration-color: rgba(255, 125, 0, 0.45);
   text-underline-offset: 3px;
   transition: color 0.18s ease, background-color 0.18s ease, text-decoration-color 0.18s ease;
   border-radius: 4px;
@@ -3031,9 +3031,28 @@
 
 .articleBody a:not(.btn):hover,
 .articleContent a:not(.btn):hover {
-  color: #9a3412;
-  background-color: rgba(255, 107, 0, 0.12);
-  text-decoration-color: #9a3412;
+  color: var(--ink);
+  background-color: var(--orange-soft);
+  text-decoration-color: var(--orange);
+}
+
+/* Generous bullet & list spacing across all content */
+main ul,
+main ol,
+.articleContent ul,
+.articleContent ol,
+.articleBody ul,
+.articleBody ol {
+  margin: 14px 0 22px;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+}
+
+main li,
+.articleContent li,
+.articleBody li {
+  line-height: 1.7;
 }
 
 /* Blog post 2-column layout with sticky desktop service sidebar (hidden on mobile) */

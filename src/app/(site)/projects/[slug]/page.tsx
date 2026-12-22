@@ -150,10 +150,10 @@ export default async function ProjectDetailPage({
                   style={{
                     textAlign: 'center',
                     padding: '22px 16px',
-                    borderTop: '3px solid #ff6b00'
+                    borderTop: '3px solid #ff7d00'
                   }}
                 >
-                  <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ff6b00', marginBottom: 6 }}>
+                  <div style={{ fontSize: '1.75rem', fontWeight: 700, color: '#ff7d00', marginBottom: 6 }}>
                     {m.value}
                   </div>
                   <div style={{ fontSize: '0.88rem', opacity: 0.85, fontWeight: 500 }}>{m.label}</div>
@@ -186,7 +186,7 @@ export default async function ProjectDetailPage({
           <div
             className="card"
             style={{
-              background: '#f8fafc',
+              background: '#fafafa',
               display: 'flex',
               flexWrap: 'wrap',
               alignItems: 'center',
@@ -212,7 +212,7 @@ export default async function ProjectDetailPage({
             </Link>
           </div>
 
-          <div className="card" style={{ background: '#f8fafc', padding: '22px 26px', borderLeft: '4px solid #ff6b00' }}>
+          <div className="card" style={{ background: '#fafafa', padding: '22px 26px', borderLeft: '4px solid #ff7d00' }}>
             <span className="eyebrow">Executive Summary</span>
             <p style={{ marginTop: 8, marginBottom: 0, fontSize: '1.02rem', lineHeight: 1.65 }}>
               In this <strong>{project.focusKeyword || project.category}</strong> engagement for <strong>{project.client}</strong>, {project.result} {project.metaDescription && project.metaDescription !== project.result ? project.metaDescription : ''}
@@ -234,7 +234,7 @@ export default async function ProjectDetailPage({
           )}
 
           {/* Key Takeaways & CTA */}
-          <div className="card" style={{ background: '#f8fafc', padding: '26px 28px', borderLeft: '4px solid #ff6b00' }}>
+          <div className="card" style={{ background: '#fafafa', padding: '26px 28px', borderLeft: '4px solid #ff7d00' }}>
             <span className="eyebrow">Key Takeaways</span>
             <h2 style={{ marginTop: 6, marginBottom: 10, fontSize: '1.3rem' }}>
               Turning {project.category} Strategy Into Measurable Growth
@@ -277,7 +277,7 @@ export default async function ProjectDetailPage({
                     </h3>
                     <p style={{ fontSize: '0.88rem', opacity: 0.8, margin: 0 }}>{rel.result}</p>
                   </div>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#ff6b00' }}>
+                  <span style={{ fontSize: '0.88rem', fontWeight: 600, color: '#ff7d00' }}>
                     {rel.focusKeyword || rel.title}
                   </span>
                 </Link>

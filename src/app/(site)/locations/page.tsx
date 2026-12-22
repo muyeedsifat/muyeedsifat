@@ -1,4 +1,4 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
@@ -194,7 +194,7 @@ export default function LocationsPage() {
                   <h3 style={{ marginTop: 14, marginBottom: 6, fontSize: '1.3rem', lineHeight: 1.3 }}>
                     {region.name}
                   </h3>
-                  <p style={{ margin: '0 0 12px', fontSize: '0.95rem', fontWeight: 600, color: '#ff6b00' }}>
+                  <p style={{ margin: '0 0 12px', fontSize: '0.95rem', fontWeight: 600, color: '#ff7d00' }}>
                     {region.headline}
                   </p>
                   <p style={{ margin: '0 0 16px', fontSize: '0.93rem', lineHeight: 1.55, opacity: 0.85 }}>
@@ -214,7 +214,7 @@ export default function LocationsPage() {
                         key={idx}
                         style={{
                           padding: '10px 12px',
-                          backgroundColor: idx % 2 === 0 ? '#f8fafc' : '#ffffff',
+                          backgroundColor: idx % 2 === 0 ? '#fafafa' : '#ffffff',
                           fontSize: '0.88rem',
                           lineHeight: 1.4,
                           borderTop: idx === 0 ? 'none' : '1px solid rgba(0, 0, 0, 0.06)'

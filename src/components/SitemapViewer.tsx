@@ -61,7 +61,7 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
           justifyContent: 'space-between',
           gap: 16,
           padding: '18px 22px',
-          background: '#f8fafc'
+          background: '#fafafa'
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, flex: '1 1 280px' }}>
@@ -117,7 +117,7 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
             <div
               style={{
                 padding: '14px 20px',
-                background: '#0f172a',
+                background: '#171717',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
@@ -143,7 +143,7 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
             <div style={{ overflowX: 'auto' }}>
               <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
                 <thead>
-                  <tr style={{ background: '#f1f5f9', borderBottom: '1px solid #e2e8f0' }}>
+                  <tr style={{ background: '#fff5ea', borderBottom: '1px solid #e9e9e9' }}>
                     <th style={{ padding: '10px 18px', fontWeight: 600 }}>Page Title</th>
                     <th style={{ padding: '10px 18px', fontWeight: 600 }}>URL Path</th>
                     <th style={{ padding: '10px 18px', fontWeight: 600 }}>Priority</th>
@@ -156,8 +156,8 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
                     <tr
                       key={item.path}
                       style={{
-                        backgroundColor: idx % 2 === 0 ? '#ffffff' : '#f8fafc',
-                        borderBottom: '1px solid #e2e8f0'
+                        backgroundColor: idx % 2 === 0 ? '#ffffff' : '#fafafa',
+                        borderBottom: '1px solid #e9e9e9'
                       }}
                     >
                       <td style={{ padding: '11px 18px', fontWeight: 500 }}>

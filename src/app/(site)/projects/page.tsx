@@ -9,7 +9,7 @@ import { getProjects } from '@/lib/store';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Digital Marketing Case Studies & Projects | Muyeed',
-  description: 'Explore digital marketing case studies across AI SEO, Google Ads, and Meta Ads. Verified client outcomes, lead growth and conversion performance.',
+  description: 'Explore 21 verified digital marketing case studies across AI SEO, Google Ads, Meta Ads & WordPress speed. Request a free audit!',
   path: '/projects'
 });
 

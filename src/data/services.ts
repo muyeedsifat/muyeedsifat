@@ -30,7 +30,7 @@ export const services: ServiceData[] = [
     cta: 'Improve Visibility',
     metaTitle: 'AI SEO Services for Search & AI Visibility | Muyeed',
     metaDescription:
-      'AI SEO services combining SEO, AEO and GEO to improve visibility across Google Search, AI Overviews, ChatGPT, Gemini and other answer engines.',
+      'Scale organic visibility with AI SEO, AEO & GEO for Google Search, AI Overviews & ChatGPT citations. Book your free AI SEO audit now!',
     packages: [
       {
         label: 'One-Time',
@@ -199,7 +199,7 @@ export const services: ServiceData[] = [
     cta: 'Improve PPC Performance',
     metaTitle: 'Google Ads Management Services & Paid Search | Muyeed',
     metaDescription:
-      'Google Ads management for qualified search traffic, stronger conversion tracking, campaign optimization and better control over paid search performance.',
+      'Cut wasted spend with Google Ads management built on high-intent keywords, tracking & Value Bidding. Book your free PPC audit today!',
     packages: [
       {
         label: 'One-Time',
@@ -270,7 +270,7 @@ export const services: ServiceData[] = [
     cta: 'Launch Better Campaigns',
     metaTitle: 'Meta Ads Management for Facebook & Instagram | Muyeed',
     metaDescription:
-      'Meta Ads management for Facebook and Instagram with audience strategy, creative testing, retargeting and conversion-focused campaign optimization.',
+      'Scale Facebook & Instagram ROAS with Meta Ads creative testing, retargeting & funnel optimization. Request your free Meta Ads audit!',
     packages: [
       {
         label: 'One-Time',
@@ -341,7 +341,7 @@ export const services: ServiceData[] = [
     cta: 'Improve Your Website',
     metaTitle: 'WordPress Development for Marketing Websites | Muyeed',
     metaDescription:
-      'WordPress development for service websites and landing pages with responsive layouts, SEO-ready structure, performance awareness and conversion-focused design.',
+      'Get fast WordPress development and landing pages built for Core Web Vitals, clean SEO & higher leads. Book your free site audit now!',
     packages: [
       {
         label: 'One-Time',
@@ -412,7 +412,7 @@ export const services: ServiceData[] = [
     cta: 'Grow Local Leads',
     metaTitle: 'Local SEO Services & Google Business Profile | Muyeed',
     metaDescription:
-      'Rank #1 on Google Maps with local seo services, Google Business Profile optimization, local citations, and city landing pages. Book your free local audit!',
+      'Rank top 3 on Google Maps with local SEO services, GBP optimization & city landing pages that drive calls. Book a free local audit!',
     packages: [
       {
         label: 'One-Time',
@@ -528,7 +528,7 @@ export const services: ServiceData[] = [
     cta: 'Fix Technical SEO',
     metaTitle: 'Technical SEO Services & Schema Architecture | Muyeed',
     metaDescription:
-      'Solve indexing errors, faceted crawl bloat, Core Web Vitals, and schema markup with technical seo services. Book your free technical audit today!',
+      'Fix indexing errors, faceted crawl bloat, Core Web Vitals & schema markup with technical SEO services. Book your free tech audit now!',
     packages: [
       {
         label: 'One-Time',
@@ -644,7 +644,7 @@ export const services: ServiceData[] = [
     cta: 'Book Your SEO Audit',
     metaTitle: 'SEO Audit & AI Visibility Analysis | Muyeed Sifat',
     metaDescription:
-      'Get a complete seo audit covering technical health, GA4/GSC tracking, keyword cannibalization, and AI Overviews readiness. Request your free audit!',
+      'Get an actionable SEO audit covering crawl health, GA4/GSC tracking, cannibalization & AI Overviews. Request your free audit today!',
     packages: [
       {
         label: 'Entry Point',

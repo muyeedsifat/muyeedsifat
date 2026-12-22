@@ -10,7 +10,7 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Contact Muyeed Sifat | Digital Marketing & SEO Consultation',
-  description: 'Contact Muyeed Sifat to discuss AI SEO, Local SEO, Google Ads, Meta Ads, or WordPress & Shopify growth. Book your free strategy consultation today!',
+  description: 'Contact Muyeed Sifat for AI SEO, Local SEO, Google Ads, Meta Ads & WordPress growth. Book your free strategy consultation now!',
   path: '/contact'
 });
 

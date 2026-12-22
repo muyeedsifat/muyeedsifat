@@ -9,7 +9,7 @@ import { getSitemapData } from '@/lib/sitemap-data';
 export const metadata: Metadata = pageMetadata({
   title: 'Website Sitemap & Navigation Directory | Muyeed Sifat',
   description:
-    'Browse the HTML sitemap for Muyeed Sifat: AI SEO, Google Ads, Meta Ads services, 21 verified case studies, and growth blog guides. Explore now!',
+    'Browse the HTML sitemap for Muyeed Sifat: AI SEO, Google Ads, Meta Ads services, 21 verified case studies & blog guides. Explore!',
   path: '/sitemap.html',
 });
 

@@ -9,7 +9,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About Muyeed Sifat | Digital Marketing Strategist',
-  description: 'Learn about Muyeed Sifat, an ROI-focused digital marketer specializing in AI SEO, Google Ads, Meta Ads and growth-oriented WordPress architecture.',
+  description: 'Meet Muyeed Sifat, an ROI-driven digital marketer & web developer for AI SEO, Google Ads & Meta Ads. Book your free growth call!',
   path: '/about'
 });
 

@@ -2,6 +2,26 @@ import type { Metadata } from 'next';
 import type { Post } from '@/types/content';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 
+function buildHreflangMap(canonical: string): Record<string, string> {
+  return {
+    'x-default': canonical,
+    en: canonical,
+    'en-BD': canonical,
+    'bn-BD': canonical,
+    'en-GB': canonical,
+    de: canonical,
+    fr: canonical,
+    es: canonical,
+    it: canonical,
+    nl: canonical,
+    'zh-CN': canonical,
+    ar: canonical,
+    'hi-IN': canonical,
+    'ur-PK': canonical,
+    'ja-JP': canonical
+  };
+}
+
 export function pageMetadata(input: {
   title: string;
   description: string;
@@ -14,7 +34,10 @@ export function pageMetadata(input: {
   return {
     title: { absolute: input.title },
     description: input.description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: buildHreflangMap(canonical)
+    },
     robots: input.noIndex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {
       type: 'website',
@@ -43,7 +66,10 @@ export function postMetadata(post: Post): Metadata {
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical },
+    alternates: {
+      canonical,
+      languages: buildHreflangMap(canonical)
+    },
     authors: [{ name: post.author || siteConfig.fullName }],
     openGraph: {
       type: 'article',

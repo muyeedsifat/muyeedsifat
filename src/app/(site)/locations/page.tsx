@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Global Digital Marketing Locations | USA, UK, SG & AU | Muyeed',
-  description: 'Digital marketing & AI SEO services across the USA, UK, Singapore, Australia, Europe & Remote Global with verified regional case studies. Book your audit today!',
+  description: 'Partner with a global digital marketing consultant across the USA, UK, Singapore, Australia & Europe. Book your free audit now!',
   path: '/locations'
 });
 

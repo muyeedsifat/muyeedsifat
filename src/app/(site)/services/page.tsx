@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Digital Marketing Services | Muyeed Sifat (2026)',
-  description: 'Digital marketing services covering AI SEO, Google Ads, Meta Ads, and WordPress support to grow qualified leads and revenue. Book a free audit!',
+  description: 'Explore AI SEO, Google Ads, Meta Ads & WordPress services engineered to grow qualified leads and revenue. Book your free audit!',
   path: '/services'
 });
 

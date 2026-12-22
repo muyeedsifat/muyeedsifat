@@ -3,7 +3,7 @@ export function FAQ({ title, faqs }: { title: string; faqs: { question: string; 
     <section className="section sectionSoft">
       <div className="container narrow center">
         <span className="eyebrow">FAQ</span>
-        <h2>{title}</h2>
+        <h2 className="faqHeading">{title}</h2>
         <div className="faqList">
           {faqs.map((faq) => (
             <details key={faq.question} className="faqItem">

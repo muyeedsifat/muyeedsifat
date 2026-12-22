@@ -102,6 +102,78 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               ) : (
                 <ArticleBlocks blocks={post.blocks || []} />
               )}
+
+              {(() => {
+                const hay = `${post.slug} ${(post.categories || []).join(' ')} ${post.focusKeyword || ''}`.toLowerCase();
+                let target = {
+                  badge: 'AI SEO, AEO & GEO',
+                  copy: 'Want your brand ranking on Google and cited inside AI Overviews and ChatGPT? Explore my',
+                  anchor: 'AI SEO & GEO services',
+                  href: '/services/ai-seo',
+                  cta: 'Get an AI SEO Audit'
+                };
+                if (hay.includes('local seo') || hay.includes('google business')) {
+                  target = {
+                    badge: 'Local SEO & Map Pack',
+                    copy: 'Ready to turn Map Pack impressions into daily phone calls and bookings? Check out my',
+                    anchor: 'Local SEO & GBP services',
+                    href: '/services/local-seo',
+                    cta: 'Grow Local Calls'
+                  };
+                } else if (hay.includes('faceted') || hay.includes('technical seo') || hay.includes('crawl')) {
+                  target = {
+                    badge: 'Technical SEO',
+                    copy: 'Need to eliminate crawl bloat, fix canonicals, and scale clean indexation? See my',
+                    anchor: 'Technical SEO services',
+                    href: '/services/technical-seo',
+                    cta: 'Fix Technical SEO'
+                  };
+                } else if (hay.includes('google ads') || hay.includes('ppc') || hay.includes('value-based') || hay.includes('pmax')) {
+                  target = {
+                    badge: 'Google Ads & PPC',
+                    copy: 'Stop wasting ad spend on low-intent clicks and scale qualified pipeline with my',
+                    anchor: 'Google Ads management',
+                    href: '/services/google-ads',
+                    cta: 'Audit My Google Ads'
+                  };
+                } else if (hay.includes('meta ads') || hay.includes('creative testing') || hay.includes('audience')) {
+                  target = {
+                    badge: 'Meta Ads & ROAS',
+                    copy: 'Want structured creative testing that lowers CPA and scales Facebook & Instagram ROAS? Explore my',
+                    anchor: 'Meta Ads services',
+                    href: '/services/meta-ads',
+                    cta: 'Scale Meta Ads'
+                  };
+                } else if (hay.includes('wordpress') || hay.includes('core web vitals') || hay.includes('speed')) {
+                  target = {
+                    badge: 'Web & Speed Optimization',
+                    copy: 'Need sub-second Core Web Vitals and higher landing page conversions? Explore my',
+                    anchor: 'WordPress development services',
+                    href: '/services/wordpress-development',
+                    cta: 'Speed Up My Site'
+                  };
+                }
+
+                return (
+                  <aside className="blogEndCtaCard" aria-label="Recommended Service">
+                    <div className="blogEndCtaInner">
+                      <div className="blogEndCtaText">
+                        <span className="blogEndCtaBadge">{target.badge}</span>
+                        <p>
+                          {target.copy}{' '}
+                          <Link href={target.href} className="blogEndCtaLink">
+                            {target.anchor}
+                          </Link>
+                          .
+                        </p>
+                      </div>
+                      <Link href={target.href} className="blogEndCtaBtn">
+                        {target.cta}
+                      </Link>
+                    </div>
+                  </aside>
+                );
+              })()}
             </div>
 
             <aside className="blogServiceSidebar" aria-label="Relevant Services">

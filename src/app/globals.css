@@ -3974,3 +3974,83 @@ body {
 footer a:not(.brand):not(.footerSocialLink):hover {
   color: #F97316 !important;
 }
+
+/* Stylish End-of-Blog Contextual Commercial CTA Card */
+.blogEndCtaCard {
+  margin-top: 36px;
+  background: #1C1C1E;
+  color: #FAFAFA;
+  border-radius: 18px;
+  border-left: 5px solid #F97316;
+  padding: 24px 26px;
+  box-shadow: 0 14px 36px rgba(28, 28, 30, 0.14);
+}
+
+.blogEndCtaInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.blogEndCtaText {
+  flex: 1 1 320px;
+}
+
+.blogEndCtaBadge {
+  display: inline-block;
+  background: rgba(249, 115, 22, 0.16);
+  color: #F97316;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.blogEndCtaText p {
+  margin: 0;
+  color: #FAFAFA;
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.blogEndCtaLink {
+  color: #F97316;
+  font-weight: 700;
+}
+
+.blogEndCtaBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: #F97316;
+  color: #FAFAFA;
+  font-weight: 700;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.blogEndCtaBtn:hover {
+  background: #FAFAFA;
+  color: #1C1C1E;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 680px) {
+  .blogEndCtaCard {
+    padding: 20px;
+  }
+  .blogEndCtaBtn {
+    width: 100%;
+  }
+}

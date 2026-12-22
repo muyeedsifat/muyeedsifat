@@ -26,7 +26,7 @@ function getContextualData(
 
   if (/^(hi|hello|hey|greetings|good morning|good afternoon|good evening|who are you|what is this)\b/.test(q)) {
     return {
-      reply: `Hey! I'm ${authorName}. I help brands scale with AI SEO, Google Ads, Meta Ads, and WordPress/Shopify/Webflow—what are you hoping to grow first?`,
+      reply: `Hey! I'm ${authorName}. I help brands scale with AI SEO, Google Ads, Meta Ads, and WordPress/Shopify/Webflow. What are you hoping to grow first?`,
       followUpQuestion: 'Pick a focus area or connect below:',
       options: [
         'AI SEO, AEO & Google Rankings',
@@ -120,7 +120,7 @@ function getContextualData(
   if (q.includes('seo') || q.includes('aeo') || q.includes('search') || q.includes('rank') || q.includes('organic')) {
     return pickUnique([
       {
-        reply: `I blend classic SEO, AEO, and GEO—like the +900% click lift we drove in healthcare—so you rank on Google and AI search. Are you launching a new site or scaling an existing one?`,
+        reply: `I blend classic SEO, AEO, and GEO, like the +900% click lift we drove in healthcare, so you rank on Google and AI search. Are you launching a new site or scaling an existing one?`,
         followUpQuestion: 'Which SEO priority fits best?',
         options: [
           'Google AI Overviews & Citations',
@@ -141,7 +141,7 @@ function getContextualData(
 
   if (q.includes('price') || q.includes('cost') || q.includes('pricing') || q.includes('rate') || q.includes('quote') || q.includes('budget') || q.includes('retainer') || q.includes('hire') || q.includes('upwork') || q.includes('fiverr')) {
     return {
-      reply: `I offer one-time audits, website sprints, and monthly growth retainers—directly or via Upwork and Fiverr. Which channel or project scope do you need pricing for?`,
+      reply: `I offer one-time audits, website sprints, and monthly growth retainers directly or via Upwork and Fiverr. Which channel or project scope do you need pricing for?`,
       followUpQuestion: 'Pick an option or message me directly:',
       options: [
         'One-Time Audit or Sprint',
@@ -208,8 +208,8 @@ Current page visitor is viewing: ${pagePath || '/'}.
 CONSTRAINTS:
 1. Speak in FIRST PERSON ("I", "my") like a friendly, real human.
 2. Keep replies VERY SHORT (1 to 2 short sentences, under 30 words) and end with a natural follow-up question where it fits.
-3. NEVER write out raw email addresses, phone numbers, or LinkedIn URLs in the text—clickable WhatsApp, LinkedIn, and Email icons appear right below your message.
-4. Zero emojis, zero bullet lists.`;
+3. NEVER write out raw email addresses, phone numbers, or LinkedIn URLs in the text. Clickable WhatsApp, LinkedIn, and Email icons appear right below your message.
+4. NEVER use em-dashes (—) or en-dashes (–). Zero emojis, zero bullet lists.`;
 
       const formattedContents = [
         ...safeHistory.slice(-6).map((h: { role: string; content: string }) => ({
@@ -257,6 +257,8 @@ CONSTRAINTS:
     if (!reply) {
       reply = contextual.reply;
     }
+
+    reply = reply.replace(/—/g, ', ').replace(/–/g, '-');
 
     const forwardText = `Hi Muyeed, I just asked on your website (${pagePath || '/'}): "${userMessage}"`;
     const whatsappForwardUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(forwardText)}`;

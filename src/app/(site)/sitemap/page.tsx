@@ -14,6 +14,8 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
 
 const faqs = [
   {

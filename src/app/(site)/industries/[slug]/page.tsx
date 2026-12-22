@@ -5,6 +5,7 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
 import { JsonLd } from '@/components/JsonLd';
+import { ProjectCard } from '@/components/ProjectCard';
 import { industriesData } from '@/data/industries';
 import { projects } from '@/data/projects';
 import { faqSchema, pageMetadata } from '@/lib/seo';
@@ -163,31 +164,8 @@ export default async function IndustryDetailPage({
               {industry.name} Case Studies
             </h2>
             <div className="grid2" style={{ gap: 20 }}>
-              {matchingProjects.map((proj) => (
-                <Link
-                  key={proj.slug}
-                  href={`/projects/${proj.slug}`}
-                  className="card"
-                  style={{
-                    textDecoration: 'none',
-                    color: 'inherit',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 12
-                  }}
-                >
-                  <div>
-                    <span className="tag">{proj.category}</span>
-                    <h3 style={{ marginTop: 10, marginBottom: 8, fontSize: '1.1rem', lineHeight: 1.35 }}>
-                      {proj.title}
-                    </h3>
-                    <p style={{ margin: 0, fontSize: '0.9rem', opacity: 0.85 }}>{proj.result}</p>
-                  </div>
-                  <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#e86e00' }}>
-                    {proj.focusKeyword || 'View Case Study'}
-                  </span>
-                </Link>
+              {matchingProjects.map((proj, idx) => (
+                <ProjectCard key={proj.slug} {...proj} index={idx} />
               ))}
             </div>
           </div>

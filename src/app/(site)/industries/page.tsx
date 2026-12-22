@@ -31,16 +31,7 @@ export default function IndustriesPage() {
         <div className="container">
           <div className="grid3" style={{ alignItems: 'stretch' }}>
             {industriesData.map((industry) => {
-              const matching = projects.filter((p) => industry.projectSlugs.includes(p.slug));
-              const proofs = matching
-                .flatMap((p) =>
-                  p.screenshots && p.screenshots.length > 0
-                    ? [p.screenshots[0]]
-                    : p.featuredImage
-                      ? [{ url: p.featuredImage, caption: p.featuredAlt || p.title }]
-                      : []
-                )
-                .slice(0, 6);
+              const matching = projects.filter((p) => industry.projectSlugs.includes(p.slug)).slice(0, 2);
 
               return (
                 <IndustryCard
@@ -49,9 +40,7 @@ export default function IndustriesPage() {
                   name={industry.name}
                   tag={industry.tag}
                   summary={industry.summary}
-                  focusKeyword={industry.focusKeyword}
-                  projects={matching.map((p) => ({ title: p.title, slug: p.slug }))}
-                  proofs={proofs}
+                  projects={matching}
                 />
               );
             })}

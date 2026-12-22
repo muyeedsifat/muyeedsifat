@@ -9,12 +9,25 @@ type ContextualReply = {
   options: string[];
 };
 
-function getContextualData(query: string, authorName: string, whatsappDisplay: string): ContextualReply {
+function getContextualData(
+  query: string,
+  authorName: string,
+  whatsappDisplay: string,
+  history: Array<{ role: string; content: string }> = []
+): ContextualReply {
   const q = query.toLowerCase();
+  const prevBotTexts = history.filter((h) => h.role !== 'user').map((h) => h.content);
+
+  const pickUnique = (candidates: ContextualReply[]): ContextualReply => {
+    for (const c of candidates) {
+      if (!prevBotTexts.includes(c.reply)) return c;
+    }
+    return candidates[0];
+  };
 
   if (/^(hi|hello|hey|greetings|good morning|good afternoon|good evening|who are you|what is this)\b/.test(q)) {
     return {
-      reply: `Hi! I'm ${authorName}. I work hands-on with brands on AI SEO, Google Ads, Meta Ads, and high-converting WordPress sites. What are you looking to improve right now?`,
+      reply: `Hi! I'm ${authorName}. I work directly with brands on AI SEO, Google Ads, Meta Ads, and fast WordPress landing pages. What are you looking to scale right now?`,
       followUpQuestion: 'Which growth channel is your main priority?',
       options: [
         'AI SEO, AEO & Google Rankings',
@@ -25,105 +38,202 @@ function getContextualData(query: string, authorName: string, whatsappDisplay: s
     };
   }
 
-  if (q.includes('seo') || q.includes('aeo') || q.includes('geo') || q.includes('search') || q.includes('rank') || q.includes('organic') || q.includes('chatgpt') || q.includes('perplexity')) {
+  // Specific sub-intents first so clicking options never repeats the exact same reply
+  if (q.includes('ai overview') || q.includes('chatgpt') || q.includes('llm') || q.includes('citation') || q.includes('geo')) {
     return {
-      reply: `I build AI SEO, AEO, and GEO systems that help your brand rank in Google Search and get cited directly inside Google AI Overviews, ChatGPT, and Perplexity.`,
-      followUpQuestion: 'Which SEO area do you want to focus on first?',
+      reply: `To win Google AI Overviews and ChatGPT citations, I restructure your pages around clear entity schema, 45-word direct answer blocks, and verifiable case-study metrics that retrieval models trust.`,
+      followUpQuestion: 'Would you like to check your current AI citation share?',
       options: [
-        'Earn Google AI Overview & LLM Citations',
-        'Local SEO & Google Map Pack Rankings',
-        'Fix Technical SEO & Crawl Issues',
-        'Request a Free SEO & AI Visibility Audit'
+        'Request an AI Visibility & GEO Audit',
+        'See My AI SEO Case Studies',
+        'Compare Local SEO vs. AI SEO',
+        'Send this query to Muyeed on WhatsApp'
       ]
     };
   }
 
-  if (q.includes('google ad') || q.includes('ppc') || q.includes('search ad') || q.includes('adwords') || q.includes('cpa') || q.includes('cpc') || q.includes('ad spend')) {
+  if (q.includes('local seo') || q.includes('map pack') || q.includes('gbp') || q.includes('google business')) {
     return {
-      reply: `I structure Google Ads around high-intent search terms, strict negative keyword lists, offline CRM conversion tracking, and Value-Based Bidding so your budget goes to buyers rather than wasted clicks.`,
-      followUpQuestion: 'What is your main goal with Google Ads right now?',
+      reply: `For Local SEO and Google Map Pack calls, I align your Google Business Profile categories, services, weekly updates, and localized landing pages with LocalBusiness schema—driving +44% to +128% call growth for past clients.`,
+      followUpQuestion: 'What local market or city are you targeting?',
       options: [
-        'Cut Wasted Ad Spend & Lower CPA',
-        'Set Up Value-Based Bidding & Tracking',
-        'Search vs. Performance Max Strategy',
-        'Get a Google Ads Account Audit'
+        'Audit My Google Business Profile',
+        'See Local SEO Client Results',
+        'Ask About Local SEO Pricing',
+        'Send this query to Muyeed on WhatsApp'
       ]
     };
   }
 
-  if (q.includes('meta ad') || q.includes('facebook') || q.includes('instagram') || q.includes('roas') || q.includes('social ad') || q.includes('retargeting') || q.includes('funnel')) {
+  if (q.includes('technical seo') || q.includes('crawl') || q.includes('schema') || q.includes('faceted')) {
     return {
-      reply: `On Meta Ads, I focus on structured creative testing sprints, clear 3-second video hooks, and full-funnel retargeting so you can scale Facebook and Instagram profitably.`,
-      followUpQuestion: 'Where is your Meta Ads funnel getting stuck?',
+      reply: `In technical SEO, I clean up crawl bloat, duplicate canonicals, broken internal links, and JSON-LD schema graphs so Google indexes your revenue-driving pages cleanly and faster.`,
+      followUpQuestion: 'Which technical issue are you dealing with?',
       options: [
-        'Creative Testing & Stronger Ad Hooks',
-        'Scaling Budget While Keeping ROAS',
-        'Retargeting & Landing Page Conversion',
-        'Review My Current Meta Ad Account'
+        'Run a Full Technical SEO Audit',
+        'Fix E-Commerce Faceted Navigation',
+        'Improve Core Web Vitals & Speed',
+        'Send this query to Muyeed on WhatsApp'
       ]
     };
   }
 
-  if (q.includes('price') || q.includes('cost') || q.includes('pricing') || q.includes('rate') || q.includes('rates') || q.includes('how much') || q.includes('quote') || q.includes('budget') || q.includes('fee') || q.includes('fees') || q.includes('retainer')) {
+  if (q.includes('value-based') || q.includes('tracking') || q.includes('crm') || q.includes('offline conversion')) {
     return {
-      reply: `I offer focused one-time audits/projects as well as ongoing monthly growth retainers tailored to your scope and channels. Share your domain or goals and I can give you a clear estimate.`,
-      followUpQuestion: 'Which engagement model fits your team best?',
+      reply: `I connect Enhanced Conversions and offline CRM lead stages into Google Ads Value-Based Bidding so Google's algorithm bids aggressively on qualified buyers instead of cheap spam leads.`,
+      followUpQuestion: 'Do you already have GTM and GA4 conversion tracking set up?',
       options: [
-        'One-Time Audit or Website Sprint',
-        'Monthly Multi-Channel Growth Retainer',
-        'Hire Me via Upwork or Fiverr',
+        'Yes, I Need Value-Based Bidding Setup',
+        'No, Audit My Conversion Tracking First',
+        'Compare Search vs. Performance Max',
+        'Send this query to Muyeed on WhatsApp'
+      ]
+    };
+  }
+
+  if (q.includes('pmax') || q.includes('performance max')) {
+    return {
+      reply: `I separate high-intent Exact/Phrase Search campaigns from Performance Max with account-level brand exclusions so PMax scales incremental Shopping and visual demand without stealing branded clicks.`,
+      followUpQuestion: 'Are you running Search, Shopping, or both right now?',
+      options: [
+        'Audit My Current Google Ads Split',
+        'Lower My Cost Per Lead (CPA)',
+        'Discuss Monthly Google Ads Management',
+        'Send this query to Muyeed on WhatsApp'
+      ]
+    };
+  }
+
+  if (q.includes('creative') || q.includes('hook') || q.includes('retargeting') || q.includes('meta ad') || q.includes('facebook') || q.includes('instagram') || q.includes('roas')) {
+    return pickUnique([
+      {
+        reply: `On Meta Ads, I run isolated creative testing sprints—varying 3-second hooks, formats, and buyer angles—before graduating winning Post IDs into scaling campaigns.`,
+        followUpQuestion: 'Which part of your Meta Ads funnel needs the most help?',
+        options: [
+          'Creative Testing & Stronger Ad Hooks',
+          'Scaling Budget While Keeping ROAS',
+          'Fix Landing Page Conversion Rate',
+          'Send this query to Muyeed on WhatsApp'
+        ]
+      },
+      {
+        reply: `To stabilize ROAS while scaling Meta spend, I pair fresh modular video variations with warm retargeting and fast mobile landing pages so click-to-lead drop-off stays low.`,
+        followUpQuestion: 'What is your current target CPA or ROAS?',
+        options: [
+          'Request a Meta Ads Funnel Review',
+          'Discuss Creative Sprint & Retainer',
+          'Send this query to Muyeed on WhatsApp'
+        ]
+      }
+    ]);
+  }
+
+  if (q.includes('seo') || q.includes('aeo') || q.includes('search') || q.includes('rank') || q.includes('organic')) {
+    return pickUnique([
+      {
+        reply: `I build unified AI SEO, AEO, and GEO systems that lift traditional Google rankings while earning direct brand citations inside AI Overviews and answer engines.`,
+        followUpQuestion: 'Which SEO priority fits your business best right now?',
+        options: [
+          'Earn Google AI Overview & LLM Citations',
+          'Local SEO & Google Map Pack Rankings',
+          'Fix Technical SEO & Crawl Issues',
+          'Request a Free SEO & AI Visibility Audit'
+        ]
+      },
+      {
+        reply: `My organic growth process starts with a diagnostic crawl and entity audit, followed by commercial landing page optimization and topical authority clusters tied directly to pipeline.`,
+        followUpQuestion: 'Want me to inspect your domain for quick wins?',
+        options: [
+          'Request a Free SEO & AI Visibility Audit',
+          'See Verified SEO Case Studies',
+          'Send this query to Muyeed on WhatsApp'
+        ]
+      }
+    ]);
+  }
+
+  if (q.includes('google ad') || q.includes('ppc') || q.includes('search ad') || q.includes('cpa') || q.includes('ad spend')) {
+    return pickUnique([
+      {
+        reply: `I restructure Google Ads around commercial intent, tight negative keyword exclusions, and conversion value tracking so wasted search terms are eliminated fast.`,
+        followUpQuestion: 'What is your main goal with Google Ads right now?',
+        options: [
+          'Set Up Value-Based Bidding & Tracking',
+          'Search vs. Performance Max Strategy',
+          'Get a Google Ads Account Audit',
+          'Send this query to Muyeed on WhatsApp'
+        ]
+      },
+      {
+        reply: `By isolating high-intent non-brand search terms and pairing them with fast, message-matched landing pages, I typically cut wasted CPA within the first 30 days.`,
+        followUpQuestion: 'Would you like a quick review of your search terms and landing pages?',
+        options: [
+          'Get a Google Ads Account Audit',
+          'WordPress Speed & Conversion Audit',
+          'Send this query to Muyeed on WhatsApp'
+        ]
+      }
+    ]);
+  }
+
+  if (q.includes('price') || q.includes('cost') || q.includes('pricing') || q.includes('rate') || q.includes('quote') || q.includes('budget') || q.includes('retainer') || q.includes('hire') || q.includes('upwork') || q.includes('fiverr')) {
+    return {
+      reply: `I offer focused one-time audits or website sprints as well as monthly growth retainers—directly or via Upwork and Fiverr. Share your URL and goal, and I'll give you a clear scope and quote.`,
+      followUpQuestion: 'How would you prefer to work together?',
+      options: [
+        'One-Time Audit or Focused Sprint',
+        'Monthly Growth Retainer',
         'Send My Scope Directly on WhatsApp'
       ]
     };
   }
 
-  if (q.includes('wordpress') || q.includes('website') || q.includes('speed') || q.includes('dev') || q.includes('core web vitals') || q.includes('landing page')) {
+  if (q.includes('wordpress') || q.includes('website') || q.includes('speed') || q.includes('core web vitals') || q.includes('landing page')) {
     return {
-      reply: `I optimize WordPress websites and landing pages for sub-second speed, green Core Web Vitals, clean schema markup, and higher mobile conversion rates so your SEO and ad traffic convert better.`,
+      reply: `I optimize WordPress builds by cutting bloated page-builder scripts, compressing hero LCP media, fixing mobile layout shifts, and sharpening above-the-fold conversion paths.`,
       followUpQuestion: 'What website bottleneck are you noticing?',
       options: [
         'Slow Mobile Speed & Core Web Vitals',
         'Low Landing Page Conversion Rate',
-        'Schema Markup & Technical Structure',
-        'Request a WordPress Speed Audit'
+        'Request a WordPress Speed Audit',
+        'Send this query to Muyeed on WhatsApp'
       ]
     };
   }
 
-  if (q.includes('result') || q.includes('case') || q.includes('proof') || q.includes('track record') || q.includes('portfolio') || q.includes('metric') || q.includes('roi')) {
+  if (q.includes('result') || q.includes('case') || q.includes('proof') || q.includes('portfolio') || q.includes('metric') || q.includes('e-commerce')) {
     return {
-      reply: `My recent client results include 1,200+ Top 10 rankings and 400K impressions for Hunt's Custom Cargo, +900% clicks in healthcare AEO, and $91.2K in e-commerce sales (+1,000% click growth).`,
-      followUpQuestion: 'Which type of case study would you like to explore?',
+      reply: `Recent verified outcomes include 1,200+ Top 10 rankings and 400K impressions for Hunt's Custom Cargo, +900% clicks in healthcare AEO, and $91.2K in e-commerce sales (+1,000% click growth).`,
+      followUpQuestion: 'Would you like to see how this applies to your business?',
       options: [
-        'AI SEO & Local SEO Case Studies',
-        'E-Commerce Growth & Revenue Results',
-        'Google Ads & Meta Ads Performance',
-        'Discuss Similar Results for My Brand'
+        'Discuss Similar Results for My Brand',
+        'Request a Free Growth Audit',
+        'Send this query to Muyeed on WhatsApp'
       ]
     };
   }
 
-  if (q.includes('audit') || q.includes('review') || q.includes('consult') || q.includes('consultation') || q.includes('call') || q.includes('meeting') || q.includes('check my site')) {
+  if (q.includes('audit') || q.includes('review') || q.includes('consult') || q.includes('strategy')) {
     return {
-      reply: `I'd be happy to run a practical audit of your rankings, AI Overview visibility, ad account waste, and landing page speed. You can share your URL right here or message me directly on WhatsApp (${whatsappDisplay}).`,
-      followUpQuestion: 'What would you like me to audit first?',
+      reply: `I'd be glad to run a hands-on audit of your rankings, AI Overview visibility, ad spend waste, and mobile speed. Drop your domain here or forward it directly to my WhatsApp (${whatsappDisplay}).`,
+      followUpQuestion: 'Which audit would give you the most clarity right now?',
       options: [
         'Full AI SEO & Technical Audit',
         'Google Ads / Meta Ads Waste Audit',
         'WordPress Speed & Conversion Audit',
-        'Forward My Site URL on WhatsApp'
+        'Send this query to Muyeed on WhatsApp'
       ]
     };
   }
 
   return {
-    reply: `Thanks for reaching out! I handle AI SEO, Google Ads, Meta Ads, and WordPress conversion optimization personally without agency handoffs. Tell me a bit about your business or pick an option below.`,
+    reply: `Thanks for sharing! I work hands-on across AI SEO, Google Ads, Meta Ads, and WordPress without agency handoffs. Tell me your website URL or biggest bottleneck, or pick a path below.`,
     followUpQuestion: 'How can I help you grow this quarter?',
     options: [
       'Scale Organic & AI Search Traffic',
       'Improve Google & Meta Ads ROAS',
       'Fix WordPress Speed & Conversions',
-      'Message Me Directly on WhatsApp'
+      'Send this query to Muyeed on WhatsApp'
     ]
   };
 }
@@ -143,60 +253,66 @@ export async function POST(request: Request) {
     const whatsappRaw = settings.whatsappNumber || '+8801576624428';
     const cleanPhone = whatsappRaw.replace(/[^0-9]/g, '') || '8801576624428';
 
-    const contextual = getContextualData(userMessage, authorName, whatsappRaw);
+    const safeHistory = Array.isArray(history) ? history : [];
+    const contextual = getContextualData(userMessage, authorName, whatsappRaw, safeHistory);
     let reply = '';
 
     if (apiKey) {
-      try {
-        const systemInstruction = `You are ${authorName}, a Digital Marketer & Web Developer specializing in AI SEO (AEO/GEO), Google Ads, Meta Ads, and WordPress conversion optimization.
-Speak directly to the visitor in FIRST PERSON ("I", "my", "me") as if you are chatting with them yourself — never refer to yourself in the third person.
+      const configuredModel = settings.geminiModel && settings.geminiModel !== 'gemini-1.5-flash'
+        ? settings.geminiModel
+        : 'gemini-2.5-flash';
+      const candidateModels = Array.from(new Set([configuredModel, 'gemini-2.5-flash', 'gemini-2.0-flash']));
+
+      const systemInstruction = `You are ${authorName}, a Digital Marketer & Web Developer specializing in AI SEO (AEO/GEO), Google Ads, Meta Ads, and WordPress conversion optimization.
+Speak directly to the visitor in FIRST PERSON ("I", "my", "me") as if you are chatting live with them yourself — never refer to yourself in third person.
 Verified contact: WhatsApp ${whatsappRaw}, Upwork https://www.upwork.com/freelancers/~01ceafed69d95ddfae, Fiverr https://www.fiverr.com/muyeed_growth, Email muyeedsifatt@gmail.com.
 Current page visitor is viewing: ${pagePath || '/'}.
 
 CONSTRAINTS:
-1. TONE: Warm, direct, knowledgeable, conversational, and practical.
-2. LENGTH: 2 short sentences max. No bullet lists or markdown bolding.
+1. TONE: Warm, direct, knowledgeable, conversational, never repetitive.
+2. LENGTH: 2 concise sentences max. No bullet lists or markdown bolding.
 3. ZERO EMOJIS.`;
 
-        const formattedContents = [
-          ...(Array.isArray(history)
-            ? history.slice(-4).map((h: { role: string; content: string }) => ({
-                role: h.role === 'user' ? 'user' : 'model',
-                parts: [{ text: h.content }]
-              }))
-            : []),
-          {
-            role: 'user',
-            parts: [{ text: userMessage }]
-          }
-        ];
-
-        const model = settings.geminiModel || 'gemini-1.5-flash';
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              systemInstruction: { parts: [{ text: systemInstruction }] },
-              contents: formattedContents,
-              generationConfig: {
-                maxOutputTokens: 110,
-                temperature: 0.35
-              }
-            })
-          }
-        );
-
-        if (res.ok) {
-          const geminiData = await res.json();
-          const candidateText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (candidateText) {
-            reply = candidateText.trim();
-          }
+      const formattedContents = [
+        ...safeHistory.slice(-6).map((h: { role: string; content: string }) => ({
+          role: h.role === 'user' ? 'user' : 'model',
+          parts: [{ text: h.content }]
+        })),
+        {
+          role: 'user',
+          parts: [{ text: userMessage }]
         }
-      } catch (geminiErr) {
-        console.warn('[Gemini API] Error contacting Gemini:', geminiErr);
+      ];
+
+      for (const model of candidateModels) {
+        try {
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+            {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                systemInstruction: { parts: [{ text: systemInstruction }] },
+                contents: formattedContents,
+                generationConfig: {
+                  maxOutputTokens: 130,
+                  temperature: 0.45
+                }
+              })
+            }
+          );
+
+          if (res.ok) {
+            const geminiData = await res.json();
+            const candidateText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (candidateText) {
+              reply = candidateText.trim();
+              break;
+            }
+          }
+        } catch (geminiErr) {
+          console.warn(`[Gemini API] Error with ${model}:`, geminiErr);
+        }
       }
     }
 
@@ -204,11 +320,9 @@ CONSTRAINTS:
       reply = contextual.reply;
     }
 
-    // Build pre-filled WhatsApp forwarding URL containing the exact visitor query
     const forwardText = `Hi Muyeed, I just asked on your website (${pagePath || '/'}): "${userMessage}"`;
     const whatsappForwardUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(forwardText)}`;
 
-    // Optional server-side webhook notification if configured in environment
     const webhookUrl = process.env.WHATSAPP_WEBHOOK_URL;
     if (webhookUrl) {
       fetch(webhookUrl, {

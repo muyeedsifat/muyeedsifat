@@ -3,7 +3,9 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
 import { SitemapViewer } from '@/components/SitemapViewer';
-import { pageMetadata } from '@/lib/seo';
+import { JsonLd } from '@/components/JsonLd';
+import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/site';
 import { getSitemapData } from '@/lib/sitemap-data';
 
 export const metadata: Metadata = pageMetadata({
@@ -43,8 +45,18 @@ const faqs = [
 export default async function SitemapPage() {
   const { items } = await getSitemapData();
 
+  const webPageSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Website Sitemap & Navigation Directory',
+    url: absoluteUrl('/sitemap.html')
+  };
+
   return (
     <>
+      <JsonLd data={webPageSchema} />
+      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Sitemap', path: '/sitemap.html' }])} />
       <section className="pageHero">
         <div className="container">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Sitemap' }]} />

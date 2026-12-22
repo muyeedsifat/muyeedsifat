@@ -3,8 +3,11 @@ import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
+import { JsonLd } from '@/components/JsonLd';
 import { ServiceCard } from '@/components/ServiceCard';
-import { pageMetadata } from '@/lib/seo';
+import { services } from '@/data/services';
+import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo';
+import { absoluteUrl, siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Digital Marketing Services | Muyeed Sifat (2026)',
@@ -21,8 +24,33 @@ const faqs = [
 ];
 
 export default function ServicesPage() {
+  const catalogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Digital Marketing Services',
+    url: absoluteUrl('/services'),
+    mainEntity: {
+      '@type': 'OfferCatalog',
+      name: 'Digital Marketing & Web Development Services',
+      itemListElement: services.map((s, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Service',
+          name: s.name,
+          description: s.metaDescription,
+          url: absoluteUrl(`/services/${s.slug}`),
+          provider: { '@type': 'Person', name: siteConfig.fullName }
+        }
+      }))
+    }
+  };
+
   return (
     <>
+      <JsonLd data={catalogSchema} />
+      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])} />
       <section className="pageHero"><div className="container"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} /><span className="eyebrow">Digital Marketing Services</span><h1>Marketing Services Built for Growth</h1><p className="lead">Choose focused support across AI SEO, Google Ads and Meta Ads, with WordPress development available when your site or landing pages need to support the strategy.</p><div className="btnRow"><Link className="btn btnPrimary" href="/contact">Let&apos;s Talk</Link><Link className="btn btnSecondary" href="/projects">View Projects</Link></div></div></section>
       <section className="section"><div className="container"><div className="grid3"><ServiceCard icon="AI" title="AI SEO" description="SEO, AEO and GEO for stronger visibility across search engines and AI answer experiences." href="/services/ai-seo" /><ServiceCard icon="G" title="Google Ads" description="High-intent paid search focused on qualified traffic, measurement and conversion performance." href="/services/google-ads" /><ServiceCard icon="M" title="Meta Ads" description="Facebook and Instagram campaigns focused on audiences, creative testing and conversions." href="/services/meta-ads" /></div><div className="supportSkill"><div><span className="tag">Supporting Skill</span><h3>WordPress Development for Marketing Needs</h3><p>WordPress development supports the main digital marketing work when a new landing page, faster website or better conversion path is needed.</p></div><Link className="btn btnSecondary" href="/services/wordpress-development">View WordPress</Link></div></div></section>
       <section className="section sectionSoft">

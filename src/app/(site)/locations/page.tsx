@@ -4,9 +4,11 @@ import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
 import { IndustryCard } from '@/components/IndustryCard';
+import { JsonLd } from '@/components/JsonLd';
 import { locationsData } from '@/data/locations';
 import { projects } from '@/data/projects';
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Global Digital Marketing Locations | USA, UK, SG & AU | Muyeed',
@@ -52,8 +54,27 @@ const faqs = [
 ];
 
 export default function LocationsPage() {
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Global Digital Marketing Locations',
+    url: absoluteUrl('/locations'),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: locationsData.map((loc, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: loc.name,
+        url: absoluteUrl(`/locations/${loc.slug}`)
+      }))
+    }
+  };
+
   return (
     <>
+      <JsonLd data={collectionSchema} />
+      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Locations', path: '/locations' }])} />
       <section className="pageHero">
         <div className="container">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Locations' }]} />

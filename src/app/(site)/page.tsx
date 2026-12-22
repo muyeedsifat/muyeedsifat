@@ -5,8 +5,10 @@ import { CTA } from '@/components/CTA';
 import { ServiceCard } from '@/components/ServiceCard';
 import { ProjectCard } from '@/components/ProjectCard';
 import { KeywordRankingsShowcase } from '@/components/KeywordRankingsShowcase';
+import { JsonLd } from '@/components/JsonLd';
 import { projects } from '@/data/projects';
 import { pageMetadata } from '@/lib/seo';
+import { absoluteUrl, siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Muyeed Sifat | Digital Marketer & Web Developer (2026)',
@@ -15,8 +17,60 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function HomePage() {
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.gbpName,
+    url: absoluteUrl('/'),
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${absoluteUrl('/blog')}?q={search_term_string}`,
+      'query-input': 'required name=search_term_string'
+    }
+  };
+
+  const professionalServiceSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    name: siteConfig.gbpName,
+    url: absoluteUrl('/'),
+    image: absoluteUrl('/images/og-social-card.jpg'),
+    telephone: siteConfig.whatsappNumber,
+    email: siteConfig.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: '50 Nawab Katra Nimtoli Ln',
+      addressLocality: 'Dhaka',
+      postalCode: '1000',
+      addressCountry: 'BD'
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: 23.7225594,
+      longitude: 90.4012362
+    },
+    hasMap: siteConfig.gbpUrl,
+    sameAs: [siteConfig.gbpUrl, siteConfig.gbpKgUrl, siteConfig.linkedIn, siteConfig.upwork, siteConfig.fiverr, siteConfig.twitter],
+    areaServed: ['United States', 'United Kingdom', 'Singapore', 'Australia', 'Europe', 'Bangladesh']
+  };
+
+  const coreServicesListSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Core Digital Marketing Services',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'AI SEO, AEO & GEO', url: absoluteUrl('/services/ai-seo') },
+      { '@type': 'ListItem', position: 2, name: 'Google Ads Management', url: absoluteUrl('/services/google-ads') },
+      { '@type': 'ListItem', position: 3, name: 'Meta Ads Management', url: absoluteUrl('/services/meta-ads') },
+      { '@type': 'ListItem', position: 4, name: 'WordPress Development', url: absoluteUrl('/services/wordpress-development') }
+    ]
+  };
+
   return (
     <>
+      <JsonLd data={websiteSchema} />
+      <JsonLd data={professionalServiceSchema} />
+      <JsonLd data={coreServicesListSchema} />
       <section className="hero">
         <div className="container heroGrid">
           <div className="heroCopy">

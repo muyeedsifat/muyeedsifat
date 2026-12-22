@@ -6,8 +6,10 @@ import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
 import { BlogSearch } from '@/components/BlogSearch';
 import { CategorySelect } from '@/components/CategorySelect';
+import { JsonLd } from '@/components/JsonLd';
 import { getPublishedPosts } from '@/lib/store';
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
+import { absoluteUrl, siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Digital Marketing & AI SEO Blog (2026) | Muyeed Sifat',
@@ -92,8 +94,24 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
     );
   };
 
+  const blogSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: 'Muyeed Sifat Digital Marketing & AI SEO Blog',
+    url: absoluteUrl('/blog'),
+    author: { '@type': 'Person', name: siteConfig.fullName },
+    blogPost: allPosts.slice(0, 10).map((p) => ({
+      '@type': 'BlogPosting',
+      headline: p.title,
+      url: absoluteUrl(`/blog/${p.slug}`),
+      datePublished: p.publishedAt
+    }))
+  };
+
   return (
     <>
+      <JsonLd data={blogSchema} />
+      <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }])} />
       <section className="pageHero">
         <div className="container">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog' }]} />

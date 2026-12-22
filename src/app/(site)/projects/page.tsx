@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
+import { JsonLd } from '@/components/JsonLd';
 import { ProjectsFilter } from '@/components/ProjectsFilter';
 import { KeywordRankingsShowcase } from '@/components/KeywordRankingsShowcase';
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/site';
 import { getProjects } from '@/lib/store';
 
 export const metadata: Metadata = pageMetadata({
@@ -32,8 +34,27 @@ export default async function ProjectsPage() {
     proofCount: p.screenshots?.length || 0
   }));
 
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Digital Marketing Case Studies & Projects',
+    url: absoluteUrl('/projects'),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: rawProjects.slice(0, 12).map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: p.title,
+        url: absoluteUrl(`/projects/${p.slug}`)
+      }))
+    }
+  };
+
   return (
     <>
+      <JsonLd data={collectionSchema} />
+      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Projects', path: '/projects' }])} />
       <section className="pageHero">
         <div className="container">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Projects' }]} />

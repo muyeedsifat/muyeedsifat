@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { CTA } from '@/components/CTA';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { IndustryCard } from '@/components/IndustryCard';
+import { JsonLd } from '@/components/JsonLd';
 import { industriesData } from '@/data/industries';
 import { projects } from '@/data/projects';
-import { pageMetadata } from '@/lib/seo';
+import { breadcrumbSchema, pageMetadata } from '@/lib/seo';
+import { absoluteUrl } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Industries We Serve | AI SEO, Google Ads & Meta Ads | Muyeed',
@@ -13,8 +15,26 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function IndustriesPage() {
+  const collectionSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Industries Served by Muyeed Sifat',
+    url: absoluteUrl('/industries'),
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: industriesData.map((ind, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: ind.name,
+        url: absoluteUrl(`/industries/${ind.slug}`)
+      }))
+    }
+  };
+
   return (
     <>
+      <JsonLd data={collectionSchema} />
+      <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }])} />
       <section className="pageHero">
         <div className="container">
           <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Industries' }]} />

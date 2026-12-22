@@ -966,7 +966,7 @@ export async function GET() {
       id: project.id,
       title: project.title,
       slug: project.slug,
-      path: `/projects#${project.slug}`,
+      path: `/projects/${project.slug}`,
       type: 'project',
       healthScore: score,
       healthGrade: score >= 90 ? 'A' : 'B',
@@ -1005,7 +1005,7 @@ export async function GET() {
         status: 'passed'
       },
       canonical: {
-        value: absoluteUrl(`/projects#${project.slug}`),
+        value: absoluteUrl(`/projects/${project.slug}`),
         status: 'passed'
       },
       internalLinks: {

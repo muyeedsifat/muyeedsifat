@@ -1,5 +1,6 @@
 import { services } from '@/data/services';
 import { industriesData } from '@/data/industries';
+import { locationsData } from '@/data/locations';
 import { getPublishedPosts, getProjects, getPages } from '@/lib/store';
 import { absoluteUrl } from '@/lib/site';
 
@@ -195,6 +196,19 @@ export async function getSitemapData(): Promise<SitemapSummary> {
       changefreq: 'monthly',
       priority: '0.8',
     },
+    ...locationsData.map((loc) => ({
+      id: `location-${loc.slug}`,
+      url: absoluteUrl(`/locations/${loc.slug}`),
+      path: `/locations/${loc.slug}`,
+      title: `${loc.name} | ${loc.focusKeyword}`,
+      category: 'location' as const,
+      categoryLabel: 'Location Page',
+      description: loc.metaDescription,
+      lastmod: nowIso,
+      formattedDate: formatDate(nowIso),
+      changefreq: 'weekly' as const,
+      priority: '0.85',
+    })),
   ];
 
   // 4. Projects (Client Case Studies)

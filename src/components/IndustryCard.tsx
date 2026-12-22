@@ -18,6 +18,7 @@ interface IndustryCardProps {
   tag: string;
   summary: string;
   projects: Project[];
+  basePath?: string;
 }
 
 export function IndustryCard({
@@ -25,7 +26,8 @@ export function IndustryCard({
   name,
   tag,
   summary,
-  projects
+  projects,
+  basePath = '/industries'
 }: IndustryCardProps) {
   const router = useRouter();
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -79,7 +81,7 @@ export function IndustryCard({
     <>
       <article
         className="card"
-        onClick={() => router.push(`/industries/${slug}`)}
+        onClick={() => router.push(`${basePath}/${slug}`)}
         style={{
           display: 'flex',
           flexDirection: 'column',
@@ -95,7 +97,7 @@ export function IndustryCard({
           <span className="tag">{tag}</span>
           <h2 style={{ marginTop: 14, marginBottom: 10, fontSize: '1.3rem', lineHeight: 1.3 }}>
             <Link
-              href={`/industries/${slug}`}
+              href={`${basePath}/${slug}`}
               onClick={(e) => e.stopPropagation()}
               style={{ textDecoration: 'none', color: 'inherit' }}
             >
@@ -139,7 +141,7 @@ export function IndustryCard({
 
         <div style={{ paddingTop: 12, borderTop: '1px solid #e9e9e9' }}>
           <Link
-            href={`/industries/${slug}`}
+            href={`${basePath}/${slug}`}
             onClick={(e) => e.stopPropagation()}
             className="btn btnSecondary"
             style={{ width: '100%' }}

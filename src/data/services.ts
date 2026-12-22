@@ -15,6 +15,8 @@ export type ServiceData = {
   articles: string[];
   faqs: ServiceFaq[];
   primary: boolean;
+  meaning?: { term: string; definition: string }[];
+  coreServices?: { num: string; stage: string; title: string; deliverables: string[]; href?: string }[];
 };
 
 export const services: ServiceData[] = [
@@ -87,7 +89,101 @@ export const services: ServiceData[] = [
       { question: 'How long does AI SEO take?', answer: 'Timing depends on competition, site health, content quality, authority and the amount of implementation required.' },
       { question: 'Do I still need traditional SEO?', answer: 'Yes. Technical SEO, crawlability, indexation, content quality and authority remain foundational.' }
     ],
-    primary: true
+    primary: true,
+    meaning: [
+      {
+        term: 'SEO',
+        definition: 'Search Engine Optimization. Earns rankings on Google and Bing through technical health, content, and authority.'
+      },
+      {
+        term: 'AEO',
+        definition: 'Answer Engine Optimization. Structures content so it gets pulled into direct answers, voice responses, and featured snippets.'
+      },
+      {
+        term: 'GEO',
+        definition: 'Generative Engine Optimization. Formats pages and entity data so AI tools such as ChatGPT and Perplexity cite your brand as a source.'
+      }
+    ],
+    coreServices: [
+      {
+        num: '01',
+        stage: 'Starting Point',
+        title: 'Website Audit',
+        href: '/services/seo-audit',
+        deliverables: [
+          'AI Visibility Audit (AEO / GEO readiness)',
+          'Technical SEO Audit',
+          'On-Page SEO Audit',
+          'Off-Page SEO Audit'
+        ]
+      },
+      {
+        num: '02',
+        stage: 'Foundation',
+        title: 'Tracking & Analysis',
+        href: '/services/seo-audit',
+        deliverables: [
+          'Google Search Console, GA4, Google Tag Manager, Bing Webmaster Tools & Microsoft Clarity setup',
+          'Competitor gap & positioning analysis',
+          'Commercial & informational keyword research'
+        ]
+      },
+      {
+        num: '03',
+        stage: 'On-Site',
+        title: 'On-Page SEO',
+        deliverables: [
+          'Meta title, meta description & H1-H4 heading optimization',
+          'Internal & external contextual linking optimization',
+          'Content optimization, image alt text & URL structure',
+          'Open Graph & Twitter Card tags'
+        ]
+      },
+      {
+        num: '04',
+        stage: 'On-Site',
+        title: 'Technical SEO',
+        href: '/services/technical-seo',
+        deliverables: [
+          'Google Search Console indexing fixes & canonical optimization',
+          'Schema markup implementation & Core Web Vitals speed tuning',
+          'Mobile-friendliness, XML sitemap & robots.txt optimization',
+          'HTTPS/SSL review, 404/broken link fixes, redirect chain cleanup & hreflang'
+        ]
+      },
+      {
+        num: '05',
+        stage: 'Authority',
+        title: 'Off-Page SEO',
+        deliverables: [
+          'Foundational brand & directory link creation',
+          'Digital PR & editorial guest placements',
+          'Competitor backlink gap acquisition & authority growth'
+        ]
+      },
+      {
+        num: '06',
+        stage: 'Local Visibility (Optional)',
+        title: 'Local SEO',
+        href: '/services/local-seo',
+        deliverables: [
+          'Google Business Profile optimization, posts & review management',
+          'Local citations, map directions & NAP consistency audits',
+          'Location-specific landing pages, local schema & local link building'
+        ]
+      },
+      {
+        num: '07',
+        stage: 'AI Visibility',
+        title: 'Advanced AEO / GEO',
+        deliverables: [
+          'AI-optimized blog, commercial & industry page content writing',
+          'Entity & Knowledge Graph optimization across third-party sources',
+          'LLMs.txt setup (a technical file that helps AI tools read your site correctly)',
+          'Content structured for conversational & voice search'
+        ]
+      }
+    ]
   },
   {
     slug: 'google-ads',
@@ -299,6 +395,216 @@ export const services: ServiceData[] = [
       { question: 'Can you redesign an existing WordPress site?', answer: 'Yes. Redesigns can improve structure, messaging, usability and conversion paths.' },
       { question: 'Do you include SEO setup?', answer: 'Core on-page SEO structure can be included, while deeper SEO work can be added through the AI SEO service.' },
       { question: 'Do you provide maintenance?', answer: 'Yes. Monthly support can cover updates, content changes, landing pages and ongoing improvements.' }
+    ],
+    primary: false
+  },
+  {
+    slug: 'local-seo',
+    name: 'Local SEO',
+    eyebrow: 'Google Maps • GBP • Local Pack',
+    title: 'Local SEO & Google Business Profile Growth',
+    description:
+      'Capture high-intent nearby customers, Google Map Pack #1 rankings, phone calls, and direction requests with proven local SEO and GBP optimization.',
+    cta: 'Grow Local Leads',
+    metaTitle: 'Local SEO Services & Google Business Profile | Muyeed',
+    metaDescription:
+      'Rank #1 on Google Maps with local seo services, Google Business Profile optimization, local citations, and city landing pages. Book your free local audit!',
+    packages: [
+      {
+        label: 'One-Time',
+        name: 'GBP & Local Audit',
+        description: 'Full audit of your Google Business Profile, citations, NAP consistency, and local competitor rankings.',
+        features: [
+          'Google Business Profile category & service audit',
+          'NAP consistency & citation gap check',
+          'Local keyword & Map Pack heatmap review',
+          'Prioritized local growth roadmap'
+        ]
+      },
+      {
+        label: 'Ongoing',
+        name: 'Monthly Local SEO',
+        description: 'Ongoing GBP optimization, local citations, location landing pages, and Map Pack growth.',
+        featured: true,
+        features: [
+          'GBP post, photo & Q&A management',
+          'Local citation & review velocity strategy',
+          'City & service-area landing pages',
+          'Call, click & direction request reporting'
+        ]
+      },
+      {
+        label: 'Multi-Location',
+        name: 'Regional Expansion',
+        description: 'Scalable local SEO architecture for multi-city contractors, clinics, and regional service brands.',
+        features: [
+          'Unique city & suburb landing page hubs',
+          'LocalBusiness JSON-LD schema per location',
+          'Localized backlinks & regional PR',
+          'Multi-branch GBP governance'
+        ]
+      }
+    ],
+    audiences: ['Home services & contractors', 'Medical & dental clinics', 'Law firms & solicitors', 'Local retail stores', 'Auto & rental businesses', 'Multi-location brands'],
+    reasons: [
+      { title: 'Google Map Pack #1 focus', description: 'Most local buyers call directly from the top 3 Map Pack results before ever scrolling to organic links.' },
+      { title: 'Complete GBP optimization', description: 'Primary and secondary categories, services, posts, Q&As, and attributes are tuned to match buyer intent.' },
+      { title: 'NAP & citation consistency', description: 'Clean business name, address, and phone signals across directories build strong local trust.' },
+      { title: 'Non-template city pages', description: 'Location pages are built around real local proof and service details instead of thin duplicate copy.' },
+      { title: 'Local schema markup', description: 'LocalBusiness, GeoCoordinates, and hasMap JSON-LD connect your website directly to your GBP.' },
+      { title: 'Call & direction tracking', description: 'Reporting focuses on direct phone calls, quote requests, and navigation clicks.' }
+    ],
+    projects: [
+      { title: 'CA Garage Doors | Emergency Service Lead Acceleration', description: '505 direct phone calls (+55%), +2,700% chat inquiry surge, and 1,022 total customer actions.' },
+      { title: 'Elite Bath Solutions | Local Bathroom Remodeling Dominance', description: 'Ranked #1 across Woodstock and Cartersville, GA for high-ticket bathroom remodeling queries.' },
+      { title: 'Vision Rent a Car Mykonos | Tourist Vehicle Bookings', description: '878 traveler interactions, 101 direct phone bookings, and 398 navigation direction requests.' }
+    ],
+    articles: ['Local SEO & Google Business Profile: Ranking in AI Maps (2026)', 'Zero-Click SEO Strategy: Turning AI Summaries Into Leads (2026)', 'Answer Engine Optimization (AEO): The Complete 2026 Checklist'],
+    faqs: [
+      { question: 'How long does local SEO take to improve Google Maps rankings?', answer: 'Most businesses see measurable improvements in Map Pack visibility, calls, and direction requests within 30 to 90 days.' },
+      { question: 'Do I need a physical storefront for local SEO?', answer: 'No. Service-area businesses such as plumbers, mobile labs, and contractors can rank strongly using verified service-area GBP settings.' },
+      { question: 'How do you connect my Google Business Profile to my website?', answer: 'Through matching NAP details, LocalBusiness schema with hasMap and sameAs properties, and dedicated location landing pages.' },
+      { question: 'Can local SEO help with voice search and AI Maps?', answer: 'Yes. Structured local FAQs and clean entity signals help voice assistants and AI summaries recommend your business.' }
+    ],
+    primary: false
+  },
+  {
+    slug: 'technical-seo',
+    name: 'Technical SEO',
+    eyebrow: 'Crawlability • Schema • Core Web Vitals',
+    title: 'Technical SEO & Site Architecture Optimization',
+    description:
+      'Fix indexing blockers, eliminate crawl bloat, implement structured schema, and optimize Core Web Vitals so search engines and AI crawlers index your best pages.',
+    cta: 'Fix Technical SEO',
+    metaTitle: 'Technical SEO Services & Schema Architecture | Muyeed',
+    metaDescription:
+      'Solve indexing errors, faceted crawl bloat, Core Web Vitals, and schema markup with technical seo services. Book your free technical audit today!',
+    packages: [
+      {
+        label: 'One-Time',
+        name: 'Technical SEO Sprint',
+        description: 'Deep crawl diagnostics, canonical cleanup, sitemap/robots fixes, and schema deployment.',
+        features: [
+          'Search Console indexing & error resolution',
+          'Canonical & redirect chain cleanup',
+          'XML sitemap & robots.txt optimization',
+          'JSON-LD schema implementation'
+        ]
+      },
+      {
+        label: 'E-Commerce',
+        name: 'Catalog & Crawl Optimization',
+        description: 'Built for Shopify, WooCommerce, and large catalogs suffering from faceted filter bloat.',
+        featured: true,
+        features: [
+          'Faceted navigation indexation control',
+          'Product, Offer & AggregateRating schema',
+          'Internal link equity consolidation',
+          'Core Web Vitals & LCP/CLS tuning'
+        ]
+      },
+      {
+        label: 'Ongoing',
+        name: 'Technical Retainer',
+        description: 'Continuous monitoring against crawl regressions, site migrations, and search updates.',
+        features: [
+          'Monthly Ahrefs & GSC health monitoring',
+          'Migration & URL restructure support',
+          'Hreflang & multi-region governance',
+          'Ongoing speed & schema maintenance'
+        ]
+      }
+    ],
+    audiences: ['E-commerce stores with filter bloat', 'Sites with GSC indexing errors', 'Businesses migrating domains', 'B2B manufacturers with PDF catalogs', 'Slow WordPress or Next.js sites', 'Multi-region brands'],
+    reasons: [
+      { title: 'Crawl budget efficiency', description: 'Stop search engines from wasting crawl budget on duplicate parameters, tags, and orphan pages.' },
+      { title: 'Clean canonical & redirect paths', description: 'Eliminate redirect chains, 404s, and non-canonical URLs in sitemaps.' },
+      { title: 'Rich JSON-LD schema', description: 'Implement Product, Service, LocalBusiness, FAQPage, and Article schema without validation errors.' },
+      { title: 'Core Web Vitals speed', description: 'Improve LCP, INP, and CLS so mobile users convert instead of bouncing.' },
+      { title: 'AI crawler readiness', description: 'Ensure clean HTML structure, sitemaps, and llms.txt so LLM crawlers ingest your site accurately.' },
+      { title: 'Zero-guesswork verification', description: 'Every fix is verified in Google Search Console and Ahrefs Site Audit.' }
+    ],
+    projects: [
+      { title: 'Tennis Equipment Dominance | E-Commerce Scaling & Revenue', description: 'Eliminated 40,000+ duplicate filter URLs, lifting crawl efficiency by 310% and scaling clicks 11x.' },
+      { title: 'WordPress High-Conversion Landing Page & Speed Optimization', description: 'Achieved 99 mobile Core Web Vitals score and lifted mobile conversion rates by 22%.' },
+      { title: "Hunt's Custom Cargo | AI SEO, AEO & GEO Growth", description: 'Converted unindexed PDF engineering specs into crawlable schema-enhanced pages.' }
+    ],
+    articles: ['E-Commerce Faceted Navigation SEO: Fixing Crawl Bloat in 2026', 'WordPress Core Web Vitals: Speed & Conversion Optimization (2026)', 'Generative Engine Optimization (GEO): How to Get Cited in 2026'],
+    faqs: [
+      { question: 'What does a technical SEO service fix first?', answer: 'We start with crawlability, Google Search Console indexing errors, canonical tags, redirect chains, and XML sitemap hygiene.' },
+      { question: 'How does technical SEO help e-commerce stores?', answer: 'It stops faceted filters from generating thousands of duplicate URLs and adds Product schema for rich search snippets.' },
+      { question: 'Do you work on Shopify, WordPress, and Next.js?', answer: 'Yes. Technical SEO fixes are tailored to your exact CMS or custom framework.' },
+      { question: 'Will technical SEO improve my Ahrefs Health Score?', answer: 'Yes. Resolving sitemap, canonical, schema, and redirect issues directly raises your site audit health score.' }
+    ],
+    primary: false
+  },
+  {
+    slug: 'seo-audit',
+    name: 'SEO & AI Audit',
+    eyebrow: 'Website Audit • Tracking • Roadmap',
+    title: 'Comprehensive SEO & AI Visibility Audit',
+    description:
+      'Uncover hidden technical blockers, tracking gaps, keyword cannibalization, and AI search opportunities with an actionable 90-day growth roadmap.',
+    cta: 'Book Your SEO Audit',
+    metaTitle: 'SEO Audit & AI Visibility Analysis | Muyeed Sifat',
+    metaDescription:
+      'Get a complete seo audit covering technical health, GA4/GSC tracking, keyword cannibalization, and AI Overviews readiness. Request your free audit!',
+    packages: [
+      {
+        label: 'Entry Point',
+        name: 'Website & AI Visibility Audit',
+        description: 'Full technical, on-page, off-page, and AEO/GEO readiness audit with prioritized fixes.',
+        features: [
+          'Technical & GSC indexing diagnostics',
+          'On-page, meta & internal link audit',
+          'AEO / GEO & AI citation readiness check',
+          'Prioritized 90-day action roadmap'
+        ]
+      },
+      {
+        label: 'Audit + Setup',
+        name: 'Audit & Tracking Foundation',
+        description: 'Pairs the full website audit with GA4, GSC, GTM, Bing, and Clarity tracking setup.',
+        featured: true,
+        features: [
+          'Complete 4-pillar website SEO audit',
+          'GA4, GSC, GTM & Clarity configuration',
+          'Competitor gap & keyword research',
+          'Live walkthrough & implementation Q&A'
+        ]
+      },
+      {
+        label: 'Executive',
+        name: 'Multi-Channel Growth Audit',
+        description: 'Combined SEO, AI visibility, Google Ads, and Meta Ads account audit for scaling brands.',
+        features: [
+          'Organic SEO + AEO/GEO deep dive',
+          'Google Ads & Meta Ads waste audit',
+          'Landing page conversion review',
+          'Cross-channel budget & ROI plan'
+        ]
+      }
+    ],
+    audiences: ['Brands experiencing traffic drops', 'Teams launching a new website', 'Businesses before hiring a retainer', 'Agencies needing technical diagnostics', 'E-commerce & B2B founders', 'Sites invisible in AI Overviews'],
+    reasons: [
+      { title: 'All 4 audit pillars covered', description: 'Technical SEO, On-Page SEO, Off-Page authority, and AI Visibility (AEO/GEO) reviewed together.' },
+      { title: 'Clean tracking from day one', description: 'GSC, GA4, GTM, Bing Webmaster Tools, and Microsoft Clarity verified so data is trustworthy.' },
+      { title: 'Cannibalization detection', description: 'Identifies competing pages and low-volume keyword traps holding back your core money pages.' },
+      { title: 'Competitor reverse-engineering', description: 'Shows exactly where competitors win rankings, backlinks, and AI Overview citations.' },
+      { title: 'Impact-prioritized roadmap', description: 'Actions are ranked by revenue impact and implementation effort—not generic automated checklists.' },
+      { title: 'Zero lock-in', description: 'Your team can implement the roadmap in-house or transition seamlessly into an ongoing sprint.' }
+    ],
+    projects: [
+      { title: 'Lunarnco.com | Turnaround Organic Search Optimization', description: 'Diagnosed indexation and content gaps to drive +570% click growth and 5x impression lift.' },
+      { title: "Hunt's Custom Cargo | AI SEO, AEO & GEO Growth", description: 'Audit uncovered unindexed PDF specs and zero AEO blocks, leading to 12.6K organic clicks.' },
+      { title: 'Tennis Equipment Dominance | E-Commerce Scaling & Revenue', description: 'Audit exposed 45,000 duplicate filter URLs, unlocking 11x organic traffic growth.' }
+    ],
+    articles: ['AI Search Tracking: How to Measure Brand Visibility in LLMs (2026)', 'Answer Engine Optimization (AEO): The Complete 2026 Checklist', 'Zero-Click SEO Strategy: Turning AI Summaries Into Leads (2026)'],
+    faqs: [
+      { question: 'What is included in your SEO & AI visibility audit?', answer: 'It covers technical SEO, on-page optimization, off-page authority, GA4/GSC tracking, keyword cannibalization, and AEO/GEO readiness.' },
+      { question: 'Is this an automated PDF export or a manual audit?', answer: 'It is a 100% manual specialist audit backed by Ahrefs, Search Console, and live SERP/AI inspection.' },
+      { question: 'How long does it take to receive the audit?', answer: 'Most audits and video walkthroughs are delivered within 3 to 5 business days.' },
+      { question: 'Can my own developer or writer implement the audit?', answer: 'Yes. Every recommendation is documented with clear instructions and exact URLs for your team.' }
     ],
     primary: false
   }

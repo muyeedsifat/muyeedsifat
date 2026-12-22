@@ -2,7 +2,6 @@
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import type { SitemapItemData } from '@/lib/sitemap-data';
 
 const categoryLabels: Record<string, string> = {
@@ -14,18 +13,12 @@ const categoryLabels: Record<string, string> = {
 };
 
 export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
-  const router = useRouter();
   const [query, setQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
-  const [lastUpdated, setLastUpdated] = useState<string>('Just now');
 
   const handleRefresh = () => {
     setRefreshing(true);
-    router.refresh();
-    setTimeout(() => {
-      setRefreshing(false);
-      setLastUpdated(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
-    }, 500);
+    window.location.href = `${window.location.pathname}?updated=${Date.now()}`;
   };
 
   const filtered = useMemo(() => {
@@ -51,7 +44,6 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
 
   return (
     <div style={{ display: 'grid', gap: 24 }}>
-      {/* RankMath / Yoast Style Header Bar */}
       <div
         className="card"
         style={{
@@ -74,7 +66,7 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
             style={{
               padding: '10px 14px',
               borderRadius: 10,
-              border: '1px solid rgba(0,0,0,0.14)',
+              border: '1px solid #d9d9d9',
               background: '#ffffff',
               minWidth: 240,
               maxWidth: 380,
@@ -82,8 +74,8 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
               fontSize: '0.95rem'
             }}
           />
-          <span style={{ fontSize: '0.88rem', opacity: 0.75 }}>
-            {filtered.length} of {items.length} URLs • Updated {lastUpdated}
+          <span style={{ fontSize: '0.88rem', color: '#626262' }}>
+            {filtered.length} of {items.length} URLs
           </span>
         </div>
 
@@ -94,19 +86,18 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
             className="btn btnSecondary"
             style={{ cursor: 'pointer' }}
           >
-            {refreshing ? 'Updating...' : '↻ Update Sitemap'}
+            {refreshing ? 'Updating...' : 'Update Sitemap'}
           </button>
           <a
-            href="/sitemap.xml"
+            href="/sitemap.xml?format=xml"
             download="sitemap.xml"
             className="btn btnPrimary"
           >
-            ↓ Download XML
+            Download XML
           </a>
         </div>
       </div>
 
-      {/* Categorized Yoast/RankMath-Style Tables */}
       <div style={{ display: 'grid', gap: 24 }}>
         {grouped.map(([category, list]) => (
           <section
@@ -141,14 +132,14 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
             </div>
 
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
+              <table style={{ width: '100%', tableLayout: 'fixed', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.9rem' }}>
                 <thead>
                   <tr style={{ background: '#fff5ea', borderBottom: '1px solid #e9e9e9' }}>
-                    <th style={{ padding: '10px 18px', fontWeight: 600 }}>Page Title</th>
-                    <th style={{ padding: '10px 18px', fontWeight: 600 }}>URL Path</th>
-                    <th style={{ padding: '10px 18px', fontWeight: 600 }}>Priority</th>
-                    <th style={{ padding: '10px 18px', fontWeight: 600 }}>Change Freq</th>
-                    <th style={{ padding: '10px 18px', fontWeight: 600 }}>Last Modified</th>
+                    <th style={{ width: '42%', padding: '10px 18px', fontWeight: 600 }}>Page Title</th>
+                    <th style={{ width: '26%', padding: '10px 18px', fontWeight: 600 }}>URL Path</th>
+                    <th style={{ width: '10%', padding: '10px 18px', fontWeight: 600 }}>Priority</th>
+                    <th style={{ width: '11%', padding: '10px 18px', fontWeight: 600 }}>Change Freq</th>
+                    <th style={{ width: '11%', padding: '10px 18px', fontWeight: 600 }}>Last Modified</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -165,19 +156,19 @@ export function SitemapViewer({ items }: { items: SitemapItemData[] }) {
                           {item.title}
                         </Link>
                       </td>
-                      <td style={{ padding: '11px 18px', opacity: 0.75, fontSize: '0.88rem' }}>
+                      <td style={{ padding: '11px 18px', color: '#626262', fontSize: '0.88rem', wordBreak: 'break-all' }}>
                         <Link href={item.path} style={{ textDecoration: 'none', color: 'inherit' }}>
                           {item.path}
                         </Link>
                       </td>
                       <td style={{ padding: '11px 18px' }}>
-                        <span className="tag">{item.priority || '0.8'}</span>
+                        <span className="tag" style={{ marginBottom: 0 }}>{item.priority || '0.8'}</span>
                       </td>
-                      <td style={{ padding: '11px 18px', opacity: 0.8, textTransform: 'capitalize' }}>
+                      <td style={{ padding: '11px 18px', color: '#626262', textTransform: 'capitalize' }}>
                         {item.changefreq || 'monthly'}
                       </td>
-                      <td style={{ padding: '11px 18px', opacity: 0.75 }}>
-                        {item.formattedDate || '2026-12-16'}
+                      <td style={{ padding: '11px 18px', color: '#626262' }}>
+                        {item.formattedDate || ''}
                       </td>
                     </tr>
                   ))}

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { CTA } from '@/components/CTA';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { IndustryCard } from '@/components/IndustryCard';
 import { industriesData } from '@/data/industries';
 import { projects } from '@/data/projects';
 import { pageMetadata } from '@/lib/seo';
@@ -31,71 +31,28 @@ export default function IndustriesPage() {
         <div className="container">
           <div className="grid3" style={{ alignItems: 'stretch' }}>
             {industriesData.map((industry) => {
-              const cardProjects = projects
-                .filter((p) => industry.projectSlugs.includes(p.slug))
-                .slice(0, 2);
+              const matching = projects.filter((p) => industry.projectSlugs.includes(p.slug));
+              const proofs = matching
+                .flatMap((p) =>
+                  p.screenshots && p.screenshots.length > 0
+                    ? [p.screenshots[0]]
+                    : p.featuredImage
+                      ? [{ url: p.featuredImage, caption: p.featuredAlt || p.title }]
+                      : []
+                )
+                .slice(0, 6);
 
               return (
-                <article
+                <IndustryCard
                   key={industry.slug}
-                  className="card"
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                    gap: 18,
-                    overflow: 'hidden',
-                    wordBreak: 'break-word',
-                    minWidth: 0
-                  }}
-                >
-                  <div style={{ minWidth: 0 }}>
-                    <span className="tag">{industry.tag}</span>
-                    <h2 style={{ marginTop: 14, marginBottom: 10, fontSize: '1.3rem', lineHeight: 1.3 }}>
-                      <Link href={`/industries/${industry.slug}`} style={{ textDecoration: 'none', color: 'inherit' }}>
-                        {industry.name}
-                      </Link>
-                    </h2>
-                    <p style={{ marginBottom: 16, fontSize: '0.95rem', lineHeight: 1.55 }}>
-                      {industry.summary}
-                    </p>
-                    <div
-                      style={{
-                        border: '1px solid #e9e9e9',
-                        borderRadius: 10,
-                        overflow: 'hidden'
-                      }}
-                    >
-                      {cardProjects.map((project, idx) => (
-                        <Link
-                          key={project.slug}
-                          href={`/projects/${project.slug}`}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: 10,
-                            padding: '10px 12px',
-                            backgroundColor: idx % 2 === 0 ? '#fafafa' : '#ffffff',
-                            textDecoration: 'none',
-                            color: 'inherit',
-                            fontSize: '0.88rem',
-                            fontWeight: 500,
-                            lineHeight: 1.35,
-                            borderTop: idx === 0 ? 'none' : '1px solid #e9e9e9'
-                          }}
-                        >
-                          <span style={{ minWidth: 0 }}>{project.title}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <Link className="btn btnSecondary" href={`/industries/${industry.slug}`}>
-                      Explore {industry.name}
-                    </Link>
-                  </div>
-                </article>
+                  slug={industry.slug}
+                  name={industry.name}
+                  tag={industry.tag}
+                  summary={industry.summary}
+                  focusKeyword={industry.focusKeyword}
+                  projects={matching.map((p) => ({ title: p.title, slug: p.slug }))}
+                  proofs={proofs}
+                />
               );
             })}
           </div>

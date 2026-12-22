@@ -7,6 +7,9 @@ import { Logo } from '@/components/Logo';
 
 const primaryServices = [
   ['AI SEO', '/services/ai-seo'],
+  ['Local SEO', '/services/local-seo'],
+  ['Technical SEO', '/services/technical-seo'],
+  ['SEO & AI Audit', '/services/seo-audit'],
   ['Google Ads', '/services/google-ads'],
   ['Meta Ads', '/services/meta-ads']
 ] as const;

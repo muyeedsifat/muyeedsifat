@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
@@ -163,8 +163,8 @@ export function ProjectCard({
               position: 'relative',
               width: '100%',
               height: '185px',
-              backgroundColor: '#f1f5f9',
-              borderBottom: '1px solid #e2e8f0',
+              backgroundColor: '#fff5ea',
+              borderBottom: '1px solid #e9e9e9',
               overflow: 'hidden'
             }}
           >
@@ -213,8 +213,8 @@ export function ProjectCard({
                 fontWeight: 700,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
-                color: 'var(--orange-dark, #c2410c)',
-                background: 'var(--orange-soft, #fff7ed)',
+                color: 'var(--orange-dark, #e86e00)',
+                background: 'var(--orange-soft, #fff5ea)',
                 padding: '4px 9px',
                 borderRadius: '6px'
               }}
@@ -239,7 +239,7 @@ export function ProjectCard({
               style={{
                 margin: 0,
                 paddingLeft: '18px',
-                color: '#475569',
+                color: '#626262',
                 fontSize: '0.86rem',
                 lineHeight: 1.6,
                 display: 'flex',
@@ -250,7 +250,7 @@ export function ProjectCard({
               {metrics && metrics.length > 0 ? (
                 metrics.slice(0, 3).map((m, i) => (
                   <li key={i}>
-                    <strong style={{ color: '#0f172a' }}>{m.value}</strong> {m.label}
+                    <strong style={{ color: '#171717' }}>{m.value}</strong> {m.label}
                   </li>
                 ))
               ) : result ? (
@@ -269,7 +269,7 @@ export function ProjectCard({
               justifyContent: 'space-between',
               fontSize: '0.84rem',
               fontWeight: 650,
-              color: 'var(--orange-dark, #c2410c)',
+              color: 'var(--orange-dark, #e86e00)',
               paddingTop: '12px',
               borderTop: '1px solid #f3f4f6'
             }}
@@ -282,13 +282,13 @@ export function ProjectCard({
                 <Link
                   href={`/projects/${slug}`}
                   onClick={(e) => e.stopPropagation()}
-                  style={{ fontSize: '0.78rem', color: '#0f172a', textDecoration: 'underline', fontWeight: 600 }}
+                  style={{ fontSize: '0.78rem', color: '#171717', textDecoration: 'underline', fontWeight: 600 }}
                 >
                   Full Page
                 </Link>
               )}
               {totalSlides > 0 && (
-                <span style={{ fontSize: '0.74rem', color: '#64748b', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.74rem', color: '#626262', fontWeight: 600 }}>
                   {totalSlides} {totalSlides === 1 ? 'Proof' : 'Proofs'}
                 </span>
               )}
@@ -373,8 +373,8 @@ export function ProjectCard({
                   </h4>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <span className="modalProofHint">
-                      <kbd style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}></kbd>
-                      <kbd style={{ background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}></kbd>
+                      <kbd style={{ background: '#fff5ea', border: '1px solid #d9d9d9', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}></kbd>
+                      <kbd style={{ background: '#fff5ea', border: '1px solid #d9d9d9', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}></kbd>
                       Browse proofs
                     </span>
                   </div>
@@ -468,13 +468,13 @@ export function ProjectCard({
                         onClick={handlePrevSlide}
                         style={{
                           background: '#ffffff',
-                          border: '1px solid #cbd5e1',
+                          border: '1px solid #d9d9d9',
                           borderRadius: '6px',
                           padding: '4px 10px',
                           fontSize: '0.74rem',
                           fontWeight: 700,
                           cursor: 'pointer',
-                          color: '#475569'
+                          color: '#626262'
                         }}
                       >
                         Prev
@@ -483,14 +483,14 @@ export function ProjectCard({
                         type="button"
                         onClick={handleNextSlide}
                         style={{
-                          background: 'var(--orange-soft, #fff7ed)',
+                          background: 'var(--orange-soft, #fff5ea)',
                           border: '1px solid var(--orange, #f97316)',
                           borderRadius: '6px',
                           padding: '4px 10px',
                           fontSize: '0.74rem',
                           fontWeight: 700,
                           cursor: 'pointer',
-                          color: 'var(--orange-dark, #c2410c)'
+                          color: 'var(--orange-dark, #e86e00)'
                         }}
                       >
                         Next
@@ -608,7 +608,7 @@ export function ProjectCard({
             <div className="lightboxCounter">
               Proof {lightboxIndex + 1} of {totalSlides}
             </div>
-            <div style={{ fontSize: '0.92rem', fontWeight: 650, color: '#e2e8f0', display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <div style={{ fontSize: '0.92rem', fontWeight: 650, color: '#e9e9e9', display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span>{title}</span>
             </div>
             <button

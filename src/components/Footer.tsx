@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/Logo';
 import { siteConfig } from '@/lib/site';
 import { LinkedInIcon, UpworkIcon, WhatsAppIcon, GoogleIcon, TwitterIcon, DiscordIcon } from '@/components/Icons';
+import { WhatsAppActionButton } from '@/components/WhatsAppActionButton';
 
 export function Footer() {
   return (
@@ -58,12 +59,9 @@ export function Footer() {
               >
                 <UpworkIcon size={18} />
               </a>
-              <a
-                href="https://wa.me/8801576624428"
-                target="_blank"
-                rel="noopener noreferrer"
+              <WhatsAppActionButton
                 className="footerSocialLink"
-                aria-label="Direct WhatsApp Message"
+                label="Direct WhatsApp Message"
                 style={{
                   display: 'inline-flex',
                   alignItems: 'center',
@@ -79,7 +77,7 @@ export function Footer() {
                 }}
               >
                 <WhatsAppIcon size={18} />
-              </a>
+              </WhatsAppActionButton>
               <a
                 href={siteConfig.gbpUrl}
                 target="_blank"
@@ -156,9 +154,9 @@ export function Footer() {
             <Link href="/services/meta-ads">Meta Ads</Link>
             <h3 style={{ marginTop: 22 }}>Web Development</h3>
             <Link href="/services/wordpress-development">WordPress</Link>
-            <Link href="/contact?service=Shopify">Shopify</Link>
-            <Link href="/contact?service=Wix">Wix</Link>
-            <Link href="/contact?service=Webflow">Webflow</Link>
+            <Link href="/contact">Shopify</Link>
+            <Link href="/contact">Wix</Link>
+            <Link href="/contact">Webflow</Link>
           </div>
 
           <div>
@@ -183,9 +181,11 @@ export function Footer() {
             <a href={siteConfig.fiverr} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 16, height: 16, fontWeight: 800, fontSize: '0.75rem' }}>fi</span> Fiverr
             </a>
-            <a href="https://wa.me/8801576624428" target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+            <WhatsAppActionButton
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'transparent', color: '#c7c7c7', margin: '8px 0', padding: 0, fontSize: '0.92rem' }}
+            >
               <WhatsAppIcon size={16} /> WhatsApp
-            </a>
+            </WhatsAppActionButton>
             <a href={siteConfig.gbpUrl} target="_blank" rel="noopener noreferrer" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <GoogleIcon size={16} /> Google Profile
             </a>

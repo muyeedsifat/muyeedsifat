@@ -140,7 +140,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                     const cats = (post.categories || []).join(' ').toLowerCase();
                     const aMatch = cats.includes(a.match.toLowerCase()) ? -1 : 0;
                     const bMatch = cats.includes(b.match.toLowerCase()) ? -1 : 0;
-                    return aMatch - bMatch;
+                    return aMatch | bMatch;
                   })
                   .slice(0, 3)
                   .map((svc) => (

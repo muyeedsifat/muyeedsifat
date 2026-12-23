@@ -864,9 +864,11 @@ export const services: ServiceData[] = [
         stage: 'Measurement',
         title: 'SEO Tracking',
         deliverables: [
-          'Google Search Console & Bing Webmaster Tools verification and sitemap submission',
-          'Google Analytics 4 (GA4) & Google Tag Manager (GTM) conversion event setup',
-          'Microsoft Clarity heatmaps and session recording integration'
+          'Google Search Console setup & sitemap verification',
+          'Bing Webmaster Tools indexing & crawl monitoring',
+          'Google Analytics 4 (GA4) conversion & funnel tracking',
+          'Google Tag Manager (GTM) custom event triggers',
+          'Microsoft Clarity heatmaps & session recordings'
         ]
       },
       {
@@ -874,19 +876,23 @@ export const services: ServiceData[] = [
         stage: 'Intelligence',
         title: 'Competitor Analysis & Research',
         deliverables: [
-          'Competitor Analysis: Competitor keyword research, commercial page & blog post analysis',
-          'High-intent commercial & informational keyword research mapped to search volume',
-          'Backlink Profile Analysis: competitor link velocity, anchor distribution & authority gaps'
+          'Competitor keyword gap & ranking opportunity research',
+          'Competitor commercial page structure & offer analysis',
+          'Competitor blog post & topical cluster breakdown',
+          'High-intent commercial & informational keyword research',
+          'Backlink profile, anchor text & authority gap audit'
         ]
       },
       {
         num: '03',
-        stage: 'Content & UX',
+        stage: 'Optimization',
         title: 'On-Page SEO',
         deliverables: [
-          'Commercial Page & Informational Blog Content Writing aligned with buyer intent',
-          'H1/H2 hierarchy, meta titles/descriptions, internal linking & anchor optimization',
-          'Image alt text, scannable tables, and conversion-focused page layout'
+          'Search-intent H1, H2 & H3 heading hierarchy',
+          'Meta title (50-58 chars) & CTA meta description (130-135 chars)',
+          'Contextual internal linking & keyword-focused anchors',
+          'Image alt text optimization (<=120 chars) & table formatting',
+          'Above-the-fold conversion & UX alignment'
         ]
       },
       {
@@ -894,9 +900,11 @@ export const services: ServiceData[] = [
         stage: 'Architecture',
         title: 'Technical SEO',
         deliverables: [
-          'Crawl budget optimization, canonical tags & faceted navigation cleanup',
-          'Core Web Vitals (LCP, INP, CLS) & mobile speed engineering',
-          'Dynamic XML/HTML sitemaps, robots.txt & clean URL structure'
+          'Crawl budget & faceted navigation parameter control',
+          'Canonical tags & duplicate content resolution',
+          'Core Web Vitals (LCP, INP, CLS) & mobile speed fixes',
+          'Dynamic XML & HTML sitemap optimization',
+          'Clean URL architecture & robots.txt governance'
         ]
       },
       {
@@ -904,9 +912,11 @@ export const services: ServiceData[] = [
         stage: 'Authority',
         title: 'Off-Page SEO',
         deliverables: [
-          'High-authority editorial backlink acquisition & digital PR outreach',
-          'Brand entity mentions across trusted industry directories and communities',
-          'Toxic link disavow review and natural anchor text governance'
+          'High-authority editorial backlink acquisition',
+          'Digital PR & industry publication placements',
+          'Brand entity mentions across trusted directories',
+          'Natural anchor text velocity & profile balance',
+          'Toxic backlink audit & disavow cleanup'
         ]
       },
       {
@@ -914,9 +924,11 @@ export const services: ServiceData[] = [
         stage: 'AI Visibility',
         title: 'Advance AEO & GEO',
         deliverables: [
-          '45-word answer-first blocks & structured FAQs for featured snippets and voice search',
-          'Organization, Person, Service & FAQPage JSON-LD entity graphs',
-          'Citation optimization for Google AI Overviews, ChatGPT Search & Perplexity'
+          'Commercial page copywriting built for buyer conversion',
+          '1,000+ word informational blog content writing for SEO & GEO',
+          '45-word answer-first blocks & FAQs for voice & snippets',
+          'Organization, Person, Service & FAQPage JSON-LD schema',
+          'Google AI Overviews, ChatGPT & Perplexity citation optimization'
         ]
       }
     ]

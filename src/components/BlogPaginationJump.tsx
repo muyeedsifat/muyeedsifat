@@ -41,18 +41,8 @@ export function BlogPaginationJump({ page, totalPages, category, query }: BlogPa
   };
 
   return (
-    <div className="paginationWrap" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-      {page > 1 ? (
-        <Link href={buildUrl(page - 1)} className="paginationArrow">
-          Prev
-        </Link>
-      ) : (
-        <span className="paginationArrow disabled" aria-disabled="true">
-          Prev
-        </span>
-      )}
-
-      <span style={{ fontSize: '0.9rem', color: '#475569' }}>
+    <div className="paginationWrap" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'nowrap' }}>
+      <span style={{ fontSize: '0.9rem', color: '#475569', whiteSpace: 'nowrap' }}>
         Page <strong>{page}</strong> of <strong>{totalPages}</strong>
       </span>
 
@@ -121,16 +111,6 @@ export function BlogPaginationJump({ page, totalPages, category, query }: BlogPa
           </div>
         )}
       </form>
-
-      {page < totalPages ? (
-        <Link href={buildUrl(page + 1)} className="paginationArrow">
-          Next
-        </Link>
-      ) : (
-        <span className="paginationArrow disabled" aria-disabled="true">
-          Next
-        </span>
-      )}
     </div>
   );
 }

@@ -31,7 +31,9 @@
                          "question":  "How do I test if AI agents can read my key service pages?",
                          "answer":  "Inspect rendered HTML without JavaScript, validate JSON-LD schema, and test how ChatGPT or Perplexity summarizes your core URLs."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "ai-citations-opportunity-chatgpt-gemini-2026",
@@ -65,7 +67,9 @@
                          "question":  "Do backlinks still help with AI citations?",
                          "answer":  "Yes. Strong editorial backlinks and unlinked brand mentions both reinforce the entity trust signals AI models use."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "gsc-ai-search-reporting-guide-2026",
@@ -99,7 +103,9 @@
                          "question":  "What should I do first when GSC shows rising impressions but flat clicks?",
                          "answer":  "Test stronger meta titles, add commercial comparison sections, and route internal links to your highest-converting service pages."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "generative-ui-gemini-ai-mode-seo-2026",
@@ -133,7 +139,9 @@
                          "question":  "Does page speed matter more for AI Mode referral traffic?",
                          "answer":  "Yes. AI-referred visitors have high purchase intent, so fast mobile rendering directly improves lead conversion rates."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "google-discover-core-update-guide-2026",
@@ -167,7 +175,9 @@
                          "question":  "Can B2B and service businesses get traffic from Google Discover?",
                          "answer":  "Yes. Original industry studies, trend breakdowns, and visual guides regularly earn Discover visibility for B2B brands."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "structured-data-cleanup-schema-guide-2026",
@@ -201,7 +211,9 @@
                          "question":  "Should e-commerce sites add shipping and return policy schema?",
                          "answer":  "Yes. Google expanded Merchant and Product structured data support for shipping and return details to improve shopping visibility."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "oai-searchbot-ai-crawler-audit-2026",
@@ -235,7 +247,9 @@
                          "question":  "How fast does unblocking OAI-SearchBot impact citations?",
                          "answer":  "Once unblocked and recrawled, eligible pages can begin appearing in live ChatGPT Search citations within days to weeks."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "ai-overviews-commercial-queries-paid-organic-2026",
@@ -269,7 +283,9 @@
                          "question":  "What is the best landing page strategy for commercial SERPs?",
                          "answer":  "Use fast, conversion-focused pages with clear pricing context, comparison tables, and social proof tailored to the exact query."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "listicle-comparison-content-chatgpt-citations-2026",
@@ -303,7 +319,9 @@
                          "question":  "How often should comparison guides be updated?",
                          "answer":  "Review and refresh pricing, features, and screenshots every quarter to keep accuracy and rankings high."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "slug":  "ai-seo-research-workflow-prompt-to-content-2026",
@@ -337,7 +355,9 @@
                          "question":  "How do I connect informational research posts to revenue?",
                          "answer":  "Use evenly spaced contextual internal links pointing to relevant commercial service pages and clear consultation CTAs."
                      }
-                 ]
+                 ],
+        "status":  "published",
+        "updatedAt":  "2026-12-23T11:00:00Z"
     },
     {
         "metaDescription":  "Compare TikTok Spark Ads vs Meta Reels in 2026: creative fatigue, CPA, attribution, and ROAS. Book a free paid social audit today.",

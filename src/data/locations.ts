@@ -100,6 +100,7 @@ export const locationsData: LocationPageData[] = [
     projectSlugs: ['sony-law-solicitors-uk-immigration-seo', 'google-ads-search-campaign-restructure'],
     primaryService: { label: 'Explore Technical SEO Services', href: '/services/technical-seo' },
     faqs: [
+      { question: 'Do you require 12-month lock-in contracts for UK SEO or Google Ads?', answer: 'No. Paid search runs on flexible monthly terms without rigid 12-month lock-ins, and I pause paid spend on terms where your organic SEO already ranks #1.' },
       { question: 'Do you write copy in British English for UK websites?', answer: 'Yes. All metadata, landing pages, and blog content for UK clients follow natural British English spelling and commercial phrasing.' },
       { question: 'Have you ranked regulated UK businesses like law firms?', answer: 'Yes. Our Sony Law Solicitors campaign built UK immigration and asylum search authority through structured legal topic clusters.' },
       { question: 'Is analytics tracking configured with GDPR compliance in mind?', answer: 'Yes. GA4, GTM, and conversion tracking are structured cleanly around consent mode and first-party measurement.' },
@@ -138,6 +139,7 @@ export const locationsData: LocationPageData[] = [
     projectSlugs: ['admeth-singapore-industrial-heat-exchangers-seo', 'alcare-singapore-wholesale-first-aid-seo'],
     primaryService: { label: 'Explore SEO & AI Audit Services', href: '/services/seo-audit' },
     faqs: [
+      { question: 'How do you map B2B SEO content for Singapore buying committees?', answer: 'I build separate high-intent pages for technical engineers (specs, tolerances, compliance) and procurement/CFO decision-makers (ROI, lead times, MOQs).' },
       { question: 'What types of Singapore businesses have you ranked?', answer: 'We have delivered page-one rankings for industrial heat exchanger suppliers (Admeth) and wholesale medical suppliers (Alcare).' },
       { question: 'Why is Singapore B2B SEO different from consumer SEO?', answer: 'Singapore B2B searches have lower monthly volume but very high contract value, so every technical spec and RFQ path matters.' },
       { question: 'Can you target both Singapore and wider APAC buyers?', answer: 'Yes. We structure regional entity signals and hreflang or subfolder targeting cleanly for Singapore and Southeast Asia.' },
@@ -176,6 +178,7 @@ export const locationsData: LocationPageData[] = [
     projectSlugs: ['black-magic-tan-australia-aeo', 'meta-ads-creative-testing-funnel'],
     primaryService: { label: 'Explore Meta Ads Services', href: '/services/meta-ads' },
     faqs: [
+      { question: 'Do you configure Meta Conversions API (CAPI) for Australian Privacy compliance?', answer: 'Yes. I implement server-side Meta CAPI alongside GA4 so Australian e-commerce and lead-gen brands keep accurate attribution under iOS and privacy rules.' },
       { question: 'Have you achieved AI Overviews placement for Australian brands?', answer: 'Yes. For Black Magic Tan Australia, we drove +469% organic click growth, #1 local pack placement, and featured Google AI Overviews citations.' },
       { question: 'Do you handle both organic AEO and paid Meta Ads?', answer: 'Yes. Combining AI search visibility with Meta Ads retargeting captures shoppers across discovery and checkout.' },
       { question: 'How do reporting and calls work with AEST/AEDT?', answer: 'Our UTC+6 schedule overlaps smoothly with Australian afternoons for live syncs, alongside weekly async Loom reports.' },
@@ -214,6 +217,7 @@ export const locationsData: LocationPageData[] = [
     projectSlugs: ['vision-rent-a-car-mykonos', 'tennis-equipment-ecommerce-seo'],
     primaryService: { label: 'Explore Local SEO Services', href: '/services/local-seo' },
     faqs: [
+      { question: 'How do you prevent hreflang loops and cross-border cannibalization in Europe?', answer: 'I audit hreflang return links, x-default fallbacks, and canonicals across subfolders or ccTLDs, pairing technical structure with local-intent transcreation.' },
       { question: 'Have you worked with European tourism and e-commerce clients?', answer: 'Yes, including Vision Rent a Car Mykonos in Greece (878 traveler interactions, 101 direct phone bookings) and a global tennis e-commerce brand ($91.2K tracked sales).' },
       { question: 'Can you help reduce reliance on OTAs and marketplaces?', answer: 'Yes. Direct Google Business Profile, AI Overview citations, and localized landing pages capture travelers before they pay aggregator commissions.' },
       { question: 'Do you support bilingual or multi-country sites?', answer: 'Yes. We audit hreflang, canonical tags, and localized metadata for multi-language storefronts.' },
@@ -252,6 +256,7 @@ export const locationsData: LocationPageData[] = [
     projectSlugs: ['wordpress-speed-conversion-rebuild', 'lunarnco-organic-growth-seo', 'ubizfloral-wedding-candelabras-aeo-seo'],
     primaryService: { label: 'Explore WordPress Development', href: '/services/wordpress-development' },
     faqs: [
+      { question: 'Do you test WordPress speed optimizations on staging before pushing live?', answer: 'Yes. Every Core Web Vitals and script-deferral update (GTM, pixels, chat widgets) is tested on staging first so live layouts and tracking never break.' },
       { question: 'Where are you based and how do global clients hire you?', answer: 'I am based in Dhaka, Bangladesh (with a verified Google Business Profile) and work remotely worldwide directly, on Upwork, or on Fiverr.' },
       { question: 'Which web platforms do you support alongside marketing?', answer: 'WordPress, WooCommerce, Shopify, Wix, and Webflow for landing pages, speed optimization, and technical SEO.' },
       { question: 'Can you rescue a site after an organic traffic drop?', answer: 'Yes. For example, our Lunarnco.com SEO turnaround delivered +570% click growth and a 5x lift in impressions.' },

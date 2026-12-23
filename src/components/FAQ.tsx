@@ -1,7 +1,7 @@
 export function FAQ({ title, faqs }: { title: string; faqs: { question: string; answer: string }[] }) {
   return (
     <section className="section sectionSoft">
-      <div className="container narrow center">
+      <div className="container center">
         <span className="eyebrow">FAQ</span>
         <h2 className="faqHeading">{title}</h2>
         <div className="faqList">

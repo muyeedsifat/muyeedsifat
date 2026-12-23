@@ -42,9 +42,9 @@ export function BlogPaginationJump({ page, totalPages, category, query }: BlogPa
 
   return (
     <div className="paginationWrap" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'nowrap' }}>
-      <span style={{ fontSize: '0.9rem', color: '#475569', whiteSpace: 'nowrap' }}>
+      <div style={{ fontSize: '0.9rem', color: '#475569', whiteSpace: 'nowrap', padding: '0 6px' }}>
         Page <strong>{page}</strong> of <strong>{totalPages}</strong>
-      </span>
+      </div>
 
       <form onSubmit={handleSubmit} style={{ position: 'relative', display: 'inline-block' }}>
         <input

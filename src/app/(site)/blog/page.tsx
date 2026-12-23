@@ -76,8 +76,8 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
         <BlogPaginationJump
           page={page}
           totalPages={totalPages}
-          category={selectedCategory}
-          query={searchQuery}
+          category={activeCategory}
+          query={rawQuery}
         />
 
         {page < totalPages ? (

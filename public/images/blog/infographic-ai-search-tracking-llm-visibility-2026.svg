@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" rx="20" fill="#111827"/>
+  <rect x="48" y="48" width="1104" height="579" rx="16" fill="#182235" stroke="#263248" stroke-width="2"/>
+  <rect x="80" y="84" width="180" height="32" rx="16" fill="#F97316" fill-opacity="0.16"/>
+  <text x="170" y="105" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#F97316" text-anchor="middle">DIGITAL MARKETING</text>
+  <text x="80" y="164" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="34" font-weight="800" fill="#FAF9F6">AI Search Tracking: How to Measure Brand Visibility in ...</text>
+  <line x1="80" y1="196" x2="220" y2="196" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="80" y="244" width="320" height="290" rx="14" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="124" cy="292" r="22" fill="#F97316"/>
+  <text x="124" y="299" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#111827" text-anchor="middle">01</text>
+  <text x="104" y="360" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#FAF9F6">Why Legacy Rank Tracking Falls Short for LLMs</text>
+  <text x="104" y="400" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" fill="#94A3B8">Foundation &amp; technical setup</text>
+
+  <rect x="440" y="244" width="320" height="290" rx="14" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="484" cy="292" r="22" fill="#F97316"/>
+  <text x="484" y="299" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#111827" text-anchor="middle">02</text>
+  <text x="464" y="360" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#FAF9F6">The Core Metrics of AI Search Tracking</text>
+  <text x="464" y="400" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" fill="#94A3B8">Execution &amp; optimization</text>
+
+  <rect x="800" y="244" width="320" height="290" rx="14" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="844" cy="292" r="22" fill="#F97316"/>
+  <text x="844" y="299" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="800" fill="#111827" text-anchor="middle">03</text>
+  <text x="824" y="360" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#FAF9F6">How to Build a Practical AI Search Tracking S...</text>
+  <text x="824" y="400" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" fill="#94A3B8">Measurement &amp; scaling</text>
+
+  <text x="80" y="592" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#94A3B8">Muyeed Sifat | AI SEO, Paid Media &amp; Growth Systems</text>
+</svg>

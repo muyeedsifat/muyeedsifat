@@ -74,13 +74,21 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
         )}
 
         <div className="paginationNumbers">
-          {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) =>
-            n === page ? (
-              <span className="active" key={n} aria-current="page">{n}</span>
-            ) : (
-              <Link key={n} href={buildPageUrl(n)}>{n}</Link>
-            )
-          )}
+          {(() => {
+            const maxVisible = 5;
+            let start = Math.max(1, page - Math.floor(maxVisible / 2));
+            const end = Math.min(totalPages, start + maxVisible - 1);
+            if (end - start + 1 < maxVisible) {
+              start = Math.max(1, end - maxVisible + 1);
+            }
+            return Array.from({ length: end - start + 1 }, (_, i) => start + i).map((n) =>
+              n === page ? (
+                <span className="active" key={n} aria-current="page">{n}</span>
+              ) : (
+                <Link key={n} href={buildPageUrl(n)}>{n}</Link>
+              )
+            );
+          })()}
         </div>
 
         {page < totalPages ? (

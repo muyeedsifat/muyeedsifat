@@ -492,18 +492,18 @@ export const services: ServiceData[] = [
         title: 'Google Business Profile Optimization',
         deliverables: [
           'Primary & secondary category alignment for maximum local relevance',
-          'Geo-relevant service descriptions, weekly GBP posts & photo optimization',
-          'Q&A seeding and review response frameworks'
+          'Complete services, products, attributes, and verified service-area setup',
+          'Q&A seeding and profile completeness matching buyer search intent'
         ]
       },
       {
         num: '02',
-        stage: 'Trust Signals',
-        title: 'Citations & NAP Consistency',
+        stage: 'Engagement',
+        title: 'GBP Post, Image & Review Management',
         deliverables: [
-          'Full Name, Address, Phone (NAP) audit across core and industry directories',
-          'Map citation & driving direction signal reinforcement',
-          'Local link building from regional chambers and community publications'
+          'Consistent weekly GBP posts highlighting seasonal offers and case wins',
+          'Geo-relevant job-site, storefront, and team photo uploads',
+          'Review velocity workflows and keyword-natural owner replies'
         ]
       },
       {
@@ -514,6 +514,26 @@ export const services: ServiceData[] = [
           'Unique city & service-area landing pages with real local project proof',
           'LocalBusiness, GeoCoordinates, and hasMap JSON-LD schema',
           'Voice-ready local FAQs for near-me and emergency queries'
+        ]
+      },
+      {
+        num: '04',
+        stage: 'Authority',
+        title: 'Local Citation With NAP Consistency',
+        deliverables: [
+          '100% Name, Address, Phone (NAP) alignment across Apple, Bing, Yelp & directories',
+          'Duplicate listing suppression and outdated citation cleanup',
+          'Industry-specific local directory and chamber placements'
+        ]
+      },
+      {
+        num: '05',
+        stage: 'Geo Signals',
+        title: 'Map Citation & Driving Direction',
+        deliverables: [
+          'Map embed, coordinate, and regional corridor relevance signals',
+          'Driving-direction and click-to-call conversion path optimization',
+          'Local landmark and service-radius reinforcement for Map Pack #1'
         ]
       }
     ]
@@ -841,8 +861,8 @@ export const services: ServiceData[] = [
     coreServices: [
       {
         num: '01',
-        stage: 'Tracking Setup',
-        title: 'Analytics, Search & Behavior Tracking',
+        stage: 'Measurement',
+        title: 'SEO Tracking',
         deliverables: [
           'Google Search Console & Bing Webmaster Tools verification and sitemap submission',
           'Google Analytics 4 (GA4) & Google Tag Manager (GTM) conversion event setup',
@@ -851,22 +871,52 @@ export const services: ServiceData[] = [
       },
       {
         num: '02',
-        stage: 'SEO Research',
-        title: 'Competitor, Keyword & Backlink Intelligence',
+        stage: 'Intelligence',
+        title: 'Competitor Analysis & Research',
         deliverables: [
-          'Competitor Analysis: Competitor keyword research, commercial page, blog post & backlink analysis',
+          'Competitor Analysis: Competitor keyword research, commercial page & blog post analysis',
           'High-intent commercial & informational keyword research mapped to search volume',
-          'Full backlink profile audit, toxic link review, and authority gap analysis'
+          'Backlink Profile Analysis: competitor link velocity, anchor distribution & authority gaps'
         ]
       },
       {
         num: '03',
-        stage: 'AI SEO Execution',
-        title: 'On-Page, Technical, Content Writing & Off-Page SEO',
+        stage: 'Content & UX',
+        title: 'On-Page SEO',
         deliverables: [
-          'On-Page & Technical SEO: Core Web Vitals, canonicals, schema graphs & internal linking',
-          'Content Writing: High-converting commercial pages & informational blog articles',
-          'Off-Page SEO: Digital PR, authoritative citations, and contextual link acquisition'
+          'Commercial Page & Informational Blog Content Writing aligned with buyer intent',
+          'H1/H2 hierarchy, meta titles/descriptions, internal linking & anchor optimization',
+          'Image alt text, scannable tables, and conversion-focused page layout'
+        ]
+      },
+      {
+        num: '04',
+        stage: 'Architecture',
+        title: 'Technical SEO',
+        deliverables: [
+          'Crawl budget optimization, canonical tags & faceted navigation cleanup',
+          'Core Web Vitals (LCP, INP, CLS) & mobile speed engineering',
+          'Dynamic XML/HTML sitemaps, robots.txt & clean URL structure'
+        ]
+      },
+      {
+        num: '05',
+        stage: 'Authority',
+        title: 'Off-Page SEO',
+        deliverables: [
+          'High-authority editorial backlink acquisition & digital PR outreach',
+          'Brand entity mentions across trusted industry directories and communities',
+          'Toxic link disavow review and natural anchor text governance'
+        ]
+      },
+      {
+        num: '06',
+        stage: 'AI Visibility',
+        title: 'Advance AEO & GEO',
+        deliverables: [
+          '45-word answer-first blocks & structured FAQs for featured snippets and voice search',
+          'Organization, Person, Service & FAQPage JSON-LD entity graphs',
+          'Citation optimization for Google AI Overviews, ChatGPT Search & Perplexity'
         ]
       }
     ]

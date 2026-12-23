@@ -900,11 +900,11 @@ export const services: ServiceData[] = [
         stage: 'Architecture',
         title: 'Technical SEO',
         deliverables: [
-          'Crawl budget & faceted navigation parameter control',
-          'Canonical tags & duplicate content resolution',
-          'Core Web Vitals (LCP, INP, CLS) & mobile speed fixes',
-          'Dynamic XML & HTML sitemap optimization',
-          'Clean URL architecture & robots.txt governance'
+          'Google Search Console Indexing Fix & crawl error cleanup',
+          'SEMrush & Screaming Frog Issue Fix (broken links, redirects, duplicates)',
+          'Canonical tags & faceted navigation parameter control',
+          'Core Web Vitals (LCP, INP, CLS) & mobile speed optimization',
+          'Dynamic XML & HTML sitemaps plus robots.txt governance'
         ]
       },
       {

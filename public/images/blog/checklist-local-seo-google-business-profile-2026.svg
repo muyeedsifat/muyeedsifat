@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" rx="20" fill="#111827"/>
+  <rect x="48" y="48" width="1104" height="579" rx="16" fill="#161F30" stroke="#263248" stroke-width="2"/>
+  <rect x="80" y="84" width="210" height="32" rx="16" fill="#F97316" fill-opacity="0.16"/>
+  <text x="185" y="105" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#F97316" text-anchor="middle">EXECUTION WORKFLOW</text>
+  <text x="80" y="164" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="32" font-weight="800" fill="#FAF9F6">Preventing Google Business Profile Suspensions and ...</text>
+  <line x1="80" y1="194" x2="220" y2="194" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+
+  <rect x="80" y="236" width="1040" height="92" rx="12" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="130" cy="282" r="20" fill="#F97316"/>
+  <text x="130" y="288" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800" fill="#111827" text-anchor="middle">1</text>
+  <text x="172" y="289" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#FAF9F6">Use Your Real-World Legal Brand Name</text>
+
+  <rect x="80" y="348" width="1040" height="92" rx="12" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="130" cy="394" r="20" fill="#F97316"/>
+  <text x="130" y="400" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800" fill="#111827" text-anchor="middle">2</text>
+  <text x="172" y="401" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#FAF9F6">Verify Service-Area vs. Storefront ...</text>
+
+  <rect x="80" y="460" width="1040" height="92" rx="12" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="130" cy="506" r="20" fill="#F97316"/>
+  <text x="130" y="512" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="800" fill="#111827" text-anchor="middle">3</text>
+  <text x="172" y="513" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="22" font-weight="700" fill="#FAF9F6">Document Verification Proof Ahead o...</text>
+
+  <text x="80" y="596" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="600" fill="#94A3B8">Muyeed Sifat | Implementation &amp; Growth Checklist</text>
+</svg>

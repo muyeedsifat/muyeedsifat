@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import { BlogPaginationJump } from '@/components/BlogPaginationJump';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
@@ -73,23 +73,12 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           <span className="paginationArrow disabled" aria-disabled="true">Prev</span>
         )}
 
-        <div className="paginationNumbers">
-          {(() => {
-            const maxVisible = 5;
-            let start = Math.max(1, page - Math.floor(maxVisible / 2));
-            const end = Math.min(totalPages, start + maxVisible - 1);
-            if (end - start + 1 < maxVisible) {
-              start = Math.max(1, end - maxVisible + 1);
-            }
-            return Array.from({ length: end - start + 1 }, (_, i) => start + i).map((n) =>
-              n === page ? (
-                <span className="active" key={n} aria-current="page">{n}</span>
-              ) : (
-                <Link key={n} href={buildPageUrl(n)}>{n}</Link>
-              )
-            );
-          })()}
-        </div>
+        <BlogPaginationJump
+          page={page}
+          totalPages={totalPages}
+          category={selectedCategory}
+          query={searchQuery}
+        />
 
         {page < totalPages ? (
           <Link href={buildPageUrl(page + 1)} className="paginationArrow" aria-label="Next page">

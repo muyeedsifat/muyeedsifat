@@ -63,6 +63,7 @@ export const locationsData: LocationPageData[] = [
     faqs: [
       { question: 'Do you work in US timezones (EST, CST, PST)?', answer: 'Yes. Live strategy calls, reporting walkthroughs, and WhatsApp communication are scheduled cleanly within US business hours.' },
       { question: 'Have you worked with US local service and industrial brands?', answer: 'Yes, including Hunt\'s Custom Cargo in Georgia, CA Garage Doors, County Asphalt, US Mobile Lab, and Elite Bath Solutions.' },
+      { question: 'Do you also optimize Google Merchant Center feeds and Performance Max for US brands?', answer: 'Yes. I audit Merchant Center feeds, apply Performance Max brand exclusions, and connect first-party CRM values so US ad budgets scale profitably.' },
       { question: 'Can you manage both Local SEO and Google Ads for US businesses?', answer: 'Yes. Combining Google Business Profile optimization with high-intent Search campaigns captures immediate calls while organic rankings compound.' },
       { question: 'How quickly do US campaigns show measurable lift?', answer: 'Google Ads waste reduction happens within 2 to 4 weeks, while Local SEO and AI SEO visibility gains typically compound across 60 to 120 days.' }
     ]

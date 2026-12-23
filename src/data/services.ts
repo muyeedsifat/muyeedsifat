@@ -468,6 +468,7 @@ export const services: ServiceData[] = [
       { question: 'How long does local SEO take to improve Google Maps rankings?', answer: 'Most businesses see measurable improvements in Map Pack visibility, calls, and direction requests within 30 to 90 days.' },
       { question: 'Do I need a physical storefront for local SEO?', answer: 'No. Service-area businesses such as plumbers, mobile labs, and contractors can rank strongly using verified service-area GBP settings.' },
       { question: 'How do you connect my Google Business Profile to my website?', answer: 'Through matching NAP details, LocalBusiness schema with hasMap and sameAs properties, and dedicated location landing pages.' },
+      { question: 'Do you handle Google Business Profile suspension recovery and spam fighting?', answer: 'Yes. I help resolve disabled or suspended GBP listings with clean compliance documentation and report spammy keyword-stuffed competitor listings.' },
       { question: 'Can local SEO help with voice search and AI Maps?', answer: 'Yes. Structured local FAQs and clean entity signals help voice assistants and AI summaries recommend your business.' }
     ],
     primary: false,

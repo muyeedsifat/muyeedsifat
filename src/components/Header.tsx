@@ -8,14 +8,19 @@ import { WhatsAppActionButton } from '@/components/WhatsAppActionButton';
 
 const primaryServices = [
   ['AI SEO', '/services/ai-seo'],
-  ['Google Ads', '/services/google-ads'],
-  ['Meta Ads', '/services/meta-ads']
+  ['PPC Marketing', '/services/ppc-marketing'],
+  ['Social Media Management', '/services/social-media-management']
 ] as const;
 
 const aiSeoSubServices = [
-  ['Local SEO', '/services/local-seo'],
-  ['Technical SEO', '/services/technical-seo'],
-  ['SEO & AI Audit', '/services/seo-audit']
+  ['Website SEO', '/services/website-seo'],
+  ['Local SEO', '/services/local-seo']
+] as const;
+
+const ppcSubServices = [
+  ['Google Ads', '/services/google-ads'],
+  ['Meta Ads', '/services/meta-ads'],
+  ['TikTok Ads', '/services/tiktok-ads']
 ] as const;
 
 const industryLinks = [
@@ -40,10 +45,11 @@ const locationLinks = [
 export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isAiSubOpen, setIsAiSubOpen] = useState(false);
+  const [isPpcSubOpen, setIsPpcSubOpen] = useState(false);
   const [isIndustriesOpen, setIsIndustriesOpen] = useState(false);
   const [isLocationsOpen, setIsLocationsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [mobileView, setMobileView] = useState<'main' | 'services' | 'ai-seo' | 'industries' | 'locations'>('main');
+  const [mobileView, setMobileView] = useState<'main' | 'services' | 'ai-seo' | 'ppc' | 'industries' | 'locations'>('main');
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const industriesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const locationsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -53,6 +59,7 @@ export function Header() {
   useEffect(() => {
     setIsOpen(false);
     setIsAiSubOpen(false);
+    setIsPpcSubOpen(false);
     setIsIndustriesOpen(false);
     setIsLocationsOpen(false);
     setMobileOpen(false);
@@ -116,12 +123,12 @@ export function Header() {
             </Link>
             <div className="dropdownMenu">
               {primaryServices.map(([label, href]) =>
-                href === '/services/ai-seo' ? (
+                href === '/services/ai-seo' || href === '/services/ppc-marketing' ? (
                   <div
                     key={href}
                     style={{ position: 'relative' }}
-                    onMouseEnter={() => setIsAiSubOpen(true)}
-                    onMouseLeave={() => setIsAiSubOpen(false)}
+                    onMouseEnter={() => (href === '/services/ai-seo' ? setIsAiSubOpen(true) : setIsPpcSubOpen(true))}
+                    onMouseLeave={() => (href === '/services/ai-seo' ? setIsAiSubOpen(false) : setIsPpcSubOpen(false))}
                   >
                     <Link
                       href={href}
@@ -143,7 +150,7 @@ export function Header() {
                         <polyline points="9 18 15 12 9 6" />
                       </svg>
                     </Link>
-                    {isAiSubOpen && (
+                    {((href === '/services/ai-seo' && isAiSubOpen) || (href === '/services/ppc-marketing' && isPpcSubOpen)) && (
                       <div
                         className="dropdownMenu"
                         style={{
@@ -158,7 +165,7 @@ export function Header() {
                           minWidth: 190
                         }}
                       >
-                        {aiSeoSubServices.map(([subLabel, subHref]) => (
+                        {(href === '/services/ai-seo' ? aiSeoSubServices : ppcSubServices).map(([subLabel, subHref]) => (
                           <Link key={subHref} href={subHref} onClick={handleItemClick}>
                             {subLabel}
                           </Link>
@@ -400,15 +407,50 @@ export function Header() {
                       <polyline points="9 18 15 12 9 6" />
                     </svg>
                   </button>
-                  <Link href="/services/google-ads" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
-                    Google Ads
-                  </Link>
-                  <Link href="/services/meta-ads" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
-                    Meta Ads
+                  <button
+                    type="button"
+                    className="mobileDrillBtn"
+                    onClick={() => setMobileView('ppc')}
+                  >
+                    <span>PPC Marketing</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                  <Link href="/services/social-media-management" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
+                    Social Media Management
                   </Link>
                   <Link href="/services/wordpress-development" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
                     WordPress Development
                   </Link>
+                </div>
+              )}
+
+              {mobileView === 'ppc' && (
+                <div className="mobileMenuList">
+                  <button
+                    type="button"
+                    className="mobileBackBtn"
+                    onClick={() => setMobileView('services')}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="15 18 9 12 15 6" />
+                    </svg>
+                    <span>Back to Services</span>
+                  </button>
+                  <Link href="/services/ppc-marketing" className="mobileNavItem mobileOverviewLink" onClick={() => setMobileOpen(false)}>
+                    PPC Marketing Overview
+                  </Link>
+                  {ppcSubServices.map(([subLabel, subHref]) => (
+                    <Link
+                      key={subHref}
+                      href={subHref}
+                      className="mobileNavItem"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {subLabel}
+                    </Link>
+                  ))}
                 </div>
               )}
 

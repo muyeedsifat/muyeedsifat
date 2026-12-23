@@ -749,6 +749,379 @@ export const services: ServiceData[] = [
         ]
       }
     ]
+  },
+  {
+    slug: 'website-seo',
+    name: 'Website SEO',
+    eyebrow: 'Tracking • Research • AI SEO',
+    title: 'Website SEO: Tracking, Research, On-Page, Technical & Off-Page',
+    description:
+      'Complete website SEO uniting analytics tracking setup, deep competitor and keyword research, on-page and technical SEO, commercial and blog content writing, and off-page authority.',
+    cta: 'Optimize My Website SEO',
+    metaTitle: 'Website SEO Services | Tracking, Research & AI SEO | Muyeed',
+    metaDescription: 'Scale organic rankings with Website SEO covering tracking setup, competitor research, on-page, technical & off-page SEO. Book an audit!',
+    packages: [
+      {
+        label: 'Foundation',
+        name: 'Tracking & SEO Research',
+        description: 'Full analytics setup plus competitor keyword, commercial page, blog, and backlink analysis.',
+        features: [
+          'GSC, GA4, GTM, Bing Webmaster & Clarity setup',
+          'Competitor keyword, commercial & blog gap audit',
+          'Backlink profile & anchor text analysis',
+          'Prioritized keyword & content roadmap'
+        ]
+      },
+      {
+        label: 'Ongoing',
+        name: 'Full Website AI SEO',
+        description: 'End-to-end on-page, technical SEO, commercial & blog content writing, and off-page growth.',
+        featured: true,
+        features: [
+          'On-page & technical SEO (speed, schema, crawl)',
+          'Commercial page & informational blog writing',
+          'Off-page SEO & authority link building',
+          'Monthly GSC, GA4 & AI citation reporting'
+        ]
+      },
+      {
+        label: 'Flexible',
+        name: 'Custom Website SEO',
+        description: 'Tailored scope combining tracking, technical fixes, content sprints, or link acquisition.',
+        features: [
+          'Custom technical & content deliverables',
+          'Platform support (WordPress, Shopify, Webflow)',
+          'Dedicated weekly progress walkthroughs'
+        ]
+      }
+    ],
+    audiences: [
+      'Businesses needing clean GSC, GA4, GTM, Bing Webmaster & Clarity tracking',
+      'Brands outranked by competitors on commercial and blog keywords',
+      'Sites needing unified on-page, technical, content, and off-page SEO'
+    ],
+    reasons: [
+      {
+        title: 'Clean Measurement First',
+        description: 'Every campaign starts with verified Google Search Console, GA4, Tag Manager, Bing Webmaster, and Microsoft Clarity tracking.'
+      },
+      {
+        title: 'Deep Competitor Intelligence',
+        description: 'We reverse-engineer competitor keywords, commercial money pages, blog clusters, and backlink profiles before writing a single word.'
+      },
+      {
+        title: 'Full-Stack AI SEO Execution',
+        description: 'On-page optimization, technical SEO, commercial and informational content writing, and off-page authority work together under one roof.'
+      }
+    ],
+    projects: [
+      { title: "Hunt's Custom Cargo AI SEO & GEO", description: '1,200+ Top 10 rankings, 12.6K clicks, and Google AI Overview citations.' },
+      { title: 'Tennis Equipment E-Commerce SEO', description: '$91.2K in tracked sales and 1,000%+ organic click growth.' }
+    ],
+    articles: ['generative-engine-optimization-guide-2026', 'aeo-vs-geo-vs-seo', 'ecommerce-faceted-navigation-seo-2026'],
+    faqs: [
+      {
+        question: 'What is included in the Tracking Setup?',
+        answer: 'Full configuration and verification of Google Search Console, Google Analytics 4 (GA4), Google Tag Manager, Bing Webmaster Tools, and Microsoft Clarity.'
+      },
+      {
+        question: 'How does your SEO Research & Competitor Analysis work?',
+        answer: 'I audit competitor keyword rankings, top commercial landing pages, informational blog clusters, and backlink profiles to uncover high-intent gaps.'
+      },
+      {
+        question: 'Do you handle both Commercial Page and Blog Content Writing?',
+        answer: 'Yes. I write conversion-focused copy for commercial service/product pages as well as 1,000+ word informational blog posts built for SEO, AEO, and GEO.'
+      },
+      {
+        question: 'Does Website SEO include On-Page, Technical, and Off-Page SEO?',
+        answer: 'Yes. Technical crawlability, Core Web Vitals, schema markup, internal linking, and off-page authority building are all integrated.'
+      }
+    ],
+    primary: false,
+    coreServices: [
+      {
+        num: '01',
+        stage: 'Tracking Setup',
+        title: 'Analytics, Search & Behavior Tracking',
+        deliverables: [
+          'Google Search Console & Bing Webmaster Tools verification and sitemap submission',
+          'Google Analytics 4 (GA4) & Google Tag Manager (GTM) conversion event setup',
+          'Microsoft Clarity heatmaps and session recording integration'
+        ]
+      },
+      {
+        num: '02',
+        stage: 'SEO Research',
+        title: 'Competitor, Keyword & Backlink Intelligence',
+        deliverables: [
+          'Competitor Analysis: Competitor keyword research, commercial page, blog post & backlink analysis',
+          'High-intent commercial & informational keyword research mapped to search volume',
+          'Full backlink profile audit, toxic link review, and authority gap analysis'
+        ]
+      },
+      {
+        num: '03',
+        stage: 'AI SEO Execution',
+        title: 'On-Page, Technical, Content Writing & Off-Page SEO',
+        deliverables: [
+          'On-Page & Technical SEO: Core Web Vitals, canonicals, schema graphs & internal linking',
+          'Content Writing: High-converting commercial pages & informational blog articles',
+          'Off-Page SEO: Digital PR, authoritative citations, and contextual link acquisition'
+        ]
+      }
+    ]
+  },
+  {
+    slug: 'ppc-marketing',
+    name: 'PPC Marketing',
+    eyebrow: 'Google Ads • Meta Ads • TikTok Ads',
+    title: 'PPC Marketing Across Google, Meta & TikTok Ads',
+    description:
+      'Capture high-intent search demand and scale paid social acquisition across Google Ads, Meta Ads, and TikTok Ads with clean conversion tracking and creative testing.',
+    cta: 'Scale Paid Acquisition',
+    metaTitle: 'PPC Marketing Services | Google, Meta & TikTok Ads | Muyeed',
+    metaDescription: 'Scale profitable pipeline with PPC Marketing across Google Ads, Meta Ads & TikTok Ads built on clean tracking. Book a free PPC audit!',
+    packages: [
+      {
+        label: 'One-Time',
+        name: 'PPC Account & Funnel Audit',
+        description: 'Deep audit of wasted ad spend, tracking accuracy, bidding, and landing page conversion leaks.',
+        features: [
+          'Search term & placement waste analysis',
+          'GTM, GA4, Meta CAPI & TikTok Pixel check',
+          'Creative & landing page conversion review'
+        ]
+      },
+      {
+        label: 'Ongoing',
+        name: 'Multi-Channel PPC Growth',
+        description: 'Full-funnel management across Google Search, Meta Ads, and TikTok Ads.',
+        featured: true,
+        features: [
+          'Weekly bid, negative keyword & budget tuning',
+          'Structured creative & hook testing sprints',
+          'Value-based bidding & CRM revenue attribution'
+        ]
+      },
+      {
+        label: 'Flexible',
+        name: 'Custom Paid Media',
+        description: 'Launch or scale a single ad channel alongside landing page optimization.',
+        features: [
+          'Channel-specific campaign architecture',
+          'Custom landing page speed & copy alignment',
+          'Transparent weekly ROAS & CPA reporting'
+        ]
+      }
+    ],
+    audiences: [
+      'Businesses tired of paying for low-intent clicks and junk leads',
+      'E-commerce brands scaling across Google Shopping, Meta, and TikTok',
+      'Service companies needing immediate inbound calls and qualified pipeline'
+    ],
+    reasons: [
+      {
+        title: 'Intent Meets Creative',
+        description: 'Google Ads captures active buyers while Meta Ads and TikTok Ads generate scalable demand with disciplined creative testing.'
+      },
+      {
+        title: 'Clean Tracking & Attribution',
+        description: 'Every dollar is tied to real CRM leads, phone calls, and checkout revenue rather than vanity clicks.'
+      },
+      {
+        title: 'Landing Page Alignment',
+        description: 'Fast, message-matched landing pages ensure paid clicks convert into booked calls and orders.'
+      }
+    ],
+    projects: [
+      { title: 'Google Ads Search Restructure', description: '38% lower cost per acquisition with tighter intent and negative keywords.' },
+      { title: 'Meta Ads Creative Testing Funnel', description: '3.4x ROAS achieved through modular hook testing and retargeting.' }
+    ],
+    articles: ['google-ads-value-based-bidding-2026', 'pmax-vs-search-campaigns-google-ads-2026', 'meta-ads-creative-testing-framework-2026'],
+    faqs: [
+      {
+        question: 'Which PPC channels do you manage?',
+        answer: 'I manage Google Ads (Search, Shopping, Performance Max), Meta Ads (Facebook & Instagram), and TikTok Ads.'
+      },
+      {
+        question: 'Should I start with Google Ads, Meta Ads, or TikTok Ads?',
+        answer: 'If buyers already search for your service, start with Google Ads. If you have a visual product or offer that benefits from discovery, pair Meta Ads and TikTok Ads.'
+      },
+      {
+        question: 'Do you set up conversion tracking before launching?',
+        answer: 'Yes. Enhanced Conversions, GA4, Meta Pixel/CAPI, and TikTok Events API are verified before scaling spend.'
+      }
+    ],
+    primary: true,
+    coreServices: [
+      { num: '01', stage: 'Search Intent', title: 'Google Ads Management', deliverables: ['Exact & Phrase high-intent Search', 'Negative keyword sculpting & Value Bidding', 'Search vs. Performance Max governance'], href: '/services/google-ads', ctaLabel: 'Explore Google Ads' },
+      { num: '02', stage: 'Paid Social', title: 'Meta Ads Management', deliverables: ['Creative hook & format testing sprints', 'Advantage+ & broad scaling', 'Warm retargeting & CAPI tracking'], href: '/services/meta-ads', ctaLabel: 'Explore Meta Ads' },
+      { num: '03', stage: 'Short-Form Video', title: 'TikTok Ads Management', deliverables: ['Spark Ads & native UGC creative testing', 'TikTok Pixel & Events API setup', 'High-velocity hook iteration for lower CPA'], href: '/services/tiktok-ads', ctaLabel: 'Explore TikTok Ads' }
+    ]
+  },
+  {
+    slug: 'tiktok-ads',
+    name: 'TikTok Ads',
+    eyebrow: 'Short-Form Paid Social',
+    title: 'TikTok Ads Management & Creative Testing',
+    description:
+      'Turn short-form video attention into measurable conversions with TikTok Ads, Spark Ads, native UGC hooks, and clean TikTok Pixel / Events API tracking.',
+    cta: 'Launch TikTok Ads',
+    metaTitle: 'TikTok Ads Management & Creative Testing | Muyeed Sifat',
+    metaDescription: 'Scale e-commerce and lead gen with TikTok Ads creative testing, Spark Ads & Events API tracking for lower CPA. Book your free ad audit!',
+    packages: [
+      {
+        label: 'Setup',
+        name: 'TikTok Ads Launch Sprint',
+        description: 'Account structure, Pixel/Events API tracking, and initial 3-second hook testing matrix.',
+        features: [
+          'TikTok Pixel & Events API verification',
+          'Initial Spark Ads & In-Feed campaign setup',
+          'Creative brief for 4 modular UGC hooks'
+        ]
+      },
+      {
+        label: 'Ongoing',
+        name: 'Monthly TikTok Scaling',
+        description: 'Continuous creative rotation, audience expansion, and CPA/ROAS optimization.',
+        featured: true,
+        features: [
+          'Bi-weekly hook & creative fatigue refreshes',
+          'Broad & lookalike scaling governance',
+          'Cross-channel retargeting alignment'
+        ]
+      },
+      {
+        label: 'Flexible',
+        name: 'TikTok + Meta Bundle',
+        description: 'Repurpose winning short-form video creatives across both TikTok and Instagram Reels.',
+        features: [
+          'Unified short-form creative testing',
+          'Side-by-side ROAS & CPA reporting',
+          'Landing page mobile speed optimization'
+        ]
+      }
+    ],
+    audiences: [
+      'DTC e-commerce brands with visual, demonstrable products',
+      'Consumer apps and local brands targeting younger mobile buyers',
+      'Advertisers looking to diversify beyond rising Meta Ads CPMs'
+    ],
+    reasons: [
+      {
+        title: 'Hook-First Creative Discipline',
+        description: 'TikTok rewards native storytelling and strong first-2-second visual hooks rather than polished studio commercials.'
+      },
+      {
+        title: 'Fast Fatigue Prevention',
+        description: 'Modular video editing lets you swap opening hooks without reshooting entire videos every two weeks.'
+      },
+      {
+        title: 'Accurate Conversion Signals',
+        description: 'Clean TikTok Pixel and server-side Events API tracking feed the algorithm real purchase and lead events.'
+      }
+    ],
+    projects: [
+      { title: 'Meta & Short-Form Creative Funnel', description: '3.4x ROAS driven by structured short-form hook testing and retargeting.' }
+    ],
+    articles: ['meta-ads-creative-testing-framework-2026', 'meta-ads-audience-testing-framework'],
+    faqs: [
+      {
+        question: 'What kind of creative works best on TikTok Ads?',
+        answer: 'Native, fast-paced UGC videos, founder explainers, before/after demos, and Spark Ads that feel organic to the For You feed.'
+      },
+      {
+        question: 'Can we reuse TikTok creatives on Instagram Reels?',
+        answer: 'Yes. Testing short-form hooks on TikTok and deploying winners to Meta Reels maximizes return on every video shoot.'
+      },
+      {
+        question: 'What budget is needed to test TikTok Ads?',
+        answer: 'Most brands see clear creative learning signals starting at $1,000 to $2,500 per month in ad spend.'
+      }
+    ],
+    primary: false
+  },
+  {
+    slug: 'social-media-management',
+    name: 'Social Media Management',
+    eyebrow: 'Organic Social • Multi-Platform',
+    title: 'Organic Social Media Management Across 6 Platforms',
+    description:
+      'Build consistent brand authority and organic community demand with strategic posting across Meta (Facebook & Instagram), LinkedIn, TikTok, YouTube, Reddit, and Quora.',
+    cta: 'Grow Organic Social',
+    metaTitle: 'Social Media Management | Meta, LinkedIn, Reddit & More | Muyeed',
+    metaDescription: 'Build brand trust with organic Social Media Management across Meta, LinkedIn, TikTok, YouTube, Reddit & Quora. Book your strategy call!',
+    packages: [
+      {
+        label: 'Starter',
+        name: 'Core Authority Presence',
+        description: 'Consistent weekly publishing across your top 2 to 3 highest-ROI platforms.',
+        features: [
+          'Content calendar & brand voice alignment',
+          'LinkedIn & Meta (Facebook/Instagram) posting',
+          'Monthly reach & engagement reporting'
+        ]
+      },
+      {
+        label: 'Full-Stack',
+        name: '6-Platform Organic Growth',
+        description: 'Full organic coverage across Meta, LinkedIn, TikTok, YouTube, Reddit, and Quora.',
+        featured: true,
+        features: [
+          'Meta, LinkedIn, TikTok & YouTube Shorts/Video',
+          'Authentic Reddit & Quora community answers',
+          'Cross-web brand signals supporting AI SEO'
+        ]
+      },
+      {
+        label: 'Flexible',
+        name: 'Custom Social & Community',
+        description: 'Tailored posting cadence focused on B2B LinkedIn, Reddit/Quora, or short-form video.',
+        features: [
+          'Platform-native formatting & copywriting',
+          'Repurposing blog & case study insights',
+          'Profile & bio conversion optimization'
+        ]
+      }
+    ],
+    audiences: [
+      'Founders and B2B brands building authority on LinkedIn and YouTube',
+      'Brands wanting authentic, non-spammy visibility on Reddit and Quora',
+      'Companies strengthening off-site brand mentions for AI Overviews & GEO'
+    ],
+    reasons: [
+      {
+        title: 'Platform-Native Storytelling',
+        description: 'Each platform gets tailored formatting—insightful carousels on LinkedIn, short clips on TikTok/YouTube, and helpful answers on Reddit/Quora.'
+      },
+      {
+        title: 'Fuels AI SEO & GEO Citations',
+        description: 'Active brand presence on Reddit, Quora, YouTube, and LinkedIn reinforces the exact off-site consensus signals AI engines look for.'
+      },
+      {
+        title: 'Consistent Without Generic Fluff',
+        description: 'Posts are built from your real case studies, client questions, and industry updates rather than empty motivational quotes.'
+      }
+    ],
+    projects: [
+      { title: "Hunt's Custom Cargo Authority Growth", description: 'Cross-web brand signals supporting 1,200+ Top 10 rankings and AI Overviews.' }
+    ],
+    articles: ['generative-engine-optimization-guide-2026', 'zero-click-seo-strategy-2026'],
+    faqs: [
+      {
+        question: 'Which platforms are included in Social Media Management?',
+        answer: 'Organic posting and community engagement across Meta (Facebook & Instagram), LinkedIn, TikTok, YouTube, Reddit, and Quora.'
+      },
+      {
+        question: 'How do you handle Reddit and Quora without getting flagged as spam?',
+        answer: 'By contributing genuinely helpful, experience-backed answers to real user questions in relevant communities rather than dropping promotional links.'
+      },
+      {
+        question: 'Does organic social media help with SEO and AI search?',
+        answer: 'Yes. Consistent brand mentions and discussions across Reddit, Quora, YouTube, and LinkedIn strengthen entity trust in Google AI Overviews and ChatGPT.'
+      }
+    ],
+    primary: true
   }
 ];
 

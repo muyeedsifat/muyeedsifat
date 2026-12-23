@@ -902,7 +902,7 @@ export const services: ServiceData[] = [
         deliverables: [
           'Google Search Console Indexing Fix & crawl error cleanup',
           'SEMrush & Screaming Frog Issue Fix (broken links, redirects, duplicates)',
-          'Canonical tags & faceted navigation parameter control',
+          'Canonical tags, schema markup implementation & faceted crawl control',
           'Core Web Vitals (LCP, INP, CLS) & mobile speed optimization',
           'Dynamic XML & HTML sitemaps plus robots.txt governance'
         ]

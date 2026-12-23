@@ -1093,6 +1093,7 @@ export const services: ServiceData[] = [
         question: 'What kind of creative works best on TikTok Ads?',
         answer: 'Native, fast-paced UGC videos, founder explainers, before/after demos, and Spark Ads that feel organic to the For You feed.'
       },
+      { question: 'Do you manage TikTok Spark Codes and creator whitelisting?', answer: 'Yes. I handle Spark Code authorization and native UGC whitelisting so ads retain organic social proof and earn lower CPMs.' },
       {
         question: 'Can we reuse TikTok creatives on Instagram Reels?',
         answer: 'Yes. Testing short-form hooks on TikTok and deploying winners to Meta Reels maximizes return on every video shoot.'

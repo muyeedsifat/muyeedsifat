@@ -215,6 +215,7 @@ export const industriesData: IndustryPageData[] = [
     ],
     primaryService: { label: 'B2B AI SEO & GEO Strategy', href: '/services/ai-seo' },
     faqs: [
+      { question: 'How do you target technical procurement buyers in manufacturing SEO?', answer: 'I build capability pages around [Process] + [Material] + [Certification] queries with spec tables and frictionless RFQ or CAD-upload conversion paths.' },
       {
         question: 'Can direct manufacturers outrank large B2B directories?',
         answer: 'Yes. By publishing granular technical specs, structured schema, and authoritative procurement guides, manufacturers regularly overtake generic aggregators.'
@@ -267,6 +268,7 @@ export const industriesData: IndustryPageData[] = [
     ],
     primaryService: { label: 'WordPress & Legal SEO Growth', href: '/services/wordpress-development' },
     faqs: [
+      { question: 'Do your law firm SEO pages follow legal advertising ethics and E-E-A-T?', answer: 'Yes. Content avoids prohibited outcome guarantees, highlights verified attorney credentials, and implements LegalService and Attorney JSON-LD schema.' },
       {
         question: 'Can smaller law firms compete against big national legal directories?',
         answer: 'Yes. Focusing on specific practice areas and local city intent lets boutique firms win #1 local rankings and qualified retainers.'
@@ -372,6 +374,7 @@ export const industriesData: IndustryPageData[] = [
     ],
     primaryService: { label: 'Google Ads & B2B Search Strategy', href: '/services/google-ads' },
     faqs: [
+      { question: 'Why focus on BOFU comparison and alternatives pages for B2B SaaS?', answer: 'Bottom-of-funnel comparison, integration, and [Competitor] alternatives pages capture buyers ready to book demos and drive measurable SQL pipeline.' },
       {
         question: 'How do b2b saas seo services adapt to zero-click AI search?',
         answer: 'We shift focus toward bottom-of-funnel comparison queries, structured tables, and entity signals that win citations inside ChatGPT and Google AI Overviews.'

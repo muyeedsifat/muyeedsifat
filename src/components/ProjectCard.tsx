@@ -61,6 +61,7 @@ export function ProjectCard({
     : (typeof proofCount === 'number' && proofCount > 0 ? proofCount : allScreenshots.length);
 
   const totalSlides = allScreenshots.length;
+  const viewerRef = useRef<HTMLDivElement | null>(null);
   const filmstripRef = useRef<HTMLDivElement | null>(null);
   const lastWheelRef = useRef<number>(0);
 
@@ -83,12 +84,17 @@ export function ProjectCard({
     }
   }, [activeSlide, isOpen]);
 
-  // Wheel over large image or thumbnail strip changes active slide & slides filmstrip
-  const handleGalleryWheel = useCallback(
-    (e: React.WheelEvent) => {
-      if (totalSlides <= 1) return;
+  // Native non-passive wheel listeners:
+  // - Large image: changes active proof slide 1-by-1
+  // - Thumbnail strip: scrolls ONLY the thumbnail strip horizontally
+  useEffect(() => {
+    if (!isOpen || totalSlides <= 1) return;
+    const viewerEl = viewerRef.current;
+    const stripEl = filmstripRef.current;
+
+    const onViewerWheel = (e: WheelEvent) => {
       const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      if (Math.abs(delta) < 4) return;
+      if (Math.abs(delta) < 3) return;
       e.preventDefault();
       e.stopPropagation();
       const now = Date.now();
@@ -96,9 +102,24 @@ export function ProjectCard({
       lastWheelRef.current = now;
       if (delta > 0) handleNextSlide();
       else handlePrevSlide();
-    },
-    [totalSlides, handleNextSlide, handlePrevSlide]
-  );
+    };
+
+    const onStripWheel = (e: WheelEvent) => {
+      if (!stripEl) return;
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 2) return;
+      e.preventDefault();
+      e.stopPropagation();
+      stripEl.scrollLeft += delta;
+    };
+
+    if (viewerEl) viewerEl.addEventListener('wheel', onViewerWheel, { passive: false });
+    if (stripEl) stripEl.addEventListener('wheel', onStripWheel, { passive: false });
+    return () => {
+      if (viewerEl) viewerEl.removeEventListener('wheel', onViewerWheel);
+      if (stripEl) stripEl.removeEventListener('wheel', onStripWheel);
+    };
+  }, [isOpen, totalSlides, handleNextSlide, handlePrevSlide]);
 
   const handlePrevLightbox = useCallback(() => {
     if (totalSlides <= 1) return;
@@ -113,8 +134,10 @@ export function ProjectCard({
   // Keyboard navigation for carousel & lightbox
   useEffect(() => {
     if (isOpen || lightboxIndex !== null) {
-      const original = window.getComputedStyle(document.body).overflow;
+      const originalBody = window.getComputedStyle(document.body).overflow;
+      const originalHtml = window.getComputedStyle(document.documentElement).overflow;
       document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
 
       const onKeyDown = (e: KeyboardEvent) => {
         if (e.key === 'Escape') {
@@ -140,7 +163,8 @@ export function ProjectCard({
 
       window.addEventListener('keydown', onKeyDown);
       return () => {
-        document.body.style.overflow = original;
+        document.body.style.overflow = originalBody;
+        document.documentElement.style.overflow = originalHtml;
         window.removeEventListener('keydown', onKeyDown);
       };
     }
@@ -419,11 +443,6 @@ export function ProjectCard({
                   )}
                 </div>
 
-                {result && (
-                  <div className="modalResultBox" style={{ marginTop: 'auto' }}>
-                    <strong>Key Measurable Result:</strong> {result}
-                  </div>
-                )}
               </div>
 
               <div className="openBookCenterSpine" aria-hidden="true" />
@@ -443,7 +462,7 @@ export function ProjectCard({
                       <span className="modalProofHint">Scroll or click to browse</span>
                     </div>
 
-                    <div className="modalCarouselViewer" onWheel={handleGalleryWheel}>
+                    <div ref={viewerRef} className="modalCarouselViewer">
                   {/* Sequence Counter Pill */}
                   <div className="carouselCounterPill">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -566,7 +585,6 @@ export function ProjectCard({
                   <div
                     ref={filmstripRef}
                     className="carouselFilmstrip"
-                    onWheel={handleGalleryWheel}
                   >
                     {allScreenshots.map((item, idx) => (
                       <div

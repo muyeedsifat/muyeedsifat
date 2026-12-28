@@ -355,11 +355,6 @@ export function ProjectCard({
                   Full Page
                 </Link>
               )}
-              {totalSlides > 0 && (
-                <span style={{ fontSize: '0.74rem', color: 'var(--muted, #626262)', fontWeight: 600 }}>
-                  {totalSlides} {totalSlides === 1 ? 'Proof' : 'Proofs'}
-                </span>
-              )}
             </div>
           </div>
         </div>

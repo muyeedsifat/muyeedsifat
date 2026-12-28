@@ -6170,3 +6170,22 @@ html[data-theme="dark"] [role="dialog"] strong {
 .bookSpreadGrid {
   gap: 20px !important;
 }
+
+
+/* ============================================================================
+   V17 Larger Right-Side Proof Gallery in Project Book Pop-Up
+   ============================================================================ */
+@media (min-width: 981px) {
+  .projectModalContainer {
+    max-width: 1220px !important;
+    width: min(1220px, 96vw) !important;
+  }
+  .projectModalBookSpread {
+    grid-template-columns: minmax(0, 0.72fr) 18px minmax(0, 1.28fr) !important;
+  }
+  .projectModalBookRight .modalCarouselViewer {
+    max-height: 385px !important;
+    min-height: 345px !important;
+    height: 370px !important;
+  }
+}

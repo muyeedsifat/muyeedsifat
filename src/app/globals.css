@@ -5990,3 +5990,57 @@ html[data-theme="dark"] [role="dialog"] strong {
     padding-right: 16px;
   }
 }
+
+
+/* ============================================================================
+   V12 Project Popup Modal: Dark/Dim Contrast, Book-Inspired Frame & Scroll Fix
+   ============================================================================ */
+.projectModalContainer {
+  background: var(--book-paper, var(--surface)) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.36) !important;
+}
+.modalTitleText,
+.modalClientText,
+.modalTimelineText,
+.modalMetricLabel,
+.carouselCaptionBar,
+.modalSectionTitle,
+.projectModalContainer h2,
+.projectModalContainer h3,
+.projectModalContainer p,
+.projectModalContainer li,
+.projectModalContainer strong {
+  color: var(--ink) !important;
+}
+.modalClientText,
+.modalTimelineText,
+.modalMetricLabel,
+.projectModalContainer p,
+.projectModalContainer li {
+  color: var(--muted) !important;
+}
+.modalBentoBar,
+.carouselCaptionBar {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+.modalCloseBtn {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+}
+.modalCloseBtn:hover {
+  border-color: #F97316 !important;
+  color: #F97316 !important;
+}
+
+/* Fix mouse wheel scrolling over thumbnails by wrapping cleanly */
+.carouselThumbStrip,
+.thumbnailStrip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  gap: 8px !important;
+}

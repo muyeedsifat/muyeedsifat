@@ -126,45 +126,64 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
   useEffect(() => {
     if (mode !== 'book' || !measureRef.current) return;
     const box = measureRef.current;
-    const maxH = 490; // Safe height inside 620px spread minus padding & page number footer
 
-    const pages: string[] = [];
-    let currentBlocks: string[] = [];
+    const paginate = () => {
+      const liveClip = shellRef.current?.querySelector('.openBookBodyClip') as HTMLElement | null;
+      const clipW = liveClip && liveClip.clientWidth > 200 ? liveClip.clientWidth : 410;
+      const clipH = liveClip && liveClip.clientHeight > 250 ? liveClip.clientHeight : 532;
+      const maxH = clipH - 4;
 
-    for (let i = 0; i < granularBlocks.length; i++) {
-      const blk = granularBlocks[i];
-      const candidate = [...currentBlocks, blk].join('\n');
-      box.innerHTML = candidate;
+      box.style.width = `${clipW}px`;
 
-      // Force explicit height constraint check on images
-      const imgs = box.querySelectorAll('img');
-      imgs.forEach((im) => {
-        im.style.maxHeight = '195px';
-        im.style.width = 'auto';
-        im.style.maxWidth = '100%';
-      });
+      const pages: string[] = [];
+      let currentBlocks: string[] = [];
 
-      if (currentBlocks.length > 0 && box.scrollHeight > maxH) {
-        // Avoid orphaning a heading as the last element of a page
-        const last = currentBlocks[currentBlocks.length - 1];
-        if (/^<h[1-6]/i.test(last) && currentBlocks.length > 1) {
-          const popped = currentBlocks.pop()!;
-          pages.push(currentBlocks.join('\n'));
-          currentBlocks = [popped, blk];
+      for (let i = 0; i < granularBlocks.length; i++) {
+        const blk = granularBlocks[i];
+        const candidate = [...currentBlocks, blk].join('\n');
+        box.innerHTML = candidate;
+
+        // Force explicit height constraint check on images matching .openBookBodyClip
+        const imgs = box.querySelectorAll('img');
+        imgs.forEach((im) => {
+          im.style.maxHeight = '195px';
+          im.style.width = 'auto';
+          im.style.maxWidth = '100%';
+          if (!im.complete || im.naturalHeight === 0) {
+            im.style.height = `${Math.min(195, Math.round((clipW * 9) / 16))}px`;
+          }
+        });
+
+        if (currentBlocks.length > 0 && box.scrollHeight > maxH) {
+          // Avoid orphaning a heading as the last element of a page
+          const last = currentBlocks[currentBlocks.length - 1];
+          if (/^<h[1-6]/i.test(last) && currentBlocks.length > 1) {
+            const popped = currentBlocks.pop()!;
+            pages.push(currentBlocks.join('\n'));
+            currentBlocks = [popped, blk];
+          } else {
+            pages.push(currentBlocks.join('\n'));
+            currentBlocks = [blk];
+          }
         } else {
-          pages.push(currentBlocks.join('\n'));
-          currentBlocks = [blk];
+          currentBlocks.push(blk);
         }
-      } else {
-        currentBlocks.push(blk);
       }
-    }
-    if (currentBlocks.length > 0) {
-      pages.push(currentBlocks.join('\n'));
-    }
+      if (currentBlocks.length > 0) {
+        pages.push(currentBlocks.join('\n'));
+      }
 
-    box.innerHTML = '';
-    setContentPages(pages.length > 0 ? pages : [webHtml]);
+      box.innerHTML = '';
+      setContentPages(pages.length > 0 ? pages : [webHtml]);
+    };
+
+    const raf = requestAnimationFrame(paginate);
+    const onResize = () => paginate();
+    window.addEventListener('resize', onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+    };
   }, [mode, granularBlocks, webHtml]);
 
   const tocPageCount = tocChunks.length;

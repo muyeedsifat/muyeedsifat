@@ -6133,3 +6133,22 @@ html[data-theme="dark"] [role="dialog"] strong {
   line-height: 1.2 !important;
   word-break: break-word;
 }
+
+
+/* ============================================================================
+   V15 Zero-Scroll Single-Viewport Project Book Pop-Up
+   ============================================================================ */
+@media (min-width: 981px) {
+  .projectModalContainer {
+    max-height: 92vh !important;
+    overflow: hidden !important;
+    padding: 16px 20px !important;
+  }
+  .projectModalBookLeft .modalTitleText {
+    font-size: 1.65rem !important;
+    margin-bottom: 12px !important;
+  }
+  .projectModalBookRight .modalCarouselViewer {
+    max-height: 290px !important;
+  }
+}

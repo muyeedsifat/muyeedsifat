@@ -2,6 +2,8 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { AiChatbot } from '@/components/AiChatbot';
+import { LampPullToggle } from '@/components/LampPullToggle';
+import { ScrollRevealObserver } from '@/components/ScrollRevealObserver';
 import { getSiteUrl, siteConfig } from '@/lib/site';
 import { getSettings } from '@/lib/store';
 
@@ -16,7 +18,9 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   return (
     <>
       <JsonLd data={personSchema} />
+      <ScrollRevealObserver />
       <Header />
+      <LampPullToggle />
       <main>{children}</main>
       <Footer />
       <AiChatbot

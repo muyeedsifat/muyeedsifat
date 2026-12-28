@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { CTA } from '@/components/CTA';
+import { DeskRoomHero } from '@/components/DeskRoomHero';
 import { ServiceCard } from '@/components/ServiceCard';
 import { ProjectCard } from '@/components/ProjectCard';
 import { KeywordRankingsShowcase } from '@/components/KeywordRankingsShowcase';
@@ -71,45 +72,7 @@ export default function HomePage() {
       <JsonLd data={websiteSchema} />
       <JsonLd data={professionalServiceSchema} />
       <JsonLd data={coreServicesListSchema} />
-      <section className="hero">
-        <div className="container heroGrid">
-          <div className="heroCopy">
-            <span className="eyebrow">AI SEO • Google Ads • Meta Ads • WordPress</span>
-            <h1 className="heroTitle">
-              <span className="heroLine1">Muyeed Sifat</span>
-              <span className="heroLine2">Digital Marketer &amp; Web Developer</span>
-            </h1>
-            <p className="lead">I help businesses grow through AI SEO, Google Ads and Meta Ads. When the website or landing page needs improvement too, I can handle the WordPress side as well.</p>
-            <div className="btnRow"><Link className="btn btnPrimary" href="/contact">Let&apos;s Talk</Link><Link className="btn btnSecondary" href="/projects">View Projects</Link></div>
-          </div>
-          <div className="heroMedia">
-            <div className="heroCircleBackdrop" aria-hidden="true" />
-            <div className="heroCircleClip">
-              <Image
-                className="heroAvatarImg"
-                src="/images/hero-muyeed.webp"
-                alt="Muyeed Sifat, digital marketer specializing in AI SEO, Google Ads and Meta Ads"
-                width={900}
-                height={1125}
-                priority
-                fetchPriority="high"
-                sizes="(max-width: 980px) 100vw, 46vw"
-              />
-            </div>
-            <div className="heroAvatarHeadPop" aria-hidden="true">
-              <Image
-                className="heroAvatarImg"
-                src="/images/hero-muyeed.webp"
-                alt="Muyeed Sifat digital marketer and web developer"
-                width={900}
-                height={1125}
-                priority
-                sizes="(max-width: 980px) 100vw, 46vw"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
+      <DeskRoomHero />
 
       <section className="trust"><div className="container trustGrid"><div className="trustItem">SEO</div><div className="trustItem">AI Search Visibility</div><div className="trustItem">Google Ads</div><div className="trustItem">Meta Ads</div><div className="trustItem">Conversion Strategy</div></div></section>
 

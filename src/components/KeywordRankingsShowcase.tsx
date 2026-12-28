@@ -194,7 +194,7 @@ export function KeywordRankingsShowcase() {
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: 16,
-                background: '#ffffff'
+                background: 'var(--surface, #ffffff)'
               }}
             >
               <div>
@@ -205,7 +205,7 @@ export function KeywordRankingsShowcase() {
                 <h3 style={{ margin: '0 0 6px', fontSize: '1.2rem' }}>{item.name}</h3>
                 <p style={{ margin: '0 0 14px', fontSize: '0.92rem', opacity: 0.8 }}>{item.highlight}</p>
 
-                <div style={{ border: '1px solid #e9e9e9', borderRadius: 10, overflow: 'hidden' }}>
+                <div style={{ border: '1px solid var(--line, #e9e9e9)', borderRadius: 10, overflow: 'hidden' }}>
                   {item.keywords.map((kw, idx) => (
                     <div
                       key={kw.term}
@@ -215,8 +215,8 @@ export function KeywordRankingsShowcase() {
                         justifyContent: 'space-between',
                         gap: 12,
                         padding: '10px 14px',
-                        backgroundColor: idx % 2 === 0 ? '#fafafa' : '#ffffff',
-                        borderTop: idx === 0 ? 'none' : '1px solid #e9e9e9',
+                        backgroundColor: idx % 2 === 0 ? 'var(--surface-soft, #fafafa)' : 'var(--surface, #ffffff)',
+                        borderTop: idx === 0 ? 'none' : '1px solid var(--line, #e9e9e9)',
                         fontSize: '0.88rem'
                       }}
                     >

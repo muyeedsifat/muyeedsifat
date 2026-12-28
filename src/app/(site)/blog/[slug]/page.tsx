@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArticleBlocks } from '@/components/ArticleBlocks';
+import { BlogPostBookWrapper } from '@/components/BlogPostBookWrapper';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
@@ -24,8 +25,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  // Load other published articles for the relevant articles section
+  // Load other published articles for prev/next post navigation + related articles
   const allPosts = await getPublishedPosts().catch(() => []);
+  const currentIndex = allPosts.findIndex((p) => p.slug === slug);
+  const prevPost = currentIndex > 0 ? { slug: allPosts[currentIndex - 1].slug, title: allPosts[currentIndex - 1].title } : null;
+  const nextPost = currentIndex >= 0 && currentIndex < allPosts.length - 1
+    ? { slug: allPosts[currentIndex + 1].slug, title: allPosts[currentIndex + 1].title }
+    : null;
   const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
   let customSchema: unknown = null;
@@ -95,9 +101,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="container blogPostLayout">
             <div style={{ minWidth: 0 }}>
               {post.content && post.content.length > 200 ? (
-                <div
-                  className="articleContent richHtmlBlock"
-                  dangerouslySetInnerHTML={{ __html: post.content }}
+                <BlogPostBookWrapper
+                  html={post.content}
+                  title={post.title}
+                  prevPost={prevPost}
+                  nextPost={nextPost}
                 />
               ) : (
                 <ArticleBlocks blocks={post.blocks || []} />

@@ -178,52 +178,81 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
               {renderPagination('top')}
             </div>
 
-            {/* Visible Blog Articles */}
-            <div className="blogList">
-              {visible.map((post) => (
-                <article className="card blogCard" key={post.id}>
-                  <Link href={`/blog/${post.slug}`} className="blogThumbLink" aria-label={`Read ${post.title}`}>
-                    <div className="blogThumb">
-                      {post.featuredImage ? (
-                        <Image
-                          src={post.featuredImage}
-                          alt={post.featuredAlt || post.title}
-                          width={1200}
-                          height={630}
-                          className="blogThumbImg"
-                          sizes="(max-width: 680px) 100vw, (max-width: 980px) 260px, 320px"
-                          priority={page === 1}
-                          unoptimized
-                        />
-                      ) : (
-                        <div className="blogThumbPlaceholder">
-                          <span>{post.categories?.[0] || 'Article'}</span>
-                        </div>
-                      )}
-                    </div>
-                  </Link>
+            {/* Visible Blog Articles — Open Book Reader Spread */}
+            <div className="bookReaderShell">
+              <div className="bookSpineShadow" aria-hidden="true" />
+              {page > 1 ? (
+                <Link
+                  href={buildPageUrl(page - 1)}
+                  className="bookEdgeBtn bookEdgeLeft"
+                  aria-label="Turn to previous book page"
+                  title="Previous Page"
+                >
+                  <span aria-hidden="true">‹</span>
+                </Link>
+              ) : (
+                <span className="bookEdgeBtn bookEdgeLeft isDisabled" aria-hidden="true">‹</span>
+              )}
 
-                  <div className="blogCardBody">
-                    <div className="blogCardMetaTop" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <span className="tag" style={{ margin: 0 }}>{post.categories?.[0] || 'Digital Marketing'}</span>
-                      <time dateTime={post.publishedAt || post.updatedAt} className="blogDate" style={{ margin: 0, lineHeight: 1 }}>
-                        {new Date(post.publishedAt || post.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-                      </time>
+              <div className="bookSpreadGrid">
+                {visible.map((post, idx) => (
+                  <article className={`card blogCard bookPageCard ${idx % 2 === 0 ? 'bookPageLeft' : 'bookPageRight'}`} key={post.id}>
+                    <Link href={`/blog/${post.slug}`} className="blogThumbLink" aria-label={`Read ${post.title}`}>
+                      <div className="blogThumb">
+                        {post.featuredImage ? (
+                          <Image
+                            src={post.featuredImage}
+                            alt={post.featuredAlt || post.title}
+                            width={1200}
+                            height={630}
+                            className="blogThumbImg"
+                            sizes="(max-width: 680px) 100vw, (max-width: 980px) 45vw, 380px"
+                            priority={page === 1}
+                            unoptimized
+                          />
+                        ) : (
+                          <div className="blogThumbPlaceholder">
+                            <span>{post.categories?.[0] || 'Article'}</span>
+                          </div>
+                        )}
+                      </div>
+                    </Link>
+
+                    <div className="blogCardBody">
+                      <div className="blogCardMetaTop" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <span className="tag" style={{ margin: 0 }}>{post.categories?.[0] || 'Digital Marketing'}</span>
+                        <time dateTime={post.publishedAt || post.updatedAt} className="blogDate" style={{ margin: 0, lineHeight: 1 }}>
+                          {new Date(post.publishedAt || post.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                        </time>
+                      </div>
+                      <h2 className="blogCardTitle">
+                        <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                      </h2>
+                      <p className="blogCardExcerpt">{post.excerpt}</p>
+                      <div className="metaRow" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                        <span>Muyeed Sifat</span>
+                        <span>•</span>
+                        <Link className="textLink" href={`/blog/${post.slug}`} style={{ margin: 0, display: 'inline-flex', alignItems: 'center' }}>
+                          Read Chapter
+                        </Link>
+                      </div>
                     </div>
-                    <h2 className="blogCardTitle">
-                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                    </h2>
-                    <p className="blogCardExcerpt">{post.excerpt}</p>
-                    <div className="metaRow" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                      <span>Muyeed Sifat</span>
-                      <span>•</span>
-                      <Link className="textLink" href={`/blog/${post.slug}`} style={{ margin: 0, display: 'inline-flex', alignItems: 'center' }}>
-                        Read Article
-                      </Link>
-                    </div>
-                  </div>
-                </article>
-              ))}
+                  </article>
+                ))}
+              </div>
+
+              {page < totalPages ? (
+                <Link
+                  href={buildPageUrl(page + 1)}
+                  className="bookEdgeBtn bookEdgeRight"
+                  aria-label="Turn to next book page"
+                  title="Next Page"
+                >
+                  <span aria-hidden="true">›</span>
+                </Link>
+              ) : (
+                <span className="bookEdgeBtn bookEdgeRight isDisabled" aria-hidden="true">›</span>
+              )}
             </div>
 
             {visible.length === 0 && (

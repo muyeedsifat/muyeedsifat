@@ -1,15 +1,16 @@
 import type { Metadata } from 'next';
-import { Poppins } from 'next/font/google';
+import { Source_Serif_4 } from 'next/font/google';
 import Script from 'next/script';
 import '@/app/globals.css';
 import { getSiteUrl, siteConfig } from '@/lib/site';
 import { getSettings } from '@/lib/store';
 
-const poppins = Poppins({
+const sourceSerif4 = Source_Serif_4({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700', '800'],
+  style: ['normal', 'italic'],
   display: 'swap',
-  variable: '--font-poppins',
+  variable: '--font-serif',
 });
 
 function parseGscVerification(raw?: string | null): string {
@@ -64,9 +65,9 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const metaPixelId = typeof settings?.metaPixelId === 'string' ? settings.metaPixelId.trim() : '';
 
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={sourceSerif4.variable} data-theme="light" suppressHydrationWarning>
       <head />
-      <body className={poppins.className}>
+      <body className={sourceSerif4.className}>
         {/* Google Tag Manager (non-blocking lazyOnload) */}
         {gtmId && (
           <Script id="gtm-script" strategy="lazyOnload">

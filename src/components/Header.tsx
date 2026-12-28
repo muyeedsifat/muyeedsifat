@@ -50,6 +50,8 @@ export function Header() {
   const [isLocationsOpen, setIsLocationsOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileView, setMobileView] = useState<'main' | 'services' | 'ai-seo' | 'ppc' | 'industries' | 'locations'>('main');
+  const [isScrollHidden, setIsScrollHidden] = useState(false);
+  const scrollTimerRef = useRef<NodeJS.Timeout | null>(null);
   const timeoutRef = useRef<NodeJS.Timeout | null>(null);
   const industriesTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const locationsTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -65,6 +67,26 @@ export function Header() {
     setMobileOpen(false);
     setMobileView('main');
   }, [pathname]);
+
+  // Hide top nav while scrolling; slide back into view after 3s of scroll inactivity
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > 24) {
+        setIsScrollHidden(true);
+      } else {
+        setIsScrollHidden(false);
+      }
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+      scrollTimerRef.current = setTimeout(() => {
+        setIsScrollHidden(false);
+      }, 2000);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (scrollTimerRef.current) clearTimeout(scrollTimerRef.current);
+    };
+  }, []);
 
   const handleMouseEnter = () => {
     if (timeoutRef.current) {
@@ -91,7 +113,7 @@ export function Header() {
   };
 
   return (
-    <header className="topbar">
+    <header className={`topbar ${isScrollHidden ? 'isScrollHidden' : ''}`}>
       <div className="container nav">
         <Logo />
         <nav className="desktopNav" aria-label="Primary navigation">

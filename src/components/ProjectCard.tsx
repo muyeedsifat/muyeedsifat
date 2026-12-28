@@ -155,7 +155,7 @@ export function ProjectCard({
           padding: '0',
           borderRadius: '16px',
           border: '1px solid var(--line, #e5e7eb)',
-          background: '#ffffff',
+          background: 'var(--surface, #ffffff)',
           transition: 'transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease',
           outline: 'none',
           height: '100%',
@@ -255,7 +255,7 @@ export function ProjectCard({
               style={{
                 margin: 0,
                 paddingLeft: '18px',
-                color: '#626262',
+                color: 'var(--muted, #626262)',
                 fontSize: '0.86rem',
                 lineHeight: 1.6,
                 display: 'flex',
@@ -266,7 +266,7 @@ export function ProjectCard({
               {metrics && metrics.length > 0 ? (
                 metrics.slice(0, 3).map((m, i) => (
                   <li key={i}>
-                    <strong style={{ color: '#171717' }}>{m.value}</strong> {m.label}
+                    <strong style={{ color: 'var(--ink, #171717)' }}>{m.value}</strong> {m.label}
                   </li>
                 ))
               ) : result ? (
@@ -287,7 +287,7 @@ export function ProjectCard({
               fontWeight: 650,
               color: 'var(--orange-dark, #F97316)',
               paddingTop: '12px',
-              borderTop: '1px solid #f3f4f6'
+              borderTop: '1px solid var(--line, #f3f4f6)'
             }}
           >
             <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
@@ -298,13 +298,13 @@ export function ProjectCard({
                 <Link
                   href={`/projects/${slug}`}
                   onClick={(e) => e.stopPropagation()}
-                  style={{ fontSize: '0.78rem', color: '#171717', textDecoration: 'underline', fontWeight: 600 }}
+                  style={{ fontSize: '0.78rem', color: 'var(--ink, #171717)', textDecoration: 'underline', fontWeight: 600 }}
                 >
                   Full Page
                 </Link>
               )}
               {totalSlides > 0 && (
-                <span style={{ fontSize: '0.74rem', color: '#626262', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.74rem', color: 'var(--muted, #626262)', fontWeight: 600 }}>
                   {totalSlides} {totalSlides === 1 ? 'Proof' : 'Proofs'}
                 </span>
               )}
@@ -483,7 +483,7 @@ export function ProjectCard({
                         type="button"
                         onClick={handlePrevSlide}
                         style={{
-                          background: '#ffffff',
+                          background: 'var(--surface, #ffffff)',
                           border: '1px solid #d9d9d9',
                           borderRadius: '6px',
                           padding: '4px 10px',

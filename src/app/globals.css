@@ -5763,3 +5763,65 @@ html[data-theme="dark"] [role="dialog"] strong {
     border-bottom: 1px solid var(--line);
   }
 }
+
+
+/* ============================================================================
+   V8 Clean Editorial Book Spread (Pure Paper, Minimal Page Numbers, Soft Spine)
+   ============================================================================ */
+.postModeRightTools {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.openBookCoverFrame {
+  padding: 12px 14px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #561416 0%, #6e1c1f 50%, #561416 100%) !important;
+}
+.openBookSpread {
+  grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) !important;
+  height: 590px !important;
+  min-height: 590px !important;
+  max-height: 590px !important;
+  border-radius: 6px !important;
+}
+.openBookCenterSpine {
+  background: linear-gradient(
+    90deg,
+    var(--book-paper) 0%,
+    rgba(0, 0, 0, 0.14) 44%,
+    rgba(0, 0, 0, 0.22) 50%,
+    rgba(0, 0, 0, 0.14) 56%,
+    var(--book-paper) 100%
+  ) !important;
+}
+.openBookSheet {
+  padding: 34px 36px 22px !important;
+}
+.openBookSheetLeft {
+  box-shadow: inset -12px 0 22px -14px rgba(0, 0, 0, 0.12) !important;
+}
+.openBookSheetRight {
+  box-shadow: inset 12px 0 22px -14px rgba(0, 0, 0, 0.12) !important;
+}
+.openBookIntroHead {
+  margin-bottom: 10px;
+}
+.openBookIntroMeta {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.openBookCleanPageNum {
+  flex-shrink: 0;
+  padding-top: 12px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.openBookCleanPageNum.isLeftNum {
+  text-align: left;
+}
+.openBookCleanPageNum.isRightNum {
+  text-align: right;
+}

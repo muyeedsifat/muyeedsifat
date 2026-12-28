@@ -187,13 +187,45 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
         </div>
 
         {mode === 'book' && (
-          <button
-            type="button"
-            onClick={() => setMenuHidden((v) => !v)}
-            className="postModeMenuBtn"
-          >
-            {menuHidden ? 'Show Menu' : 'Hide Menu'}
-          </button>
+          <div className="postModeRightTools">
+            {spreadStart > 0 && (
+              <button
+                type="button"
+                onClick={() => turnSpread('first')}
+                className="postBookFirstBtn"
+              >
+                Back to Page 1
+              </button>
+            )}
+            {toc.length > 0 && (
+              <select
+                aria-label="Jump to section in book"
+                value=""
+                onChange={(e) => {
+                  const pg = parseInt(e.target.value, 10);
+                  if (!Number.isNaN(pg)) jumpToBookPage(pg);
+                }}
+                className="postBookTocSelect"
+              >
+                <option value="" disabled>
+                  Contents ({toc.length})
+                </option>
+                <option value="1">Page 1: Table of Contents</option>
+                {toc.map((item) => (
+                  <option key={item.id} value={String(item.bookPage)}>
+                    p.{item.bookPage} — {item.text.length > 30 ? `${item.text.slice(0, 28)}...` : item.text}
+                  </option>
+                ))}
+              </select>
+            )}
+            <button
+              type="button"
+              onClick={() => setMenuHidden((v) => !v)}
+              className="postModeMenuBtn"
+            >
+              {menuHidden ? 'Show Menu' : 'Hide Menu'}
+            </button>
+          </div>
         )}
       </div>
 
@@ -229,64 +261,27 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
 
           {/* Two-Page Open Book Spread */}
           <div className={`openBookSpread ${flipDir ? `isFlipping-${flipDir}` : ''}`}>
-            {/* Left Hand Page */}
+            {/* Left Hand Page (Pure Clean Paper) */}
             <div className="openBookSheet openBookSheetLeft">
-              <div className="openBookHeaderMeta">
-                <span>{title}</span>
-                <span>p. {spreadStart + 1}</span>
-              </div>
-
               {renderPageBody(spreadStart)}
-
-              <div className="openBookFooterMeta">
-                <span>Page {spreadStart + 1} of {totalPages}</span>
-                {spreadStart > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => turnSpread('first')}
-                    className="postBookFirstBtn"
-                  >
-                    Back to Page 1
-                  </button>
-                )}
+              <div className="openBookCleanPageNum isLeftNum">
+                <span>{spreadStart + 1}</span>
               </div>
             </div>
 
-            {/* Center Book Spine Crease */}
+            {/* Realistic Soft Center Gutter Spine */}
             <div className="openBookCenterSpine" aria-hidden="true" />
 
-            {/* Right Hand Page */}
+            {/* Right Hand Page (Pure Clean Paper) */}
             <div className="openBookSheet openBookSheetRight">
-              <div className="openBookHeaderMeta">
-                <span>{spreadStart === 0 ? 'Opening Chapter' : title}</span>
-                <span>p. {spreadStart + 2}</span>
-              </div>
-
+              {spreadStart === 0 && (
+                <div className="openBookIntroHead">
+                  <span className="openBookIntroMeta">{title}</span>
+                </div>
+              )}
               {renderPageBody(spreadStart + 1)}
-
-              <div className="openBookFooterMeta">
-                <span>Page {spreadStart + 2} of {totalPages}</span>
-                {toc.length > 0 && (
-                  <select
-                    aria-label="Jump to section in book"
-                    value=""
-                    onChange={(e) => {
-                      const pg = parseInt(e.target.value, 10);
-                      if (!Number.isNaN(pg)) jumpToBookPage(pg);
-                    }}
-                    className="postBookTocSelect"
-                  >
-                    <option value="" disabled>
-                      Contents ({toc.length})
-                    </option>
-                    <option value="1">Page 1: Table of Contents</option>
-                    {toc.map((item) => (
-                      <option key={item.id} value={String(item.bookPage)}>
-                        p.{item.bookPage} — {item.text.length > 30 ? `${item.text.slice(0, 28)}...` : item.text}
-                      </option>
-                    ))}
-                  </select>
-                )}
+              <div className="openBookCleanPageNum isRightNum">
+                <span>{spreadStart + 2}</span>
               </div>
             </div>
           </div>

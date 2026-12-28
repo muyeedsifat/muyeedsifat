@@ -6152,3 +6152,21 @@ html[data-theme="dark"] [role="dialog"] strong {
     max-height: 290px !important;
   }
 }
+
+
+/* ============================================================================
+   V16 /blog Listing: Remove Outer Dark Book Cover Box so Cards Fill Full Width
+   ============================================================================ */
+.bookReaderShell {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.bookReaderShell .bookSpineShadow,
+.bookReaderShell .bookEdgeBtn {
+  display: none !important;
+}
+.bookSpreadGrid {
+  gap: 20px !important;
+}

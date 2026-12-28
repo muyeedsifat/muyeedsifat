@@ -97,7 +97,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </div>
         </header>
 
-        <section className="section" style={{ paddingTop: 20 }}>
+        <section className="section blogPostSection" style={{ paddingTop: 20 }}>
           <div className="container blogPostLayout">
             <div style={{ minWidth: 0 }}>
               {post.content && post.content.length > 200 ? (

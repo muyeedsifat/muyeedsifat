@@ -12,7 +12,7 @@ interface TocItem {
   id: string;
   text: string;
   level: 'h2' | 'h3';
-  bookPage: number; // 1-based page number (Page 1 = TOC, content starts at Page 2)
+  bookPage: number;
 }
 
 interface BlogPostBookWrapperProps {
@@ -22,12 +22,69 @@ interface BlogPostBookWrapperProps {
   nextPost?: NavPostRef | null;
 }
 
+function decodeHtmlEntities(str: string): string {
+  return str
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
+function splitGranularBlocks(htmlWithIds: string): string[] {
+  const rawBlocks = htmlWithIds
+    .match(/<(?:h[1-6]|p|ul|ol|figure|blockquote|table)[\s\S]*?<\/(?:h[1-6]|p|ul|ol|figure|blockquote|table)>/gi) || [htmlWithIds];
+
+  const granular: string[] = [];
+  for (const block of rawBlocks) {
+    // Split long <p> blocks (> 75 words) by sentence so they pack evenly without overflowing or leaving blank space
+    if (/^<p[\s>]/i.test(block)) {
+      const inner = block.replace(/^<p[^>]*>|<\/p>$/gi, '').trim();
+      const plainWords = inner.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+      if (plainWords > 75) {
+        // Split safely at ". " outside tags
+        const sentences = inner.split(/(?<=[.!?])\s+(?=[A-Z<])/);
+        let cur = '';
+        let curW = 0;
+        for (const s of sentences) {
+          const sw = s.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+          if (cur && curW + sw > 65) {
+            granular.push(`<p>${cur}</p>`);
+            cur = s;
+            curW = sw;
+          } else {
+            cur = cur ? `${cur} ${s}` : s;
+            curW += sw;
+          }
+        }
+        if (cur) granular.push(`<p>${cur}</p>`);
+        continue;
+      }
+    }
+
+    // Split <ul>/<ol> into groups of max 2 <li> items so lists flow smoothly across pages
+    if (/^<(ul|ol)[\s>]/i.test(block)) {
+      const tag = /^<ol/i.test(block) ? 'ol' : 'ul';
+      const items = block.match(/<li[\s\S]*?<\/li>/gi);
+      if (items && items.length > 2) {
+        for (let i = 0; i < items.length; i += 2) {
+          granular.push(`<${tag}>${items.slice(i, i + 2).join('')}</${tag}>`);
+        }
+        continue;
+      }
+    }
+
+    granular.push(block);
+  }
+  return granular;
+}
+
 function buildBookData(rawHtml: string): { webHtml: string; bookPages: string[]; toc: TocItem[] } {
   let secCounter = 0;
   const headingMeta: { id: string; text: string; level: 'h2' | 'h3' }[] = [];
 
   const htmlWithIds = rawHtml.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/gi, (full, tag, attrs, inner) => {
-    const cleanText = inner.replace(/<[^>]+>/g, '').trim();
+    const cleanText = decodeHtmlEntities(inner.replace(/<[^>]+>/g, '').trim());
     const id = `sec-${secCounter++}`;
     const level = tag.toLowerCase() as 'h2' | 'h3';
     headingMeta.push({ id, text: cleanText, level });
@@ -35,18 +92,16 @@ function buildBookData(rawHtml: string): { webHtml: string; bookPages: string[];
     return `<${tag}${cleanAttrs} id="${id}">${inner}</${tag}>`;
   });
 
-  const blocks = htmlWithIds
-    .match(/<(?:h[1-6]|p|ul|ol|figure|blockquote|table)[\s\S]*?<\/(?:h[1-6]|p|ul|ol|figure|blockquote|table)>/gi) || [htmlWithIds];
-
+  const blocks = splitGranularBlocks(htmlWithIds);
   const contentPages: string[] = [];
   let buffer = '';
   let wordCount = 0;
 
   for (const block of blocks) {
     const hasImg = /<figure|<img/i.test(block);
-    const bw = block.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length + (hasImg ? 90 : 0);
+    const bw = block.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length + (hasImg ? 95 : 0);
     const isHeading = /^<h[1-6]/i.test(block);
-    if (buffer && (wordCount + bw > 95 || (isHeading && wordCount > 55))) {
+    if (buffer && (wordCount + bw > 115 || (isHeading && wordCount > 70))) {
       contentPages.push(buffer);
       buffer = block;
       wordCount = bw;
@@ -69,7 +124,6 @@ function buildBookData(rawHtml: string): { webHtml: string; bookPages: string[];
   });
 
   const allPages = ['__TOC__', ...contentPages];
-  // Ensure even number of pages so every 2-page spread has a clean right page
   if (allPages.length % 2 !== 0) {
     allPages.push('<p class="openBookEndNote">End of article. Explore our recommended services or turn to the next guide below.</p>');
   }
@@ -83,11 +137,11 @@ function buildBookData(rawHtml: string): { webHtml: string; bookPages: string[];
 
 export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPostBookWrapperProps) {
   const { webHtml, bookPages, toc } = useMemo(() => buildBookData(html), [html]);
-  // spreadStart is always even (0 -> pages 1-2, 2 -> pages 3-4, ...)
   const [spreadStart, setSpreadStart] = useState(0);
   const [flipDir, setFlipDir] = useState<'next' | 'prev' | ''>('');
   const [mode, setMode] = useState<'book' | 'web'>('web');
   const [menuHidden, setMenuHidden] = useState(true);
+  const [tocOpen, setTocOpen] = useState(false);
   const shellRef = useRef<HTMLDivElement | null>(null);
 
   const totalPages = bookPages.length;
@@ -116,6 +170,7 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
   };
 
   const jumpToBookPage = (oneBasedPage: number) => {
+    setTocOpen(false);
     const evenStart = Math.max(0, Math.min(totalPages - 2, Math.floor((oneBasedPage - 1) / 2) * 2));
     if (evenStart === spreadStart) return;
     setFlipDir(evenStart > spreadStart ? 'next' : 'prev');
@@ -167,7 +222,7 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
 
   return (
     <div ref={shellRef} className={mode === 'book' ? 'postBookShell' : 'postWebShell'}>
-      {/* Mode Switcher Bar: Web Mode (Default) | Book Mode | Show/Hide Menu */}
+      {/* Mode Switcher Bar: Left (Modes) | Center (Full-Text Contents Dropdown) | Right (Back to Page 1 + Menu) */}
       <div className="postModeToolbar" role="region" aria-label="Reading mode controls">
         <div className="postModePills">
           <button
@@ -186,6 +241,43 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
           </button>
         </div>
 
+        {mode === 'book' && toc.length > 0 && (
+          <div className="postTocDropdownWrap">
+            <button
+              type="button"
+              onClick={() => setTocOpen((o) => !o)}
+              className="postTocDropdownBtn"
+              aria-expanded={tocOpen}
+            >
+              <span>Contents ({toc.length})</span>
+              <span aria-hidden="true">▾</span>
+            </button>
+            {tocOpen && (
+              <div className="postTocDropdownMenu" role="menu">
+                <button
+                  type="button"
+                  className="postTocDropdownItem"
+                  onClick={() => jumpToBookPage(1)}
+                >
+                  <span>Page 1: Table of Contents</span>
+                  <small>p. 1</small>
+                </button>
+                {toc.map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`postTocDropdownItem ${item.level === 'h3' ? 'isSub' : ''}`}
+                    onClick={() => jumpToBookPage(item.bookPage)}
+                  >
+                    <span>{item.text}</span>
+                    <small>p. {item.bookPage}</small>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         {mode === 'book' && (
           <div className="postModeRightTools">
             {spreadStart > 0 && (
@@ -196,27 +288,6 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
               >
                 Back to Page 1
               </button>
-            )}
-            {toc.length > 0 && (
-              <select
-                aria-label="Jump to section in book"
-                value=""
-                onChange={(e) => {
-                  const pg = parseInt(e.target.value, 10);
-                  if (!Number.isNaN(pg)) jumpToBookPage(pg);
-                }}
-                className="postBookTocSelect"
-              >
-                <option value="" disabled>
-                  Contents ({toc.length})
-                </option>
-                <option value="1">Page 1: Table of Contents</option>
-                {toc.map((item) => (
-                  <option key={item.id} value={String(item.bookPage)}>
-                    p.{item.bookPage} — {item.text.length > 30 ? `${item.text.slice(0, 28)}...` : item.text}
-                  </option>
-                ))}
-              </select>
             )}
             <button
               type="button"
@@ -247,7 +318,6 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
         </div>
       ) : (
         <div className="openBookCoverFrame">
-          {/* Left Page-Turn Edge */}
           <button
             type="button"
             onClick={() => turnSpread('prev')}
@@ -259,9 +329,7 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
             <span aria-hidden="true">‹</span>
           </button>
 
-          {/* Two-Page Open Book Spread */}
           <div className={`openBookSpread ${flipDir ? `isFlipping-${flipDir}` : ''}`}>
-            {/* Left Hand Page (Pure Clean Paper) */}
             <div className="openBookSheet openBookSheetLeft">
               {renderPageBody(spreadStart)}
               <div className="openBookCleanPageNum isLeftNum">
@@ -269,10 +337,8 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
               </div>
             </div>
 
-            {/* Realistic Soft Center Gutter Spine */}
             <div className="openBookCenterSpine" aria-hidden="true" />
 
-            {/* Right Hand Page (Pure Clean Paper) */}
             <div className="openBookSheet openBookSheetRight">
               {spreadStart === 0 && (
                 <div className="openBookIntroHead">
@@ -286,7 +352,6 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
             </div>
           </div>
 
-          {/* Right Page-Turn Edge */}
           <button
             type="button"
             onClick={() => turnSpread('next')}
@@ -300,7 +365,6 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
         </div>
       )}
 
-      {/* Previous & Next Blog Post Bar (Visible in Both Web Mode and Book Mode) */}
       {(prevPost || nextPost) && (
         <nav className="postPrevNextBar" aria-label="Previous and Next Blog Posts">
           {prevPost ? (

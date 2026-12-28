@@ -5964,3 +5964,29 @@ html[data-theme="dark"] [role="dialog"] strong {
 }
 .openBookEdgeLeft { left: 4px !important; }
 .openBookEdgeRight { right: 4px !important; }
+
+
+/* ============================================================================
+   V11 Home Hero Alignment: Flush Right Edge with Menu + Wider Left Copy
+   ============================================================================ */
+@media (min-width: 981px) {
+  .blendedHeroGrid {
+    grid-template-columns: minmax(0, 1.05fr) 500px !important;
+    gap: 36px !important;
+  }
+  .blendedHeroLead {
+    max-width: 540px !important;
+  }
+  .blendedOrbitStage {
+    align-items: flex-end !important;
+  }
+  .orbitCircleArena,
+  .orbitSpotlightPopup {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+  }
+  .blendedBgWordmark {
+    align-items: flex-end !important;
+    padding-right: 16px;
+  }
+}

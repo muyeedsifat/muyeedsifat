@@ -5934,3 +5934,33 @@ html[data-theme="dark"] [role="dialog"] strong {
   background: var(--orange-soft);
   color: #F97316;
 }
+
+
+/* ============================================================================
+   V10 Full-Width Book Mode (No Outer Cover/Borders, Small Gap, Full-Page Fill)
+   ============================================================================ */
+.postBookShell {
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+.openBookCoverFrame {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.openBookSpread {
+  border: 1px solid var(--line) !important;
+  border-radius: 14px !important;
+  height: 620px !important;
+  min-height: 620px !important;
+  max-height: 620px !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.1) !important;
+}
+.openBookSheet {
+  padding: 24px 28px 16px !important;
+}
+.openBookEdgeLeft { left: 4px !important; }
+.openBookEdgeRight { right: 4px !important; }

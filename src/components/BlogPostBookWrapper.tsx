@@ -37,18 +37,16 @@ function splitGranularBlocks(htmlWithIds: string): string[] {
 
   const granular: string[] = [];
   for (const block of rawBlocks) {
-    // Split long <p> blocks (> 75 words) by sentence so they pack evenly without overflowing or leaving blank space
     if (/^<p[\s>]/i.test(block)) {
       const inner = block.replace(/^<p[^>]*>|<\/p>$/gi, '').trim();
       const plainWords = inner.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
-      if (plainWords > 75) {
-        // Split safely at ". " outside tags
+      if (plainWords > 65) {
         const sentences = inner.split(/(?<=[.!?])\s+(?=[A-Z<])/);
         let cur = '';
         let curW = 0;
         for (const s of sentences) {
           const sw = s.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
-          if (cur && curW + sw > 65) {
+          if (cur && curW + sw > 55) {
             granular.push(`<p>${cur}</p>`);
             cur = s;
             curW = sw;
@@ -62,13 +60,13 @@ function splitGranularBlocks(htmlWithIds: string): string[] {
       }
     }
 
-    // Split <ul>/<ol> into groups of max 2 <li> items so lists flow smoothly across pages
+    // Split lists into individual 1-item <ul>/<ol> blocks so no bullet is ever clipped
     if (/^<(ul|ol)[\s>]/i.test(block)) {
       const tag = /^<ol/i.test(block) ? 'ol' : 'ul';
       const items = block.match(/<li[\s\S]*?<\/li>/gi);
-      if (items && items.length > 2) {
-        for (let i = 0; i < items.length; i += 2) {
-          granular.push(`<${tag}>${items.slice(i, i + 2).join('')}</${tag}>`);
+      if (items && items.length > 1) {
+        for (const li of items) {
+          granular.push(`<${tag} class="bookListChunk">${li}</${tag}>`);
         }
         continue;
       }
@@ -79,7 +77,11 @@ function splitGranularBlocks(htmlWithIds: string): string[] {
   return granular;
 }
 
-function buildBookData(rawHtml: string): { webHtml: string; bookPages: string[]; toc: TocItem[] } {
+function buildInitialData(rawHtml: string): {
+  webHtml: string;
+  granularBlocks: string[];
+  headingMeta: { id: string; text: string; level: 'h2' | 'h3' }[];
+} {
   let secCounter = 0;
   const headingMeta: { id: string; text: string; level: 'h2' | 'h3' }[] = [];
 
@@ -92,57 +94,103 @@ function buildBookData(rawHtml: string): { webHtml: string; bookPages: string[];
     return `<${tag}${cleanAttrs} id="${id}">${inner}</${tag}>`;
   });
 
-  const blocks = splitGranularBlocks(htmlWithIds);
-  const contentPages: string[] = [];
-  let buffer = '';
-  let wordCount = 0;
-
-  for (const block of blocks) {
-    const hasImg = /<figure|<img/i.test(block);
-    const bw = block.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length + (hasImg ? 95 : 0);
-    const isHeading = /^<h[1-6]/i.test(block);
-    if (buffer && (wordCount + bw > 175 || (isHeading && wordCount > 130))) {
-      contentPages.push(buffer);
-      buffer = block;
-      wordCount = bw;
-    } else {
-      buffer = buffer ? `${buffer}\n${block}` : block;
-      wordCount += bw;
-    }
-  }
-  if (buffer) contentPages.push(buffer);
-  if (contentPages.length === 0) contentPages.push(htmlWithIds);
-
-  const toc: TocItem[] = headingMeta.map((h) => {
-    const foundIdx = contentPages.findIndex((pg) => pg.includes(`id="${h.id}"`));
-    return {
-      id: h.id,
-      text: h.text,
-      level: h.level,
-      bookPage: foundIdx >= 0 ? foundIdx + 2 : 2,
-    };
-  });
-
-  const allPages = ['__TOC__', ...contentPages];
-  if (allPages.length % 2 !== 0) {
-    allPages.push('<p class="openBookEndNote">End of article. Explore our recommended services or turn to the next guide below.</p>');
-  }
-
   return {
     webHtml: htmlWithIds,
-    bookPages: allPages,
-    toc,
+    granularBlocks: splitGranularBlocks(htmlWithIds),
+    headingMeta,
   };
 }
 
 export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPostBookWrapperProps) {
-  const { webHtml, bookPages, toc } = useMemo(() => buildBookData(html), [html]);
+  const { webHtml, granularBlocks, headingMeta } = useMemo(() => buildInitialData(html), [html]);
+
+  // Split TOC into pages of max 6 items each so no TOC line ever overflows or clips
+  const tocChunks = useMemo(() => {
+    const chunks: { id: string; text: string; level: 'h2' | 'h3' }[][] = [];
+    for (let i = 0; i < headingMeta.length; i += 6) {
+      chunks.push(headingMeta.slice(i, i + 6));
+    }
+    return chunks.length > 0 ? chunks : [[]];
+  }, [headingMeta]);
+
+  const [contentPages, setContentPages] = useState<string[]>([webHtml]);
   const [spreadStart, setSpreadStart] = useState(0);
   const [flipDir, setFlipDir] = useState<'next' | 'prev' | ''>('');
   const [mode, setMode] = useState<'book' | 'web'>('web');
   const [menuHidden, setMenuHidden] = useState(true);
   const [tocOpen, setTocOpen] = useState(false);
   const shellRef = useRef<HTMLDivElement | null>(null);
+  const measureRef = useRef<HTMLDivElement | null>(null);
+
+  // Exact DOM height-based pagination whenever Book Mode is active (prevents ANY line clipping!)
+  useEffect(() => {
+    if (mode !== 'book' || !measureRef.current) return;
+    const box = measureRef.current;
+    const maxH = 490; // Safe height inside 620px spread minus padding & page number footer
+
+    const pages: string[] = [];
+    let currentBlocks: string[] = [];
+
+    for (let i = 0; i < granularBlocks.length; i++) {
+      const blk = granularBlocks[i];
+      const candidate = [...currentBlocks, blk].join('\n');
+      box.innerHTML = candidate;
+
+      // Force explicit height constraint check on images
+      const imgs = box.querySelectorAll('img');
+      imgs.forEach((im) => {
+        im.style.maxHeight = '195px';
+        im.style.width = 'auto';
+        im.style.maxWidth = '100%';
+      });
+
+      if (currentBlocks.length > 0 && box.scrollHeight > maxH) {
+        // Avoid orphaning a heading as the last element of a page
+        const last = currentBlocks[currentBlocks.length - 1];
+        if (/^<h[1-6]/i.test(last) && currentBlocks.length > 1) {
+          const popped = currentBlocks.pop()!;
+          pages.push(currentBlocks.join('\n'));
+          currentBlocks = [popped, blk];
+        } else {
+          pages.push(currentBlocks.join('\n'));
+          currentBlocks = [blk];
+        }
+      } else {
+        currentBlocks.push(blk);
+      }
+    }
+    if (currentBlocks.length > 0) {
+      pages.push(currentBlocks.join('\n'));
+    }
+
+    box.innerHTML = '';
+    setContentPages(pages.length > 0 ? pages : [webHtml]);
+  }, [mode, granularBlocks, webHtml]);
+
+  const tocPageCount = tocChunks.length;
+
+  const toc: TocItem[] = useMemo(() => {
+    return headingMeta.map((h) => {
+      const foundIdx = contentPages.findIndex((pg) => pg.includes(`id="${h.id}"`));
+      return {
+        id: h.id,
+        text: h.text,
+        level: h.level,
+        bookPage: foundIdx >= 0 ? foundIdx + tocPageCount + 1 : tocPageCount + 1,
+      };
+    });
+  }, [headingMeta, contentPages, tocPageCount]);
+
+  const bookPages = useMemo(() => {
+    const arr: string[] = [
+      ...tocChunks.map((_, i) => `__TOC_${i}__`),
+      ...contentPages,
+    ];
+    if (arr.length % 2 !== 0) {
+      arr.push('<p class="openBookEndNote">End of article. Explore our recommended services or turn to the next guide below.</p>');
+    }
+    return arr;
+  }, [tocChunks, contentPages]);
 
   const totalPages = bookPages.length;
 
@@ -166,7 +214,7 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
   const switchToBook = () => {
     setMode('book');
     setMenuHidden(true);
-    setTimeout(centerBookView, 60);
+    setTimeout(centerBookView, 80);
   };
 
   const jumpToBookPage = (oneBasedPage: number) => {
@@ -186,25 +234,36 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
   };
 
   const renderPageBody = (zeroIdx: number) => {
-    const content = bookPages[zeroIdx];
-    if (content === '__TOC__') {
+    const content = bookPages[zeroIdx] || '';
+    const tocMatch = content.match(/^__TOC_(\d+)__$/);
+    if (tocMatch) {
+      const chunkIdx = parseInt(tocMatch[1], 10);
+      const chunk = tocChunks[chunkIdx] || [];
       return (
         <div className="openBookBodyClip postBookTocPage">
-          <span className="eyebrow" style={{ marginBottom: 4 }}>Contents</span>
-          <h2 className="postBookTocHeading">Table of Contents</h2>
+          <span className="eyebrow" style={{ marginBottom: 4 }}>
+            {chunkIdx === 0 ? 'Contents' : 'Contents (Continued)'}
+          </span>
+          <h2 className="postBookTocHeading">
+            {chunkIdx === 0 ? 'Table of Contents' : 'More Sections'}
+          </h2>
           <ul className="postBookTocList">
-            {toc.map((item) => (
-              <li key={item.id} className={item.level === 'h3' ? 'isSubToc' : ''}>
-                <button
-                  type="button"
-                  onClick={() => jumpToBookPage(item.bookPage)}
-                  className="postBookTocItemBtn"
-                >
-                  <span className="tocLabel">{item.text}</span>
-                  <span className="tocPageNum">p. {item.bookPage}</span>
-                </button>
-              </li>
-            ))}
+            {chunk.map((item) => {
+              const mapped = toc.find((t) => t.id === item.id);
+              const targetPage = mapped ? mapped.bookPage : tocPageCount + 1;
+              return (
+                <li key={item.id} className={item.level === 'h3' ? 'isSubToc' : ''}>
+                  <button
+                    type="button"
+                    onClick={() => jumpToBookPage(targetPage)}
+                    className="postBookTocItemBtn"
+                  >
+                    <span className="tocLabel">{item.text}</span>
+                    <span className="tocPageNum">p. {targetPage}</span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </div>
       );
@@ -222,7 +281,14 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
 
   return (
     <div ref={shellRef} className={mode === 'book' ? 'postBookShell' : 'postWebShell'}>
-      {/* Mode Switcher Bar: Left (Modes) | Center (Full-Text Contents Dropdown) | Right (Back to Page 1 + Menu) */}
+      {/* Off-screen height measurer matching exact book page width & typography */}
+      <div
+        ref={measureRef}
+        aria-hidden="true"
+        className="articleContent openBookMeasureBox"
+      />
+
+      {/* Mode Switcher Bar */}
       <div className="postModeToolbar" role="region" aria-label="Reading mode controls">
         <div className="postModePills">
           <button
@@ -340,7 +406,7 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
             <div className="openBookCenterSpine" aria-hidden="true" />
 
             <div className="openBookSheet openBookSheetRight">
-              {spreadStart === 0 && (
+              {spreadStart === 0 && tocPageCount === 1 && (
                 <div className="openBookIntroHead">
                   <span className="openBookIntroMeta">{title}</span>
                 </div>

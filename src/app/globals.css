@@ -6189,3 +6189,35 @@ html[data-theme="dark"] [role="dialog"] strong {
     height: 370px !important;
   }
 }
+
+
+/* Off-screen DOM Measurer for Zero-Clip Book Mode Pagination */
+.openBookMeasureBox {
+  position: fixed !important;
+  top: -9999px !important;
+  left: -9999px !important;
+  width: 390px !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.openBookMeasureBox h2,
+.openBookBodyClip h2 {
+  font-size: 1.25rem !important;
+  margin: 0 0 10px !important;
+}
+.openBookMeasureBox h3,
+.openBookBodyClip h3 {
+  font-size: 1.04rem !important;
+  margin: 10px 0 8px !important;
+}
+.openBookMeasureBox p,
+.openBookMeasureBox li,
+.openBookBodyClip p,
+.openBookBodyClip li {
+  font-size: 0.88rem !important;
+  line-height: 1.5 !important;
+  margin-bottom: 10px !important;
+}
+.bookListChunk {
+  margin: 0 0 6px !important;
+}

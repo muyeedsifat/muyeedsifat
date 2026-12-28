@@ -3834,8 +3834,8 @@ main li,
 /* Blog post 2-column layout with sticky desktop service sidebar (hidden on mobile) */
 .blogPostLayout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 28px;
   align-items: start;
 }
 
@@ -5781,9 +5781,9 @@ html[data-theme="dark"] [role="dialog"] strong {
 }
 .openBookSpread {
   grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr) !important;
-  height: 590px !important;
-  min-height: 590px !important;
-  max-height: 590px !important;
+  height: 620px !important;
+  min-height: 620px !important;
+  max-height: 620px !important;
   border-radius: 6px !important;
 }
 .openBookCenterSpine {
@@ -5797,7 +5797,7 @@ html[data-theme="dark"] [role="dialog"] strong {
   ) !important;
 }
 .openBookSheet {
-  padding: 34px 36px 22px !important;
+  padding: 26px 32px 18px !important;
 }
 .openBookSheetLeft {
   box-shadow: inset -12px 0 22px -14px rgba(0, 0, 0, 0.12) !important;

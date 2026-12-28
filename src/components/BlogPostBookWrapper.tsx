@@ -46,7 +46,7 @@ function buildBookData(rawHtml: string): { webHtml: string; bookPages: string[];
     const hasImg = /<figure|<img/i.test(block);
     const bw = block.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length + (hasImg ? 90 : 0);
     const isHeading = /^<h[1-6]/i.test(block);
-    if (buffer && (wordCount + bw > 125 || (isHeading && wordCount > 70))) {
+    if (buffer && (wordCount + bw > 95 || (isHeading && wordCount > 55))) {
       contentPages.push(buffer);
       buffer = block;
       wordCount = bw;

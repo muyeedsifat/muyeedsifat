@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { projects as staticProjects } from '@/data/projects';
@@ -61,6 +61,8 @@ export function ProjectCard({
     : (typeof proofCount === 'number' && proofCount > 0 ? proofCount : allScreenshots.length);
 
   const totalSlides = allScreenshots.length;
+  const filmstripRef = useRef<HTMLDivElement | null>(null);
+  const lastWheelRef = useRef<number>(0);
 
   const handlePrevSlide = useCallback(() => {
     if (totalSlides <= 1) return;
@@ -71,6 +73,32 @@ export function ProjectCard({
     if (totalSlides <= 1) return;
     setActiveSlide((prev) => (prev + 1) % totalSlides);
   }, [totalSlides]);
+
+  // Smoothly scroll active thumbnail into view inside the hidden-scrollbar filmstrip
+  useEffect(() => {
+    if (!isOpen || !filmstripRef.current) return;
+    const activeEl = filmstripRef.current.children[activeSlide] as HTMLElement | undefined;
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [activeSlide, isOpen]);
+
+  // Wheel over large image or thumbnail strip changes active slide & slides filmstrip
+  const handleGalleryWheel = useCallback(
+    (e: React.WheelEvent) => {
+      if (totalSlides <= 1) return;
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 4) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const now = Date.now();
+      if (now - lastWheelRef.current < 160) return;
+      lastWheelRef.current = now;
+      if (delta > 0) handleNextSlide();
+      else handlePrevSlide();
+    },
+    [totalSlides, handleNextSlide, handlePrevSlide]
+  );
 
   const handlePrevLightbox = useCallback(() => {
     if (totalSlides <= 1) return;
@@ -338,66 +366,84 @@ export function ProjectCard({
               </svg>
             </button>
 
-            {/* Meta row: Category + Client + Timeline */}
-            <div className="modalMetaRow">
-              <span className="modalCategoryPill">
-                {category}
-              </span>
-              {client && (
-                <span className="modalClientText">
-                  Client: {client}
-                </span>
-              )}
-              {timeline && (
-                <span className="modalTimelineText">
-                  • {timeline}
-                </span>
-              )}
-            </div>
-
-            {/* Title */}
-            <h2 id="project-modal-title" className="modalTitleText">
-              {title}
-            </h2>
-
-            {/* Key Metrics: Symmetric Bento Stat Bar */}
-            {metrics && metrics.length > 0 && (
-              <div className="modalBentoBar">
-                {metrics.map((m, i) => (
-                  <div key={i} className="modalBentoCell">
-                    <div className="modalMetricValue">
-                      {m.value}
-                    </div>
-                    <div className="modalMetricLabel">
-                      {m.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {/* Interactive Proof Screenshots Slider / Carousel */}
-            {allScreenshots.length > 0 && (
-              <div className="modalProofSection">
-                <div className="modalProofHeader">
-                  <h4 className="modalProofHeading">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange, #f97316)" strokeWidth="2.5">
-                      <polyline points="9 11 12 14 22 4" />
-                      <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-                    </svg>
-                    Verified Performance &amp; Proof Gallery
-                  </h4>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <span className="modalProofHint">
-                      <kbd style={{ background: '#fff5ea', border: '1px solid #d9d9d9', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}></kbd>
-                      <kbd style={{ background: '#fff5ea', border: '1px solid #d9d9d9', borderRadius: '4px', padding: '2px 5px', fontSize: '0.7rem' }}></kbd>
-                      Browse proofs
+            <div className="projectModalBookSpread">
+              {/* Left Page: Case Study Overview, Metrics & CTA */}
+              <div className="projectModalBookLeft">
+                <div className="modalMetaRow">
+                  <span className="modalCategoryPill">
+                    {category}
+                  </span>
+                  {client && (
+                    <span className="modalClientText">
+                      Client: {client}
                     </span>
-                  </div>
+                  )}
+                  {timeline && (
+                    <span className="modalTimelineText">
+                      • {timeline}
+                    </span>
+                  )}
                 </div>
 
-                {/* Main Interactive Slide Viewer with Before / After Controls */}
-                <div className="modalCarouselViewer">
+                <h2 id="project-modal-title" className="modalTitleText">
+                  {title}
+                </h2>
+
+                {metrics && metrics.length > 0 && (
+                  <div className="modalBentoBar">
+                    {metrics.map((m, i) => (
+                      <div key={i} className="modalBentoCell">
+                        <div className="modalMetricValue">
+                          {m.value}
+                        </div>
+                        <div className="modalMetricLabel">
+                          {m.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div className="modalStrategySection">
+                  <h4 className="modalStrategyHeading">
+                    {/<[a-z][\s\S]*>/i.test(description)
+                      ? 'Comprehensive Case Study & Technical Methodology'
+                      : 'Project Overview & Strategy'}
+                  </h4>
+                  {slug && (
+                    <div style={{ marginTop: 16 }}>
+                      <Link href={`/projects/${slug}`} className="btn btnPrimary" onClick={() => setIsOpen(false)}>
+                        Read Full Case Study
+                      </Link>
+                    </div>
+                  )}
+                </div>
+
+                {result && (
+                  <div className="modalResultBox" style={{ marginTop: 'auto' }}>
+                    <strong>Key Measurable Result:</strong> {result}
+                  </div>
+                )}
+              </div>
+
+              <div className="openBookCenterSpine" aria-hidden="true" />
+
+              {/* Right Page: Interactive Proof Gallery */}
+              <div className="projectModalBookRight">
+                {allScreenshots.length > 0 && (
+                  <div className="modalProofSection">
+                    <div className="modalProofHeader">
+                      <h4 className="modalProofHeading">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--orange, #f97316)" strokeWidth="2.5">
+                          <polyline points="9 11 12 14 22 4" />
+                          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                        </svg>
+                        Verified Performance &amp; Proof Gallery
+                      </h4>
+                      <span className="modalProofHint">Scroll or click to browse</span>
+                    </div>
+
+                    <div className="modalCarouselViewer" onWheel={handleGalleryWheel}>
                   {/* Sequence Counter Pill */}
                   <div className="carouselCounterPill">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -515,9 +561,13 @@ export function ProjectCard({
                   )}
                 </div>
 
-                {/* Interactive Thumbnail Filmstrip for direct jumping */}
+                {/* Interactive Thumbnail Filmstrip (Hidden Scrollbar + Wheel Support) */}
                 {totalSlides > 1 && (
-                  <div className="carouselFilmstrip">
+                  <div
+                    ref={filmstripRef}
+                    className="carouselFilmstrip"
+                    onWheel={handleGalleryWheel}
+                  >
                     {allScreenshots.map((item, idx) => (
                       <div
                         key={idx}
@@ -539,21 +589,7 @@ export function ProjectCard({
                 )}
               </div>
             )}
-
-            {/* Project Overview & Strategy */}
-            <div className="modalStrategySection">
-              <h4 className="modalStrategyHeading">
-                {/<[a-z][\s\S]*>/i.test(description)
-                  ? 'Comprehensive Case Study & Technical Methodology'
-                  : 'Project Overview & Strategy'}
-              </h4>
-              {slug && (
-                <div style={{ marginTop: 16 }}>
-                  <Link href={`/projects/${slug}`} className="btn btnPrimary" onClick={() => setIsOpen(false)}>
-                    Read Full Case Study
-                  </Link>
-                </div>
-              )}
+              </div>
             </div>
 
             {/* Verified Key Result */}

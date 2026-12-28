@@ -435,12 +435,41 @@ export function ProjectCard({
                       : 'Project Overview & Strategy'}
                   </h4>
                   {slug && (
-                    <div style={{ marginTop: 16 }}>
+                    <div style={{ marginTop: 12 }}>
                       <Link href={`/projects/${slug}`} className="btn btnPrimary" onClick={() => setIsOpen(false)}>
                         Read Full Case Study
                       </Link>
                     </div>
                   )}
+                </div>
+
+                {/* Category & Topic Tags */}
+                {tags && tags.length > 0 && (
+                  <div className="modalTagPillList" style={{ marginTop: 14 }}>
+                    {tags.map((tag, i) => (
+                      <span key={i} className="modalTagPill">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Footer Actions Inside Left Page */}
+                <div className="modalFooterActions" style={{ marginTop: 'auto', paddingTop: 14 }}>
+                  <Link
+                    href="/contact"
+                    className="modalPrimaryBtn"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <span>Discuss a similar project</span>
+                  </Link>
+                  <button
+                    type="button"
+                    className="modalSecondaryBtn"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Close
+                  </button>
                 </div>
 
               </div>
@@ -608,58 +637,6 @@ export function ProjectCard({
               </div>
             )}
               </div>
-            </div>
-
-            {/* Verified Key Result */}
-            {result && (
-              <div className="modalResultBox">
-                <div className="modalResultIcon">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </div>
-                <div>
-                  <div className="modalResultLabel">
-                    Key Measurable Result
-                  </div>
-                  <div className="modalResultValue">
-                    {result}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Category & Topic Tags */}
-            {tags && tags.length > 0 && (
-              <div className="modalTagPillList">
-                {tags.map((tag, i) => (
-                  <span key={i} className="modalTagPill">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            )}
-
-            {/* Symmetric Footer Actions */}
-            <div className="modalFooterActions">
-              <Link
-                href="/contact"
-                className="modalPrimaryBtn"
-                onClick={() => setIsOpen(false)}
-              >
-                <span>Discuss a similar project</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12" />
-                  <polyline points="12 5 19 12 12 19" />
-                </svg>
-              </Link>
-              <button
-                type="button"
-                className="modalSecondaryBtn"
-                onClick={() => setIsOpen(false)}
-              >
-                Close
-              </button>
             </div>
           </div>
         </div>

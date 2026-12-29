@@ -162,9 +162,13 @@ export function Footer() {
           <div>
             <h3>Explore</h3>
             <Link href="/services">Services</Link>
+            <Link href="/pricing">Pricing ($50 / ৳5,000+)</Link>
+            <Link href="/tools/ai-seo-checker">Free AI SEO Checker</Link>
             <Link href="/projects">Projects</Link>
             <Link href="/industries">Industries</Link>
             <Link href="/locations">Locations</Link>
+            <Link href="/digital-marketer-dhaka">Digital Marketer Dhaka</Link>
+            <Link href="/web-developer-dhaka">Web Developer Dhaka</Link>
             <Link href="/about">About</Link>
             <Link href="/blog">Blog</Link>
             <Link href="/sitemap.html">Sitemap</Link>

@@ -119,8 +119,17 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
   const [mode, setMode] = useState<'book' | 'web'>('web');
   const [menuHidden, setMenuHidden] = useState(true);
   const [tocOpen, setTocOpen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const shellRef = useRef<HTMLDivElement | null>(null);
   const measureRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 980px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
 
   // Exact DOM height-based pagination whenever Book Mode is active (prevents ANY line clipping!)
   useEffect(() => {
@@ -238,18 +247,22 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
 
   const jumpToBookPage = (oneBasedPage: number) => {
     setTocOpen(false);
-    const evenStart = Math.max(0, Math.min(totalPages - 2, Math.floor((oneBasedPage - 1) / 2) * 2));
-    if (evenStart === spreadStart) return;
-    setFlipDir(evenStart > spreadStart ? 'next' : 'prev');
-    setSpreadStart(evenStart);
+    const step = isMobile ? 1 : 2;
+    const targetStart = isMobile
+      ? Math.max(0, Math.min(totalPages - 1, oneBasedPage - 1))
+      : Math.max(0, Math.min(totalPages - 2, Math.floor((oneBasedPage - 1) / step) * step));
+    if (targetStart === spreadStart) return;
+    setFlipDir(targetStart > spreadStart ? 'next' : 'prev');
+    setSpreadStart(targetStart);
     centerBookView();
     setTimeout(() => setFlipDir(''), 300);
   };
 
   const turnSpread = (dir: 'next' | 'prev' | 'first') => {
+    const step = isMobile ? 1 : 2;
     if (dir === 'first') jumpToBookPage(1);
-    else if (dir === 'next' && spreadStart + 2 < totalPages) jumpToBookPage(spreadStart + 3);
-    else if (dir === 'prev' && spreadStart - 2 >= 0) jumpToBookPage(spreadStart - 1);
+    else if (dir === 'next' && spreadStart + step < totalPages) jumpToBookPage(spreadStart + step + 1);
+    else if (dir === 'prev' && spreadStart - step >= 0) jumpToBookPage(spreadStart - step + 1);
   };
 
   const renderPageBody = (zeroIdx: number) => {
@@ -296,7 +309,7 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
   };
 
   const hasPrev = spreadStart > 0;
-  const hasNext = spreadStart + 2 < totalPages;
+  const hasNext = isMobile ? spreadStart + 1 < totalPages : spreadStart + 2 < totalPages;
 
   return (
     <div ref={shellRef} className={mode === 'book' ? 'postBookShell' : 'postWebShell'}>
@@ -422,19 +435,21 @@ export function BlogPostBookWrapper({ html, title, prevPost, nextPost }: BlogPos
               </div>
             </div>
 
-            <div className="openBookCenterSpine" aria-hidden="true" />
+            {!isMobile && <div className="openBookCenterSpine" aria-hidden="true" />}
 
-            <div className="openBookSheet openBookSheetRight">
-              {spreadStart === 0 && tocPageCount === 1 && (
-                <div className="openBookIntroHead">
-                  <span className="openBookIntroMeta">{title}</span>
+            {!isMobile && (
+              <div className="openBookSheet openBookSheetRight">
+                {spreadStart === 0 && tocPageCount === 1 && (
+                  <div className="openBookIntroHead">
+                    <span className="openBookIntroMeta">{title}</span>
+                  </div>
+                )}
+                {renderPageBody(spreadStart + 1)}
+                <div className="openBookCleanPageNum isRightNum">
+                  <span>{spreadStart + 2}</span>
                 </div>
-              )}
-              {renderPageBody(spreadStart + 1)}
-              <div className="openBookCleanPageNum isRightNum">
-                <span>{spreadStart + 2}</span>
               </div>
-            </div>
+            )}
           </div>
 
           <button

@@ -1,6 +1,7 @@
 ﻿import type { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CTA } from '@/components/CTA';
+import { CallScheduler } from '@/components/CallScheduler';
 import { ContactForm } from '@/components/ContactForm';
 import { FAQ } from '@/components/FAQ';
 import { JsonLd } from '@/components/JsonLd';
@@ -118,6 +119,9 @@ export default function ContactPage() {
             </div>
           </aside>
           <div className="formCard"><ContactForm /></div>
+        </div>
+        <div className="container" style={{ marginTop: 32 }}>
+          <CallScheduler />
         </div>
       </section>
 

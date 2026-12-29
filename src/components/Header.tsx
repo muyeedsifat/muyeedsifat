@@ -292,6 +292,8 @@ export function Header() {
               ))}
             </div>
           </div>
+          <Link href="/pricing">Pricing</Link>
+          <Link href="/tools/ai-seo-checker">Free Tool</Link>
           <Link href="/about">About</Link>
           <Link href="/blog">Blog</Link>
         </nav>
@@ -380,6 +382,12 @@ export function Header() {
                       <polyline points="9 18 15 12 9 6" />
                     </svg>
                   </button>
+                  <Link href="/pricing" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
+                    Pricing ($50 / ৳5,000+)
+                  </Link>
+                  <Link href="/tools/ai-seo-checker" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
+                    Free AI SEO Checker
+                  </Link>
                   <Link href="/about" className="mobileNavItem" onClick={() => setMobileOpen(false)}>
                     About
                   </Link>

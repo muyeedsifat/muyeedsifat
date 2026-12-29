@@ -198,6 +198,44 @@ export default async function LocationDetailPage({
             </div>
           </div>
 
+          {/* Dedicated Dhaka Landing Pages (Bangladesh Location Page) */}
+          {location.slug === 'global-remote' && (
+            <div style={{ borderTop: '1px solid var(--line, #e4e4e7)', paddingTop: 28 }}>
+              <span className="eyebrow">Dhaka Dedicated Landing Pages</span>
+              <h2 style={{ marginTop: 6, marginBottom: 16, fontSize: '1.35rem' }}>
+                Specialized Dhaka Services
+              </h2>
+              <div className="grid2" style={{ gap: 18 }}>
+                <Link
+                  href="/digital-marketer-dhaka"
+                  className="card"
+                  style={{ display: 'block', padding: 20, textDecoration: 'none', color: 'inherit' }}
+                >
+                  <span className="tag" style={{ marginBottom: 8 }}>Dhaka Marketing</span>
+                  <strong style={{ display: 'block', fontSize: '1.08rem', marginBottom: 6 }}>
+                    Digital Marketer Dhaka
+                  </strong>
+                  <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: 1.5, display: 'block' }}>
+                    AI SEO, Local SEO, Google Ads, and Meta Ads tailored for Dhaka businesses and remote teams.
+                  </span>
+                </Link>
+                <Link
+                  href="/web-developer-dhaka"
+                  className="card"
+                  style={{ display: 'block', padding: 20, textDecoration: 'none', color: 'inherit' }}
+                >
+                  <span className="tag" style={{ marginBottom: 8 }}>Dhaka Web Engineering</span>
+                  <strong style={{ display: 'block', fontSize: '1.08rem', marginBottom: 6 }}>
+                    Web Developer Dhaka
+                  </strong>
+                  <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: 1.5, display: 'block' }}>
+                    Fast WordPress websites, WooCommerce builds, Core Web Vitals, and SEO-ready landing pages.
+                  </span>
+                </Link>
+              </div>
+            </div>
+          )}
+
           {/* Explore Other Markets */}
           <div style={{ borderTop: '1px solid #e4e4e7', paddingTop: 28 }}>
             <h2 style={{ marginBottom: 16, fontSize: '1.3rem' }}>Explore Other Markets</h2>

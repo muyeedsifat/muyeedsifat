@@ -206,7 +206,7 @@ export default async function LocationDetailPage({
               <h2 style={{ marginTop: 6, marginBottom: 16, fontSize: '1.35rem' }}>
                 Specialized Dhaka Services
               </h2>
-              <div className="grid3" style={{ gap: 18 }}>
+              <div className="grid2" style={{ gap: 18 }}>
                 <Link
                   href="/digital-marketer-dhaka"
                   className="card"
@@ -231,19 +231,6 @@ export default async function LocationDetailPage({
                   </strong>
                   <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: 1.5, display: 'block' }}>
                     Fast WordPress websites, WooCommerce builds, Core Web Vitals, and SEO-ready landing pages.
-                  </span>
-                </Link>
-                <Link
-                  href="/bn"
-                  className="card"
-                  style={{ display: 'block', padding: 20, textDecoration: 'none', color: 'inherit' }}
-                >
-                  <span className="tag" style={{ marginBottom: 8 }}>বাংলা সংস্করণ (Bangla)</span>
-                  <strong style={{ display: 'block', fontSize: '1.08rem', marginBottom: 6 }}>
-                    ঢাকায় ডিজিটাল মার্কেটিং ও ওয়েব সার্ভিস
-                  </strong>
-                  <span style={{ fontSize: '0.9rem', opacity: 0.8, lineHeight: 1.5, display: 'block' }}>
-                    ঢাকা ও বাংলাদেশের ব্যবসার জন্য বাংলায় AI SEO, Paid Ads ও WordPress প্যাকেজ দেখুন।
                   </span>
                 </Link>
               </div>

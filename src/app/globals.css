@@ -6530,3 +6530,37 @@ html[data-theme="dark"] [role="dialog"] strong {
   align-items: center;
   font-size: 0.9rem;
 }
+
+/* Floating EN / বাংলা Switcher Alongside Lamp Pull Toggle */
+.lampControlsRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: auto;
+}
+.lampLangToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.lampLangToggle:hover {
+  border-color: var(--orange);
+  transform: translateY(-1px);
+}
+.lampLangToggle .isLangActive {
+  color: var(--orange-dark, #F97316);
+}
+.lampLangSep {
+  opacity: 0.45;
+}

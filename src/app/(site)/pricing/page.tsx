@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { CallScheduler } from '@/components/CallScheduler';
 import { CTA } from '@/components/CTA';
@@ -57,7 +58,7 @@ export default function PricingPage() {
           <span className="eyebrow">Transparent Pricing • Starting at $50 / ৳5,000</span>
           <h1>Clear Packages for Dhaka &amp; Global Growth</h1>
           <p className="lead">
-            Start small with a $50 (৳5,000) diagnostic audit or scale with full-funnel AI SEO, Paid Ads, and WordPress engineering. Switch between USD and BDT anytime.
+            Start small with a $50 (৳5,000) diagnostic audit or scale with full-funnel <Link href="/services" style={{ textDecoration: 'underline', color: 'var(--orange-dark)' }}>AI SEO, Website SEO, Paid Ads, and WordPress services</Link>. Switch between USD and BDT anytime.
           </p>
         </div>
       </section>

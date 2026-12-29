@@ -148,7 +148,7 @@ export default function HomePage() {
             <ServiceCard icon="G" title="Google Ads" description="High-intent search campaigns built around qualified traffic, conversion tracking and ongoing optimization." href="/services/google-ads" />
             <ServiceCard icon="M" title="Meta Ads" description="Facebook and Instagram campaigns focused on audience targeting, creative testing, retargeting and conversions." href="/services/meta-ads" />
           </div>
-          <div className="supportSkill"><div><span className="tag">Supporting Skill</span><h3>WordPress Development When the Website Needs Work</h3><p>I also build and improve WordPress websites and landing pages when the marketing strategy needs a faster, clearer conversion path.</p></div><Link className="btn btnSecondary" href="/services/wordpress-development">View WordPress</Link></div>
+          <div className="supportSkill"><div><span className="tag">Supporting Skill</span><h3>WordPress Development When the Website Needs Work</h3><p>I also build and improve WordPress websites and landing pages when the marketing strategy needs a faster, clearer conversion path.</p></div><div className="btnRow" style={{ marginTop: 0 }}><Link className="btn btnPrimary" href="/services">Explore All Services</Link><Link className="btn btnSecondary" href="/services/wordpress-development">View WordPress</Link></div></div>
         </div>
       </section>
 

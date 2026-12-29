@@ -86,6 +86,7 @@ export default function DigitalMarketerDhakaPage() {
           </p>
           <div className="btnRow" style={{ marginTop: 22 }}>
             <Link href="/contact#schedule" className="btn btnPrimary">Book Free 30-Min Call</Link>
+            <Link href="/services" className="btn btnSecondary">Explore SEO Services</Link>
             <Link href="/pricing" className="btn btnSecondary">View Pricing ($50 / ৳5,000+)</Link>
             <Link href="/web-developer-dhaka" className="btn btnSecondary">Need Web Development in Dhaka?</Link>
           </div>

@@ -10,17 +10,17 @@ import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Digital Marketing Services | Muyeed Sifat (2026)',
-  description: 'Explore AI SEO, Google Ads, Meta Ads & WordPress services engineered to grow qualified leads and revenue. Book your free audit!',
+  title: 'SEO Services & AI SEO Provider in Bangladesh | Muyeed Sifat',
+  description: 'Trusted SEO service provider in Bangladesh for Website SEO, AI SEO, PPC & transparent SEO services pricing ($50 / ৳5,000+). Book a free audit!',
   path: '/services'
 });
 
 const faqs = [
-  { question: 'What digital marketing services do you provide?', answer: 'My core services are AI SEO, Google Ads and Meta Ads. WordPress development is available as a supporting skill when the website or landing page needs improvement.' },
-  { question: 'Can I hire you for one service only?', answer: 'Yes. Each service can be delivered independently or combined where the channels support the same business goal.' },
-  { question: 'Do you offer ongoing monthly support?', answer: 'Yes. Monthly engagements are available for AI SEO, Google Ads and Meta Ads, with reporting and ongoing optimization.' },
-  { question: 'Can SEO and PPC work together?', answer: 'Yes. Paid campaigns can capture immediate demand while SEO builds longer-term visibility and supporting content.' },
-  { question: 'Can you improve the landing page too?', answer: 'Yes. WordPress support can be included when the website itself is limiting campaign or conversion performance.' }
+  { question: 'What makes you different from a traditional SEO agency in Bangladesh?', answer: 'As a senior SEO service provider in Bangladesh, I handle strategy, technical Website SEO, AI SEO, and paid campaigns directly with zero junior account hand-offs or agency overhead.' },
+  { question: 'What are your SEO services pricing and starting retainers?', answer: 'Diagnostic Website SEO and AI SEO audits start at $50 (৳5,000), Local SEO starts at $100/mo (৳10,000), and full AI SEO, AEO & GEO retainers start at $150/mo (৳15,000).' },
+  { question: 'Do your SEO services include Website SEO, Technical SEO, and AI SEO?', answer: 'Yes. Every SEO engagement covers tracking setup (GSC, GA4, GTM, Clarity), competitor research, on-page and technical fixes, JSON-LD schema, llms.txt, and AEO/GEO optimization.' },
+  { question: 'Can I hire you for one service only, or combine SEO and PPC?', answer: 'Yes. You can start with a single service like Website SEO or Google Ads, or combine organic search and paid acquisition for faster demand capture.' },
+  { question: 'Can you fix WordPress speed and landing pages alongside marketing?', answer: 'Yes. WordPress development and Core Web Vitals engineering are built in whenever website structure or speed limits your rankings or ad conversions.' }
 ];
 
 export default function ServicesPage() {
@@ -51,8 +51,50 @@ export default function ServicesPage() {
       <JsonLd data={catalogSchema} />
       <JsonLd data={faqSchema(faqs)} />
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }])} />
-      <section className="pageHero"><div className="container"><Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} /><span className="eyebrow">Digital Marketing Services</span><h1>Marketing Services Built for Growth</h1><p className="lead">Choose focused support across AI SEO, Google Ads and Meta Ads, with WordPress development available when your site or landing pages need to support the strategy.</p><div className="btnRow"><Link className="btn btnPrimary" href="/contact">Let&apos;s Talk</Link><Link className="btn btnSecondary" href="/projects">View Projects</Link></div></div></section>
-      <section className="section"><div className="container"><div className="grid3"><ServiceCard icon="AI" title="AI SEO" description="SEO, AEO and GEO for stronger visibility across search engines and AI answer experiences." href="/services/ai-seo" /><ServiceCard icon="G" title="Google Ads" description="High-intent paid search focused on qualified traffic, measurement and conversion performance." href="/services/google-ads" /><ServiceCard icon="M" title="Meta Ads" description="Facebook and Instagram campaigns focused on audiences, creative testing and conversions." href="/services/meta-ads" /></div><div className="supportSkill"><div><span className="tag">Supporting Skill</span><h3>WordPress Development for Marketing Needs</h3><p>WordPress development supports the main digital marketing work when a new landing page, faster website or better conversion path is needed.</p></div><Link className="btn btnSecondary" href="/services/wordpress-development">View WordPress</Link></div></div></section>
+      <section className="pageHero">
+        <div className="container">
+          <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Services' }]} />
+          <span className="eyebrow">SEO Service Provider in Bangladesh • Global Execution</span>
+          <h1>SEO Services, AI SEO &amp; Growth Systems Built to Rank and Convert</h1>
+          <p className="lead">
+            Senior-led <strong>Website SEO</strong>, <strong>AI SEO (AEO &amp; GEO)</strong>, Local SEO, PPC Marketing, Social Media Management, and WordPress engineering with transparent <strong>SEO services pricing</strong> starting at $50 (৳5,000)—without traditional <strong>SEO agency</strong> bloat.
+          </p>
+          <div className="btnRow">
+            <Link className="btn btnPrimary" href="/contact#schedule">Book Free Strategy Call</Link>
+            <Link className="btn btnSecondary" href="/pricing">View SEO Services Pricing</Link>
+            <Link className="btn btnSecondary" href="/projects">View 21 Proof Galleries</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="center" style={{ maxWidth: 760, margin: '0 auto 32px' }}>
+            <span className="eyebrow">Complete Service Architecture</span>
+            <h2>Organic Search, Paid Acquisition &amp; Web Conversion</h2>
+            <p className="lead">Choose a focused discipline or combine AI SEO, Website SEO, and Paid Media under one unified growth system.</p>
+          </div>
+          <div className="grid3">
+            <ServiceCard icon="AI" title="AI SEO (AEO & GEO)" description="Rank across Google Search, AI Overviews, ChatGPT, and Perplexity with entity schema, llms.txt, Website SEO, and Local SEO." href="/services/ai-seo" />
+            <ServiceCard icon="WEB" title="Website SEO" description="Full tracking setup (GSC, GA4, GTM, Clarity), competitor research, on-page, Screaming Frog technical fixes, and AEO content." href="/services/website-seo" />
+            <ServiceCard icon="MAP" title="Local SEO" description="Google Business Profile optimization, local landing pages, LocalBusiness schema, NAP citations, and Map Pack calls." href="/services/local-seo" />
+            <ServiceCard icon="PPC" title="PPC Marketing" description="High-intent Google Ads, Meta Ads, and TikTok Ads structured around server-side conversion tracking and ROAS." href="/services/ppc-marketing" />
+            <ServiceCard icon="SMM" title="Social Media Management" description="Consistent organic authority across Meta, LinkedIn, TikTok, YouTube, Reddit, and Quora tied to search and pipeline." href="/services/social-media-management" />
+            <ServiceCard icon="WP" title="WordPress Development" description="Fast Core Web Vitals builds, WooCommerce readiness, and conversion-focused landing pages when your site needs speed." href="/services/wordpress-development" />
+          </div>
+          <div className="supportSkill" style={{ marginTop: 28 }}>
+            <div>
+              <span className="tag">Transparent SEO Services Pricing</span>
+              <h3>Audits &amp; WordPress Builds From $50 (৳5,000) • Retainers From $100/mo (৳10,000)</h3>
+              <p>Compare USD and BDT starting packages or run a live check on your site with our Free AI SEO &amp; GEO Checker before booking.</p>
+            </div>
+            <div className="btnRow" style={{ marginTop: 0 }}>
+              <Link className="btn btnPrimary" href="/pricing">See Full Pricing</Link>
+              <Link className="btn btnSecondary" href="/tools/ai-seo-checker">Free AI SEO Tool</Link>
+            </div>
+          </div>
+        </div>
+      </section>
       <section className="section sectionSoft">
         <div className="container center">
           <span className="eyebrow">Ways to Work Together</span>

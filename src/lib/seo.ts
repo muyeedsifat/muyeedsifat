@@ -2,23 +2,25 @@ import type { Metadata } from 'next';
 import type { Post } from '@/types/content';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 
-function buildHreflangMap(canonical: string): Record<string, string> {
+function buildHreflangMap(canonical: string, bnCanonical?: string, enCanonical?: string): Record<string, string> {
+  const enTarget = enCanonical || canonical;
+  const bnTarget = bnCanonical || canonical;
   return {
-    'x-default': canonical,
-    en: canonical,
-    'en-BD': canonical,
-    'bn-BD': canonical,
-    'en-GB': canonical,
-    de: canonical,
-    fr: canonical,
-    es: canonical,
-    it: canonical,
-    nl: canonical,
-    'zh-CN': canonical,
-    ar: canonical,
-    'hi-IN': canonical,
-    'ur-PK': canonical,
-    'ja-JP': canonical
+    'x-default': enTarget,
+    en: enTarget,
+    'en-BD': enTarget,
+    'bn-BD': bnTarget,
+    'en-GB': enTarget,
+    de: enTarget,
+    fr: enTarget,
+    es: enTarget,
+    it: enTarget,
+    nl: enTarget,
+    'zh-CN': enTarget,
+    ar: enTarget,
+    'hi-IN': enTarget,
+    'ur-PK': enTarget,
+    'ja-JP': enTarget
   };
 }
 
@@ -28,15 +30,19 @@ export function pageMetadata(input: {
   path: string;
   image?: string;
   noIndex?: boolean;
+  bnPath?: string;
+  enPath?: string;
 }): Metadata {
   const canonical = absoluteUrl(input.path);
+  const bnCanonical = input.bnPath ? absoluteUrl(input.bnPath) : undefined;
+  const enCanonical = input.enPath ? absoluteUrl(input.enPath) : undefined;
   const image = absoluteUrl(input.image || '/images/og-social-card.jpg');
   return {
     title: { absolute: input.title },
     description: input.description,
     alternates: {
       canonical,
-      languages: buildHreflangMap(canonical)
+      languages: buildHreflangMap(canonical, bnCanonical, enCanonical)
     },
     robots: input.noIndex ? { index: false, follow: false } : { index: true, follow: true },
     openGraph: {

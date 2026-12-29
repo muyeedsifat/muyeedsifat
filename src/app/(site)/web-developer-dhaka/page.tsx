@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'Web Developer in Dhaka | WordPress, Speed & SEO | Muyeed',
   description: 'Hire Muyeed Sifat, a Web Developer in Dhaka building fast WordPress, WooCommerce & SEO-ready business websites from $50 / ৳5,000. Book a free call!',
   path: '/web-developer-dhaka',
+  bnPath: '/bn',
 });
 
 const faqs = [

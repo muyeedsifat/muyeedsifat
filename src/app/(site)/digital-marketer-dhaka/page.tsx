@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   title: 'Digital Marketer in Dhaka | AI SEO, Ads & Growth | Muyeed',
   description: 'Hire Muyeed Sifat, a verified Digital Marketer in Dhaka for AI SEO, Local SEO, Google Ads & Meta Ads. Plans from $50 / ৳5,000. Book a free call!',
   path: '/digital-marketer-dhaka',
+  bnPath: '/bn',
 });
 
 const faqs = [

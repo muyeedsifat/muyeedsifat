@@ -8,6 +8,7 @@ import { FAQ } from '@/components/FAQ';
 import { ServiceCard } from '@/components/ServiceCard';
 import { ProjectCard } from '@/components/ProjectCard';
 import { KeywordRankingsShowcase } from '@/components/KeywordRankingsShowcase';
+import { PricingShowcase } from '@/components/PricingShowcase';
 import { JsonLd } from '@/components/JsonLd';
 import { projects } from '@/data/projects';
 import { faqSchema, pageMetadata } from '@/lib/seo';
@@ -16,7 +17,8 @@ import { absoluteUrl, siteConfig } from '@/lib/site';
 export const metadata: Metadata = pageMetadata({
   title: 'Muyeed Sifat | Digital Marketer & Web Developer Dhaka',
   description: 'Work with Muyeed Sifat, Digital Marketer & Web Developer in Dhaka for AI SEO, Local SEO, Google Ads, Meta Ads & WordPress. Book a free call!',
-  path: '/'
+  path: '/',
+  bnPath: '/bn'
 });
 
 const homeFaqs = [
@@ -77,7 +79,20 @@ export default function HomePage() {
     },
     hasMap: siteConfig.gbpUrl,
     sameAs: [siteConfig.gbpUrl, siteConfig.gbpKgUrl, siteConfig.linkedIn, siteConfig.upwork, siteConfig.fiverr, siteConfig.twitter],
-    areaServed: ['United States', 'United Kingdom', 'Singapore', 'Australia', 'Europe', 'Bangladesh']
+    areaServed: [
+      {
+        '@type': 'GeoCircle',
+        geoMidpoint: { '@type': 'GeoCoordinates', latitude: 23.7225594, longitude: 90.4012362 },
+        geoRadius: '30000'
+      },
+      'Dhaka',
+      'United States',
+      'United Kingdom',
+      'Singapore',
+      'Australia',
+      'Europe',
+      'Bangladesh'
+    ]
   };
 
   const coreServicesListSchema = {
@@ -180,6 +195,17 @@ export default function HomePage() {
       </section>
 
       <section className="section">
+        <div className="container">
+          <div className="center" style={{ marginBottom: 24 }}>
+            <span className="eyebrow">Starting Packages &amp; Engagement Models</span>
+            <h2>Transparent Retainers &amp; Audits (USD / BDT)</h2>
+            <p className="lead">Switch between USD and BDT anytime. Start with a $50 (৳5,000) audit or scale with monthly AI SEO, Paid Ads, and WordPress engineering.</p>
+          </div>
+          <PricingShowcase />
+        </div>
+      </section>
+
+      <section className="section sectionSoft">
         <div className="container">
           <CallScheduler compact />
         </div>

@@ -11,18 +11,21 @@ export function CategorySelect({
   categories,
   activeCategory = '',
   totalCount,
-  searchQuery = ''
+  searchQuery = '',
+  lang = 'en'
 }: {
   categories: CategoryOption[];
   activeCategory?: string;
   totalCount: number;
   searchQuery?: string;
+  lang?: 'en' | 'bn';
 }) {
   const router = useRouter();
 
   function handleChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const val = e.target.value;
     const sp = new URLSearchParams();
+    if (lang === 'bn') sp.set('lang', 'bn');
     if (searchQuery) sp.set('q', searchQuery);
     if (val) sp.set('category', val);
     const qs = sp.toString();

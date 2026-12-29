@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
@@ -9,15 +9,21 @@ interface BlogPaginationJumpProps {
   totalPages: number;
   category?: string;
   query?: string;
+  lang?: 'en' | 'bn';
 }
 
-export function BlogPaginationJump({ page, totalPages, category, query }: BlogPaginationJumpProps) {
+export function BlogPaginationJump({ page, totalPages, category, query, lang = 'en' }: BlogPaginationJumpProps) {
   const router = useRouter();
   const [inputVal, setInputVal] = useState(String(page));
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    setInputVal(String(page));
+  }, [page]);
+
   const buildUrl = (n: number) => {
     const params = new URLSearchParams();
+    if (lang === 'bn') params.set('lang', 'bn');
     if (category) params.set('category', category);
     if (query) params.set('q', query);
     if (n > 1) params.set('page', String(n));

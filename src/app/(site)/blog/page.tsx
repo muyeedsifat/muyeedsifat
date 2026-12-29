@@ -20,15 +20,19 @@ export const metadata: Metadata = pageMetadata({
 
 export const dynamic = 'force-dynamic';
 
-export default async function BlogPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string; page?: string }> }) {
+export default async function BlogPage({ searchParams }: { searchParams: Promise<{ q?: string; category?: string; page?: string; lang?: string }> }) {
   const params = await searchParams;
   const rawQuery = (params.q || '').trim();
   const query = rawQuery.toLowerCase();
   const activeCategory = (params.category || '').trim();
+  const activeLang: 'en' | 'bn' = params.lang === 'bn' ? 'bn' : 'en';
   const currentPage = Math.max(1, Number(params.page || 1) || 1);
   const perPage = 4; // Enables clear pagination across top and bottom
 
-  const allPosts = await getPublishedPosts();
+  const allPostsRaw = await getPublishedPosts();
+  const enCount = allPostsRaw.filter((p) => (p.language || 'en') === 'en').length;
+  const bnCount = allPostsRaw.filter((p) => p.language === 'bn').length;
+  const allPosts = allPostsRaw.filter((p) => (p.language || 'en') === activeLang);
 
   // Extract all unique categories
   const categoriesSet = new Set<string>();
@@ -53,8 +57,9 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
   const popular = allPosts.slice(0, 4);
 
   // Helper to build pagination query URL
-  function buildPageUrl(targetPage: number, cat = activeCategory, q = rawQuery) {
+  function buildPageUrl(targetPage: number, cat = activeCategory, q = rawQuery, lang = activeLang) {
     const sp = new URLSearchParams();
+    if (lang === 'bn') sp.set('lang', 'bn');
     if (q) sp.set('q', q);
     if (cat) sp.set('category', cat);
     if (targetPage > 1) sp.set('page', String(targetPage));
@@ -79,6 +84,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           totalPages={totalPages}
           category={activeCategory}
           query={rawQuery}
+          lang={activeLang}
         />
 
         {page < totalPages ? (
@@ -149,16 +155,35 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
 
           {/* Main Blog Content Area */}
           <div className="blogMainContent">
-            {/* Category Filter Dropdown */}
-            <CategorySelect
-              categories={allCategories.map((cat) => ({
-                name: cat,
-                count: allPosts.filter((p) => (p.categories || []).includes(cat)).length
-              }))}
-              activeCategory={activeCategory}
-              totalCount={allPosts.length}
-              searchQuery={rawQuery}
-            />
+            {/* Language Switcher + Category Filter Row */}
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 14 }}>
+              <div className="postModePills" role="group" aria-label="Filter blog language">
+                <Link
+                  href="/blog"
+                  className={`postModeBtn ${activeLang === 'en' ? 'isActiveMode' : ''}`}
+                  style={{ textDecoration: 'none' }}
+                >
+                  English ({enCount})
+                </Link>
+                <Link
+                  href="/blog?lang=bn"
+                  className={`postModeBtn ${activeLang === 'bn' ? 'isActiveMode' : ''}`}
+                  style={{ textDecoration: 'none' }}
+                >
+                  বাংলা ({bnCount})
+                </Link>
+              </div>
+              <CategorySelect
+                categories={allCategories.map((cat) => ({
+                  name: cat,
+                  count: allPosts.filter((p) => (p.categories || []).includes(cat)).length
+                }))}
+                activeCategory={activeCategory}
+                totalCount={allPosts.length}
+                searchQuery={rawQuery}
+                lang={activeLang}
+              />
+            </div>
 
             {/* Results Status & Top Pagination */}
             <div className="blogListHeader">
@@ -169,7 +194,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                     {activeCategory && <> in <em>{activeCategory}</em></>}
                     {rawQuery && <> matching &ldquo;{rawQuery}&rdquo;</>}
                     {' '}
-                    <Link href="/blog" className="filterResetLink">(Clear filters)</Link>
+                    <Link href={activeLang === 'bn' ? '/blog?lang=bn' : '/blog'} className="filterResetLink">(Clear filters)</Link>
                   </span>
                 ) : (
                   <span>Showing page <strong>{page}</strong> of <strong>{totalPages}</strong> ({filtered.length} total)</span>

@@ -26,6 +26,7 @@ export type Post = {
   faqs: { question: string; answer: string }[];
   blocks: ContentBlock[];
   content?: string;
+  language?: 'en' | 'bn';
   createdAt: string;
   updatedAt: string;
   publishedAt?: string;

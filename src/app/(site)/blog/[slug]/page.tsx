@@ -25,8 +25,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = await getPostBySlug(slug);
   if (!post) notFound();
 
-  // Load other published articles for prev/next post navigation + related articles
-  const allPosts = await getPublishedPosts().catch(() => []);
+  // Load other published articles in the same language for prev/next post navigation + related articles
+  const allPostsRaw = await getPublishedPosts().catch(() => []);
+  const postLang = post.language || 'en';
+  const allPosts = allPostsRaw.filter((p) => (p.language || 'en') === postLang);
   const currentIndex = allPosts.findIndex((p) => p.slug === slug);
   const prevPost = currentIndex > 0 ? { slug: allPosts[currentIndex - 1].slug, title: allPosts[currentIndex - 1].title } : null;
   const nextPost = currentIndex >= 0 && currentIndex < allPosts.length - 1
@@ -48,6 +50,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     '@type': post.schemaType === 'Article' ? 'Article' : 'BlogPosting',
     headline: post.title,
     description: post.metaDescription || post.excerpt,
+    inLanguage: postLang === 'bn' ? 'bn-BD' : 'en',
     datePublished: post.publishedAt || post.createdAt,
     dateModified: post.updatedAt,
     author: { '@type': 'Person', name: post.author || siteConfig.fullName, url: absoluteUrl('/') },
@@ -62,7 +65,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       {(post.faqs || []).length > 0 && <JsonLd data={faqSchema(post.faqs || [])} />}
       {customSchema && <JsonLd data={customSchema} />}
 
-      <article>
+      <article lang={postLang === 'bn' ? 'bn' : 'en'}>
         <header className="articleHero">
           <div className="container">
             <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Blog', href: '/blog' }, { label: post.title }]} />

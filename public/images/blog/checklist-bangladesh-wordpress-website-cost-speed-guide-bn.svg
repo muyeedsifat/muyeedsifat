@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" rx="20" fill="#111827"/>
+  <rect x="48" y="48" width="1104" height="579" rx="16" fill="#161F30" stroke="#263248" stroke-width="2"/>
+  <rect x="80" y="76" width="240" height="30" rx="15" fill="#F97316" fill-opacity="0.16"/>
+  <text x="200" y="96" font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="13" font-weight="700" fill="#F97316" text-anchor="middle">SPEED &amp; SEO CHECKLIST</text>
+  <text font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="28" font-weight="800" fill="#FAF9F6">
+    <tspan x="80" y="146">WordPress Performance &amp; Conversion QA</tspan>
+    <tspan x="80" y="182">Pre-Launch Audit for Bangladesh Business Sites</tspan>
+  </text>
+  <line x1="80" y1="206" x2="220" y2="206" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+  <rect x="80" y="236" width="1040" height="92" rx="12" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="130" cy="282" r="20" fill="#F97316"/>
+  <text x="130" y="288" font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="16" font-weight="800" fill="#111827" text-anchor="middle">1</text>
+  <text x="172" y="289" font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="20" font-weight="700" fill="#FAF9F6">Eliminate page-builder DOM bloat &amp; preload LCP hero image (no lazy-load)</text>
+  <rect x="80" y="348" width="1040" height="92" rx="12" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="130" cy="394" r="20" fill="#F97316"/>
+  <text x="130" y="400" font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="16" font-weight="800" fill="#111827" text-anchor="middle">2</text>
+  <text x="172" y="401" font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="20" font-weight="700" fill="#FAF9F6">Defer GTM, GA4 &amp; Meta Pixel scripts cleanly without breaking tracking</text>
+  <rect x="80" y="460" width="1040" height="92" rx="12" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="130" cy="506" r="20" fill="#F97316"/>
+  <text x="130" y="512" font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="16" font-weight="800" fill="#111827" text-anchor="middle">3</text>
+  <text x="172" y="513" font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="20" font-weight="700" fill="#FAF9F6">Validate mobile checkout (bKash/Nagad) &amp; /llms.txt AI readability</text>
+  <text x="80" y="596" font-family="'Source Serif 4', 'Noto Sans Bengali', Georgia, serif" font-size="15" font-weight="600" fill="#94A3B8">Muyeed Sifat | WordPress Core Web Vitals Checklist</text>
+</svg>

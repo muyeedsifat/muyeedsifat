@@ -28,7 +28,7 @@ const faqs = [
   },
   {
     question: 'What is the starting cost for hiring a Digital Marketer in Dhaka?',
-    answer: 'Diagnostic SEO and Ads audits start at 5,000 BDT ($50), while ongoing monthly Local SEO, AI SEO, and Paid Ads retainers start from 15,000 BDT ($150) per month.',
+    answer: 'Diagnostic audits, Social Media Management, and WordPress builds start at 5,000 BDT ($50), Local SEO starts at 10,000 BDT ($100/mo), and full AI SEO, AEO & GEO retainers start at 15,000 BDT ($150/mo).',
   },
   {
     question: 'Do you also handle the website or landing page fixes needed for conversions?',

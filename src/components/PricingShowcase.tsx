@@ -36,8 +36,8 @@ const TIERS: PricingTier[] = [
   {
     badge: 'Most Popular • Organic & AI',
     title: 'AI SEO, AEO & GEO Growth',
-    usd: '$300',
-    bdt: '৳30,000',
+    usd: '$150',
+    bdt: '৳15,000',
     billing: 'per month (starting)',
     summary: 'Full-stack organic growth across Google Search, AI Overviews, ChatGPT, and Perplexity.',
     features: [
@@ -53,8 +53,8 @@ const TIERS: PricingTier[] = [
   {
     badge: 'Local Maps & Leads',
     title: 'Local SEO & GBP Optimization',
-    usd: '$150',
-    bdt: '৳15,000',
+    usd: '$100',
+    bdt: '৳10,000',
     billing: 'per month (starting)',
     summary: 'Built for Dhaka and multi-location service businesses competing for Google Maps calls and direction requests.',
     features: [
@@ -85,8 +85,8 @@ const TIERS: PricingTier[] = [
   {
     badge: 'Web & Conversion',
     title: 'WordPress Build & Speed Engineering',
-    usd: '$150',
-    bdt: '৳15,000',
+    usd: '$50',
+    bdt: '৳5,000',
     billing: 'One-time (starting)',
     summary: 'Fast, mobile-first business websites and high-converting landing pages built for SEO and paid traffic.',
     features: [
@@ -101,8 +101,8 @@ const TIERS: PricingTier[] = [
   {
     badge: 'Organic Brand Presence',
     title: 'Social Media Management',
-    usd: '$150',
-    bdt: '৳15,000',
+    usd: '$50',
+    bdt: '৳5,000',
     billing: 'per month (starting)',
     summary: 'Consistent organic authority across Meta, LinkedIn, TikTok, YouTube, Reddit, and Quora.',
     features: [

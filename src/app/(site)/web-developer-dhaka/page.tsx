@@ -24,7 +24,7 @@ const faqs = [
   },
   {
     question: 'How much does a website or speed optimization cost in Dhaka?',
-    answer: 'Technical speed audits and urgent landing page fixes start at 5,000 BDT ($50), while complete responsive WordPress business websites start from 15,000 BDT ($150).',
+    answer: 'WordPress Build & Speed Engineering packages and technical audits start at 5,000 BDT ($50), with custom multi-page and e-commerce builds scoped transparently.',
   },
   {
     question: 'Are your websites built with Core Web Vitals and AI SEO baked in?',

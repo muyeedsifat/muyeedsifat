@@ -38,10 +38,11 @@ export default function PricingPage() {
     provider: { '@type': 'Person', name: siteConfig.fullName, url: absoluteUrl('/') },
     itemListElement: [
       { '@type': 'Offer', name: 'Starter SEO, Ads or Speed Audit', price: '50', priceCurrency: 'USD' },
-      { '@type': 'Offer', name: 'AI SEO, AEO & GEO Growth', price: '300', priceCurrency: 'USD' },
-      { '@type': 'Offer', name: 'Local SEO & GBP Optimization', price: '150', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'AI SEO, AEO & GEO Growth', price: '150', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'Local SEO & GBP Optimization', price: '100', priceCurrency: 'USD' },
       { '@type': 'Offer', name: 'Google, Meta & TikTok Ads Management', price: '200', priceCurrency: 'USD' },
-      { '@type': 'Offer', name: 'WordPress Build & Speed Engineering', price: '150', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'WordPress Build & Speed Engineering', price: '50', priceCurrency: 'USD' },
+      { '@type': 'Offer', name: 'Social Media Management', price: '50', priceCurrency: 'USD' },
     ],
   };
 

@@ -86,8 +86,8 @@ export default function WebDeveloperDhakaPage() {
             Clean WordPress, WooCommerce, and landing page engineering designed for green Core Web Vitals, Google Search rankings, and immediate WhatsApp or lead-form inquiries.
           </p>
           <div className="btnRow" style={{ marginTop: 22 }}>
-            <Link href="/contact#schedule" className="btn btnPrimary">Book Free Website Consultation</Link>
-            <Link href="/pricing" className="btn btnSecondary">View Pricing ($50 / ৳5,000+)</Link>
+            <Link href="/contact#schedule" className="btn btnPrimary">Claim Your Free Website Audit</Link>
+            <Link href="/pricing" className="btn btnSecondary">Compare Plans ($50 / ৳5,000+)</Link>
             <Link href="/digital-marketer-dhaka" className="btn btnSecondary">Digital Marketer Dhaka</Link>
           </div>
         </div>

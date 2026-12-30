@@ -235,7 +235,7 @@ export const locationsData: LocationPageData[] = [
     metaDescription: 'Work directly with a remote digital marketing and web developer for AI SEO, Paid Ads & WordPress speed. Book your free audit today!',
     headline: 'Direct Senior Growth Execution From Dhaka to Global Founders Worldwide',
     summary: 'Anchored by a verified Google Business Profile in Dhaka and trusted by founders globally for turnarounds, WordPress speed, and full-funnel growth.',
-    marketsCovered: 'Dhaka (Verified GBP) & Remote Worldwide via Upwork, Fiverr & Direct',
+    marketsCovered: 'Dhaka (Verified Google Business Profile) & Remote Worldwide via Upwork, Fiverr & Direct',
     directQuestion: 'What are the benefits of hiring a remote digital marketing and web developer directly?',
     directAnswer: 'You work directly with one senior specialist across AI SEO, Google Ads, Meta Ads, and WordPress development, eliminating agency handoffs, faster turnarounds, and lower overhead.',
     voiceQueries: [

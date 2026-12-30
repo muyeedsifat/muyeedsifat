@@ -405,18 +405,18 @@ export const services: ServiceData[] = [
   {
     slug: 'local-seo',
     name: 'Local SEO',
-    eyebrow: 'Google Maps • GBP • Local Pack',
+    eyebrow: 'Google Maps • Local Pack • Calls',
     title: 'Local SEO & Google Business Profile Growth',
     description:
-      'Capture high-intent nearby customers, Google Map Pack #1 rankings, phone calls, and direction requests with proven local SEO and GBP optimization.',
+      'Capture high-intent nearby customers, Google Map Pack top-3 rankings, phone calls, and direction requests with hands-on Local SEO and Google Business Profile optimization.',
     cta: 'Grow Local Leads',
     metaTitle: 'Local SEO Services & Google Business Profile | Muyeed',
     metaDescription:
-      'Rank top 3 on Google Maps with local SEO services, GBP optimization & city landing pages that drive calls. Book a free local audit!',
+      'Rank top 3 on Google Maps with local SEO services, Google Business Profile optimization & city landing pages that drive calls. Claim your free audit!',
     packages: [
       {
         label: 'One-Time',
-        name: 'GBP & Local Audit',
+        name: 'Google Maps & Local Audit',
         description: 'Full audit of your Google Business Profile, citations, NAP consistency, and local competitor rankings.',
         features: [
           'Google Business Profile category & service audit',
@@ -428,10 +428,10 @@ export const services: ServiceData[] = [
       {
         label: 'Ongoing',
         name: 'Monthly Local SEO',
-        description: 'Ongoing GBP optimization, local citations, location landing pages, and Map Pack growth.',
+        description: 'Ongoing Google Business Profile optimization, local citations, location landing pages, and Map Pack growth.',
         featured: true,
         features: [
-          'GBP post, photo & Q&A management',
+          'Weekly profile posts, photos & Q&A updates',
           'Local citation & review velocity strategy',
           'City & service-area landing pages',
           'Call, click & direction request reporting'
@@ -489,7 +489,7 @@ export const services: ServiceData[] = [
     coreServices: [
       {
         num: '01',
-        stage: 'GBP Core',
+        stage: 'Profile Core',
         title: 'Google Business Profile Optimization',
         deliverables: [
           'Primary & secondary category alignment for maximum local relevance',
@@ -500,9 +500,9 @@ export const services: ServiceData[] = [
       {
         num: '02',
         stage: 'Engagement',
-        title: 'GBP Post, Image & Review Management',
+        title: 'Profile Posts, Photos & Review Management',
         deliverables: [
-          'Consistent weekly GBP posts highlighting seasonal offers and case wins',
+          'Consistent weekly profile updates highlighting seasonal offers and case wins',
           'Geo-relevant job-site, storefront, and team photo uploads',
           'Review velocity workflows and keyword-natural owner replies'
         ]

@@ -85,10 +85,10 @@ export default function DigitalMarketerDhakaPage() {
             Helping Dhaka businesses and global founders turn search engines, Google Maps, Meta Ads, and AI answer engines into predictable revenue without agency bloat.
           </p>
           <div className="btnRow" style={{ marginTop: 22 }}>
-            <Link href="/contact#schedule" className="btn btnPrimary">Book Free 30-Min Call</Link>
+            <Link href="/contact#schedule" className="btn btnPrimary">Claim Your Free Consultation</Link>
             <Link href="/services" className="btn btnSecondary">Explore SEO Services</Link>
-            <Link href="/pricing" className="btn btnSecondary">View Pricing ($50 / ৳5,000+)</Link>
-            <Link href="/web-developer-dhaka" className="btn btnSecondary">Need Web Development in Dhaka?</Link>
+            <Link href="/pricing" className="btn btnSecondary">Compare Plans ($50 / ৳5,000+)</Link>
+            <Link href="/web-developer-dhaka" className="btn btnSecondary">Web Developer Dhaka</Link>
           </div>
         </div>
       </section>

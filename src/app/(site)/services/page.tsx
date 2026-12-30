@@ -60,9 +60,9 @@ export default function ServicesPage() {
             Senior-led <strong>Website SEO</strong>, <strong>AI SEO (AEO &amp; GEO)</strong>, Local SEO, PPC Marketing, Social Media Management, and WordPress engineering with transparent <strong>SEO services pricing</strong> starting at $50 (৳5,000)—without traditional <strong>SEO agency</strong> bloat.
           </p>
           <div className="btnRow">
-            <Link className="btn btnPrimary" href="/contact#schedule">Book Free Strategy Call</Link>
-            <Link className="btn btnSecondary" href="/pricing">View SEO Services Pricing</Link>
-            <Link className="btn btnSecondary" href="/projects">View 21 Proof Galleries</Link>
+            <Link className="btn btnPrimary" href="/contact#schedule">Claim Your Free Audit</Link>
+            <Link className="btn btnSecondary" href="/pricing">Compare Pricing Plans</Link>
+            <Link className="btn btnSecondary" href="/projects">See Client Results</Link>
           </div>
         </div>
       </section>

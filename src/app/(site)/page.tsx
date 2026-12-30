@@ -126,23 +126,23 @@ export default function HomePage() {
             <span>Top 10 Google Rankings</span>
           </div>
           <a href={siteConfig.gbpUrl} target="_blank" rel="noopener noreferrer" className="trustItem trustProofItem">
-            <strong>Dhaka GBP</strong>
-            <span>Verified Business Profile</span>
+            <strong>Google Verified</strong>
+            <span>Business Profile in Dhaka</span>
           </a>
           <a href={siteConfig.upwork} target="_blank" rel="noopener noreferrer" className="trustItem trustProofItem">
             <strong>Upwork &amp; Fiverr</strong>
             <span>Verified Global Freelancer</span>
           </a>
           <Link href="/pricing" className="trustItem trustProofItem">
-            <strong>$50 / ৳5,000</strong>
-            <span>Transparent Starting Plans</span>
+            <strong>From $50 / ৳5,000</strong>
+            <span>Clear Starting Packages</span>
           </Link>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <div className="center"><span className="eyebrow">Core Services</span><h2>Digital Marketing Services for Growth</h2><p className="lead">My main work sits across organic visibility and paid acquisition, so search, AI visibility and advertising can support the same business goal.</p></div>
+          <div className="center"><span className="eyebrow">Core Services</span><h2>Digital Marketing &amp; Web Growth Under One Roof</h2><p className="lead">From technical Website SEO and AI Overviews visibility to high-intent Paid Ads and WordPress speed, every channel works toward one measurable goal: qualified leads and revenue.</p></div>
           <div className="grid3" style={{ marginTop: 36 }}>
             <ServiceCard icon="AI" title="AI SEO" description="SEO, AEO and GEO strategies for stronger visibility across Google Search, AI Overviews and answer engines." href="/services/ai-seo" />
             <ServiceCard icon="G" title="Google Ads" description="High-intent search campaigns built around qualified traffic, conversion tracking and ongoing optimization." href="/services/google-ads" />
@@ -164,8 +164,8 @@ export default function HomePage() {
             <h2>What Clients &amp; Partners Say</h2>
             <p className="lead">Feedback from founders, e-commerce directors, and growth teams backed by Search Console, GA4, and ad platform proofs.</p>
             <div className="btnRow" style={{ justifyContent: 'center', marginTop: 16 }}>
-              <Link className="btn btnSecondary" href="/projects">Inspect 21 Proof Galleries</Link>
-              <a className="btn btnSecondary" href={siteConfig.gbpUrl} target="_blank" rel="noopener noreferrer">Google Business Profile</a>
+              <Link className="btn btnSecondary" href="/projects">See Client Case Studies</Link>
+              <a className="btn btnSecondary" href={siteConfig.gbpUrl} target="_blank" rel="noopener noreferrer">Google Reviews &amp; Profile</a>
               <a className="btn btnSecondary" href={siteConfig.upwork} target="_blank" rel="noopener noreferrer">Upwork Profile</a>
             </div>
           </div>

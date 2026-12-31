@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <rect width="1200" height="675" rx="20" fill="#111827"/>
+  <rect x="48" y="48" width="1104" height="579" rx="16" fill="#182235" stroke="#263248" stroke-width="2"/>
+  <rect x="80" y="76" width="240" height="30" rx="15" fill="#F97316" fill-opacity="0.16"/>
+  <text x="200" y="96" font-family="'Source Serif 4', Georgia, serif" font-size="13" font-weight="700" fill="#F97316" text-anchor="middle">LOCAL SEO • SCALING</text>
+  <text font-family="'Source Serif 4', Georgia, serif" font-size="28" font-weight="800" fill="#FAF9F6">
+    <tspan x="80" y="146">Multi-Location Local SEO Architecture</tspan>
+    <tspan x="80" y="182">Rank Multiple Cities Without Doorway-Page Penalties</tspan>
+  </text>
+  <line x1="80" y1="206" x2="220" y2="206" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+  <rect x="80" y="244" width="320" height="295" rx="14" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="124" cy="292" r="22" fill="#F97316"/>
+  <text x="124" y="299" font-family="'Source Serif 4', Georgia, serif" font-size="18" font-weight="800" fill="#111827" text-anchor="middle">01</text>
+  <text font-family="'Source Serif 4', Georgia, serif" font-size="19" font-weight="700" fill="#FAF9F6">
+    <tspan x="104" y="348">Hub &amp; Spoke</tspan>
+    <tspan x="104" y="376">Location URLs</tspan>
+  </text>
+  <text font-family="'Source Serif 4', Georgia, serif" font-size="14" fill="#94A3B8">
+    <tspan x="104" y="432">Clean /locations/city</tspan>
+    <tspan x="104" y="454">tied to real branches</tspan>
+  </text>
+  <rect x="440" y="244" width="320" height="295" rx="14" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="484" cy="292" r="22" fill="#F97316"/>
+  <text x="484" y="299" font-family="'Source Serif 4', Georgia, serif" font-size="18" font-weight="800" fill="#111827" text-anchor="middle">02</text>
+  <text font-family="'Source Serif 4', Georgia, serif" font-size="19" font-weight="700" fill="#FAF9F6">
+    <tspan x="464" y="348">Unique Local</tspan>
+    <tspan x="464" y="376">Proof &amp; Copy</tspan>
+  </text>
+  <text font-family="'Source Serif 4', Georgia, serif" font-size="14" fill="#94A3B8">
+    <tspan x="464" y="432">Neighborhood case wins,</tspan>
+    <tspan x="464" y="454">photos &amp; pricing</tspan>
+  </text>
+  <rect x="800" y="244" width="320" height="295" rx="14" fill="#111827" stroke="#2D3A52" stroke-width="2"/>
+  <circle cx="844" cy="292" r="22" fill="#F97316"/>
+  <text x="844" y="299" font-family="'Source Serif 4', Georgia, serif" font-size="18" font-weight="800" fill="#111827" text-anchor="middle">03</text>
+  <text font-family="'Source Serif 4', Georgia, serif" font-size="19" font-weight="700" fill="#FAF9F6">
+    <tspan x="824" y="348">LocalBusiness</tspan>
+    <tspan x="824" y="376">Schema &amp; GBP</tspan>
+  </text>
+  <text font-family="'Source Serif 4', Georgia, serif" font-size="14" fill="#94A3B8">
+    <tspan x="824" y="432">Exact NAP, GeoCircle &amp;</tspan>
+    <tspan x="824" y="454">per-branch GBP links</tspan>
+  </text>
+  <text x="80" y="592" font-family="'Source Serif 4', Georgia, serif" font-size="15" font-weight="600" fill="#94A3B8">Muyeed Sifat | Local SEO Guide (2026)</text>
+</svg>

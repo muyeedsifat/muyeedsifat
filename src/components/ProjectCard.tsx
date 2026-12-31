@@ -385,9 +385,27 @@ export function ProjectCard({
               </svg>
             </button>
 
-            <div className="projectModalBookSpread">
+            <div className="projectModalBookSpread modalBookMotionEnter">
               {/* Left Page: Case Study Overview, Metrics & CTA */}
               <div className="projectModalBookLeft">
+                {/* Unique Animated Growth Graphic Accent */}
+                <div className="modalUniqueGraphic" aria-hidden="true">
+                  <svg viewBox="0 0 360 54" width="100%" height="54" fill="none" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id={`grad-${slug || 'proj'}`} x1="0" y1="0" x2="360" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#F97316" stopOpacity="0.15" />
+                        <stop offset="60%" stopColor="#F97316" stopOpacity="0.55" />
+                        <stop offset="100%" stopColor="#F97316" stopOpacity="0.95" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M4 44 C 58 42, 92 31, 148 33 C 204 35, 244 16, 356 8" stroke={`url(#grad-${slug || 'proj'})`} strokeWidth="2.4" strokeLinecap="round" className="modalGraphLine" />
+                    <circle cx="92" cy="35" r="3.5" fill="#F97316" className="modalGraphNode modalNode1" />
+                    <circle cx="204" cy="31" r="4" fill="#F97316" className="modalGraphNode modalNode2" />
+                    <circle cx="356" cy="8" r="4.5" fill="#F97316" className="modalGraphNode modalNode3" />
+                  </svg>
+                  <span className="modalGraphicBadge">{category} • Verified Growth Trajectory</span>
+                </div>
+
                 <div className="modalMetaRow">
                   <span className="modalCategoryPill">
                     {category}
@@ -516,7 +534,8 @@ export function ProjectCard({
 
                   {/* Main Slide Image */}
                   <div
-                    className="carouselSlideBox"
+                    key={activeSlide}
+                    className="carouselSlideBox modalSlideMotion"
                     onClick={() => setLightboxIndex(activeSlide)}
                     title="Click to view full size"
                   >

@@ -167,12 +167,8 @@ export function Footer() {
             <Link href="/projects">Projects</Link>
             <Link href="/industries">Industries</Link>
             <Link href="/locations">Locations</Link>
-            <Link href="/digital-marketer-dhaka">Digital Marketer Dhaka</Link>
-            <Link href="/web-developer-dhaka">Web Developer Dhaka</Link>
-            <Link href="/bn">বাংলা (Dhaka)</Link>
             <Link href="/about">About</Link>
             <Link href="/blog">Blog</Link>
-            <Link href="/sitemap.html">Sitemap</Link>
           </div>
 
           <div>

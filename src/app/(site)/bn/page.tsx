@@ -6,6 +6,7 @@ import { CTA } from '@/components/CTA';
 import { FAQ } from '@/components/FAQ';
 import { JsonLd } from '@/components/JsonLd';
 import { PricingShowcase } from '@/components/PricingShowcase';
+import { getPublishedPosts } from '@/lib/store';
 import { faqSchema, pageMetadata } from '@/lib/seo';
 import { absoluteUrl, siteConfig } from '@/lib/site';
 
@@ -36,7 +37,9 @@ const bnFaqs = [
   },
 ];
 
-export default function BanglaDhakaPage() {
+export default async function BanglaDhakaPage() {
+  const allPosts = await getPublishedPosts().catch(() => []);
+  const bnPosts = allPosts.filter((p) => p.language === 'bn');
   const localSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -130,6 +133,35 @@ export default function BanglaDhakaPage() {
           <PricingShowcase />
         </div>
       </section>
+
+      {bnPosts.length > 0 && (
+        <section className="section">
+          <div className="container">
+            <div style={{ marginBottom: 22 }}>
+              <span className="eyebrow">বাংলা ব্লগ ও প্র্যাকটিক্যাল গাইড</span>
+              <h2>বাংলাদেশি ব্যবসার জন্য SEO, Ads ও WordPress গাইড</h2>
+              <p className="lead">ঢাকা ও বাংলাদেশের মার্কেট অনুযায়ী বিস্তারিত বাংলা আর্টিকেল পড়ুন।</p>
+            </div>
+            <div className="grid3" style={{ gap: 20 }}>
+              {bnPosts.map((post) => (
+                <article key={post.slug} className="card">
+                  <span className="tag">{post.categories?.[0] || 'বাংলা গাইড'}</span>
+                  <h3>
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                  </h3>
+                  <p>{post.excerpt}</p>
+                  <Link href={`/blog/${post.slug}`} className="textLink">
+                    সম্পূর্ণ গাইড পড়ুন
+                  </Link>
+                </article>
+              ))}
+            </div>
+            <div style={{ marginTop: 20 }}>
+              <Link href="/blog?lang=bn" className="btn btnSecondary">সব বাংলা ব্লগ দেখুন</Link>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section">
         <div className="container">

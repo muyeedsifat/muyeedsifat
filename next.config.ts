@@ -19,7 +19,17 @@ const nextConfig: NextConfig = {
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;"
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }];
+    return [
+      { source: '/:path*', headers: securityHeaders },
+      {
+        source: '/_next/static/:path*.woff2',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
+      },
+      {
+        source: '/:path*.woff2',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]
+      }
+    ];
   },
   async redirects() {
     return [

@@ -303,6 +303,20 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
             <h2>Practical Playbooks Built From Real Campaign Data</h2>
             <p>Every guide published in this library is written from hands-on client implementation across AI SEO, Answer Engine Optimization, Generative Engine Optimization, Google Ads, Meta Ads, and WordPress performance engineering. Instead of recycling generic definitions, each article breaks down 2026 algorithm updates, structured testing frameworks, conversion tracking setups, and measurable execution checklists you can apply immediately.</p>
             <p style={{ marginTop: 12 }}>Looking for verified campaign outcomes alongside these frameworks? Browse our <Link href="/projects">client case studies</Link>, explore <Link href="/services/ai-seo">AI SEO services</Link>, or review <Link href="/industries">industry-specific growth strategies</Link>.</p>
+            {activeLang === 'en' && bnCount > 0 && (
+              <div style={{ marginTop: 18, paddingTop: 16, borderTop: '1px solid var(--border, #e5e7eb)' }}>
+                <p style={{ marginBottom: 8, fontWeight: 600 }}>বাংলা রিসোর্স (Bangla Guides for Bangladesh Businesses):</p>
+                <ul style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 18px', listStyle: 'none', padding: 0, margin: 0 }}>
+                  {allPostsRaw
+                    .filter((p) => p.language === 'bn')
+                    .map((bp) => (
+                      <li key={bp.slug}>
+                        <Link href={`/blog/${bp.slug}`}>{bp.title}</Link>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            )}
           </div>
         </div>
       </section>
